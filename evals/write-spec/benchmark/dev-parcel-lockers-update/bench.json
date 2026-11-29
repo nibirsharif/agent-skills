@@ -1,0 +1,6 @@
+{
+  "prompt": "/nibirsharif-skills:write-spec {input}",
+  "project": "../dev-parcel-lockers/project",
+  "keep": ["docs/specs/*/requirements.md"],
+  "timeout_seconds": 1500
+}

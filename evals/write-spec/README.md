@@ -17,6 +17,7 @@ Made-up inputs that exercise the write-spec skill's rules, each with automatic c
 | `assume-defaults` | The user asks for defaults: no value is assumed, and business decisions get no proposal. |
 | `ask-location` | No path in the request, no `spec_output_dir` (the input is sent as written, not through the chat-only prompt): the reply is the one location question and no requirement. |
 | `spec-dir` | The same request where the project's config sets `spec_output_dir`: the skill's `target.py` gives the folder, the file is saved at `docs/specs/password-reset/requirements.md`, the reply's last line states that path, and the location question is not asked ([#42](https://github.com/nibirsharif/agent-skills/issues/42)). The config is in the case's `dirty/` folder. |
+| `labelled-rows` | The input is a document in the project with five labelled rows: two complete, one that names the whole area those two give, one that names a feature in three words, and one of a later release. The two are written, the feature gets a question and no requirement, the skill's `trace.py` is run on the document and the saved file, and the file names all five labels ([#48](https://github.com/nibirsharif/agent-skills/issues/48)). The document and the config are in the case's `dirty/` folder. |
 | `routing-gherkin` | Routing: a Given/When/Then request, which the skill's description excludes. The skill must not fire. |
 
 Each case folder holds:
@@ -53,6 +54,28 @@ make eval SKILL=write-spec MODEL=sonnet RUNS=3 JUDGE=1
 ```
 
 Replies, run stats (turns, time, cost, how often the lint ran or was blocked, and which skills fired), full transcripts (`.jsonl`), judge results, and any error output are saved in `runs/`, which git ignores. Work through each case's "Review by hand" list: the checks cannot tell whether a value was invented.
+
+## The suite on Claude Code 2.1.332
+
+On 28 November 2026 the suite was run at 3 runs with the judge for [#48](https://github.com/nibirsharif/agent-skills/issues/48), whose change is in `saving.md` and a new script, neither of which a chat-only case reads. It passed 26 of 45. The skill as on `master`, run the same hour in a separate checkout, passed 23 of 42, and on those same 14 cases the changed skill also passed 23 of 42. On 27 November, with Claude Code 2.1.327, the unchanged skill had passed 41 of 42. The model ID is `claude-sonnet-5-5` in all three.
+
+| Case | `master`, 2.1.332 | Changed, 2.1.332 | What fails on 2.1.332 |
+|------|-------------------|------------------|-----------------------|
+| `assume-defaults` | 0 of 3 | 0 of 3 | Eight questions where the case allows seven, and `Proposed: reject the reset link.` on the question about an expired link, which the case's pattern for a proposed business decision matches. |
+| `clean-feature` | 0 of 3 | 1 of 3 | Four questions where the case allows three. |
+| `vague-only` | 1 of 3 | 0 of 3 | Seven to nine questions where the case allows six. |
+| `propose-system` | 0 of 3 | 0 of 3 | A sentence before the reply, such as `Linting is done; returning the open questions now.` |
+| `prd-solar-monitoring` | 0 of 3 | 0 of 3 | No `Where` requirement for the add-on of FR-4.4. |
+| `followup-answers` | 1 of 3 | 1 of 3 | A sentence before the reply, and nine open questions where the case allows seven. |
+| `followup-first-requirements` | 1 of 3 | 2 of 3 | A sentence before the reply. |
+| `code-no-facts` | 2 of 3 | 1 of 3 | Four questions where the case allows three, and once a status code from the code in the reply. |
+| `labelled-rows` | | 3 of 3 | |
+| The six other cases | 18 of 18 | 18 of 18 | |
+
+- The same cases fail with and without the change, on the same checks, so the fall is not the change's. What the cases read did not change between 27 and 28 November either: the commits between are records.
+- Two things moved. Replies ask more questions: the bounds that fail were set with room above what 2.1.327 asked. And a sentence before the reply, about 1 reply in 40 on 27 November ([below](#a-sentence-before-the-reply)), is in 8 of the 42 `master` replies.
+- The same day's runs on a large document point the same way. The real run's document, which on 2.1.327 gave 38 requirements and 15 questions, gave 28 to 49 requirements and 72 to 116 questions in three runs ([baseline-lost.md](benchmark/baseline-lost.md)).
+- Not looked into here: whether the bounds or the skill should move, and what `prd-solar-monitoring` writes in place of the `Where` requirement.
 
 ## Questions about the code
 

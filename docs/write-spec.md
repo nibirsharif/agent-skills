@@ -40,6 +40,8 @@ Answer by ID. `accept Q-001, Q-004` takes those proposals; `accept all proposed`
 
 Set `spec_output_dir` in [the config](../README.md#configuration) and the result is saved to `<spec_output_dir>/<feature-name>/requirements.md`, which write-plan reads next. Without it, and with no path in your request, it asks where to save before writing anything; answer with a path or `chat only`, and nothing is written for `chat only`.
 
+When the input is a document in your project whose statements carry labels, such as the numbered rows of a product requirements document (`PL-07`, `FR-A3`), the saved file names every one of them: in the `Source` comment of the requirement or the question a row became, or under Out of Scope with the document's reason when the row is outside what the file covers. After each save the skill runs a script that compares the document's labels with the file and lists the rows the file names nowhere, and it settles each before it replies.
+
 ## FAQ
 
 **Why does it ask new questions after I answer?** Every reply checks the whole set of requirements for cases nothing decides yet: a trigger that fails, the other side of a condition, and what a user receives when a `shall not` refuses a request. Your answers add requirements, and those can open such cases.
@@ -54,6 +56,8 @@ Set `spec_output_dir` in [the config](../README.md#configuration) and the result
 
 **Why so many questions?** Each is one decision you would otherwise find out about in code review. Accept the proposals you agree with and answer the rest.
 
+**How do I know it did not skip a row of my document?** For a document with labelled rows, the file names each label, and you can run the check yourself: `python3 <write-spec folder>/scripts/trace.py <document> <requirements.md>` prints `MISSING <label>` for each row the file never names, and `0 named nowhere` when there is none. It compares labels, not meaning, so it cannot tell you that a requirement says what its row says. A document with no labels, and an input pasted into the chat, are not checked this way ([#48](https://github.com/nibirsharif/agent-skills/issues/48)).
+
 **Can I renumber?** No. IDs are never reused: withdrawn requirements keep their line as `Withdrawn.`, and answered questions become `Closed. <the question> Answer: ...`, so the file keeps both what was asked and what you decided.
 
 ## Verifying results
@@ -63,6 +67,7 @@ Set `spec_output_dir` in [the config](../README.md#configuration) and the result
 - A question that names a file states something that file really shows.
 - Each question is one decision, not two.
 - The saved file keeps its IDs across updates.
+- For a document with labelled rows, `scripts/trace.py` prints no `MISSING` line, and a row named under Out of Scope is one the document or you put there.
 
 ## Related skills
 

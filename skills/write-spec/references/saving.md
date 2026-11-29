@@ -22,7 +22,7 @@ A new file copies the [template](#template) at the end of this file.
 - Fill Summary, Scope, and References only with what the input states. Write `None given.` under any heading or subheading the input leaves empty.
 - Write the Author only when the user gave a name; otherwise write `Not given.` Do not ask for it.
 - The requirement lines in sections 3 and 4 show the pattern shapes. Replace them with the real requirements, `FR` lines in section 3 and `NFR` lines in section 4, and keep no line the input does not support. When requirements the input states for a section wait on open questions, end the section with `Pending: Q-011, Q-020.`, naming those questions; update it as questions close and remove it when none are left. A section with no requirements and nothing pending holds `None given.`
-- End each requirement and question line with `<!-- Source: <the input statement or answer it comes from> -->`. For a coverage-gap question, name the requirement: `<!-- Source: coverage gap in FR-001 -->`.
+- End each requirement and question line with `<!-- Source: <the input statement or answer it comes from> -->`. For a coverage-gap question, name the requirement: `<!-- Source: coverage gap in FR-001 -->`. When the input labels its statements (`PL-07`, `FR-A3`), name the label of each statement the line comes from.
 - Keep one requirement or question per line, with a blank line between lines, no `(new)` or `(changed)` markers, and no `Draft:` lines: a statement shown as a draft is in the file only as its questions. No priority, dependencies, user story, or titled subsections.
 - The Systems line lists every system the requirements name, spelled as they spell it.
 - Section 5 holds every open question, including those not yet asked in chat, and every question answered before the file was written, closed in the form [Updating a file](#updating-a-file) gives. It holds `None.` only while there has never been a question.
@@ -42,6 +42,26 @@ If the file exists but does not follow the template, change nothing yet. Say so 
 
 - If it holds `FR-NNN` lines and the user agrees, move it into the template. Keep every `FR` ID and every requirement's text. Turn each open question it lists into a `Q-NNN` line, in its order, continuing from the highest `Q` ID in the file.
 - If it holds no `FR-NNN` lines, ask whether to use another path instead.
+
+## Labelled statements
+
+Some inputs label their statements: numbered rows such as `PL-07` or `FR-A3`. When such an input is a document in the project, the file names every one of its labels, so that no statement is passed over without a trace. The document is the one the request names or, for a file that exists, the one its References section names.
+
+Each time you have written or updated the file and its lint is clean, run [../scripts/trace.py](../scripts/trace.py) in one command:
+
+```bash
+python3 <this skill folder>/scripts/trace.py <the document> <the requirements file>
+```
+
+It prints `MISSING <label>` for each labelled statement the file names nowhere. Settle each one with the first of these that fits, lint the file, and run it again, until it prints none:
+
+1. **The statement says something the file does not hold:** write its requirement or ask its question, as the rules say for any statement, with its label in the Source comment. A statement that only names a feature (`Weekly email digest`) gives a tester nothing to check, so it is a question: what the system does, for whom, and when.
+2. **Lines the file already holds say all that the statement says:** add its label to the Source comments of those lines. This is a statement that names a whole area, where other statements give each of its parts, or one that a section of prose spells out.
+3. **The input or the user puts the statement outside what the file covers** (a later release, a non-goal, a withdrawn row): name its label under Out of Scope, with the reason in the input's words. When neither says what the file covers, ask, and name the labels the answer decides in that question's Source comment.
+
+Never name a label where none of these holds. What step 1 adds is part of the reply as well: its requirement lines, and its questions in the count of the `<N> more open questions after these.` line.
+
+When you cannot run commands, go through the document's labels yourself, one at a time and in the document's order, and settle each one the file does not name in the same way.
 
 ## An example file
 

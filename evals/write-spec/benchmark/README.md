@@ -17,7 +17,7 @@ Both sets cover a device, an API, a user interface, and a scheduled or permissio
 python3 evals/bench.py write-spec --model sonnet --label <name>
 ```
 
-This runs each input once and saves the replies in `../runs/bench-<name>/`. It costs tokens. Nothing is graded automatically.
+This runs each input once and saves the replies in `../runs/bench-<name>/`. It costs tokens. Nothing is graded automatically. With no input named it also runs the two large inputs of [Lost statements](#lost-statements), which are scored another way and cost as much as the ten others together: name the inputs to leave them out.
 
 Add `--file turn2.md` to run the follow-up turn instead. Each `turn2.md` holds the input, the first reply that release 0.10.0 gave, and scripted answers to its questions; `reference-turn2.md` lists the decisions still open after those answers. The first reply is fixed, so a turn-2 score does not depend on what a new first reply would ask.
 
@@ -54,6 +54,29 @@ One count is made by hand:
 The first record is [baseline-size.md](baseline-size.md). Its three runs each had 71 requirements, but one input's count differed by up to 5 between runs, and so did each half's total. Treat a difference of fewer than six requirements in a total as no change.
 
 For a saved file, `python3 evals/write-spec/benchmark/size.py --file <requirements.md>` counts the written requirements by the first source their `Source` comment names, and the coverage-gap questions by the source of the requirement each names. It is how a [real run](../../real-runs/) records where its requirements came from.
+
+## Lost statements
+
+A statement of the input that gets neither a requirement nor a question is lost without a trace, and the ten inputs above are too short to show it: the largest has seven open decisions. `dev-parcel-lockers` is a product requirements document of about 5,900 words whose 68 requirement rows each carry a label, a priority, and a release, most of them a phrase that names a feature ([#48](https://github.com/nibirsharif/agent-skills/issues/48)). It is run as a real document is: the document is a file in the input's `project/` folder, the project sets `spec_output_dir`, and the skill saves a requirements file, which holds every open question and not only the ten a reply shows. The input's [bench.json](dev-parcel-lockers/bench.json) gives it a prompt without "chat only" and tells `bench.py` to keep the saved file beside the reply.
+
+```bash
+python3 evals/bench.py write-spec dev-parcel-lockers dev-parcel-lockers-update --model claude-sonnet-5-5 --label <name> --runs 3
+python3 evals/write-spec/benchmark/lost.py <name>
+```
+
+[lost.py](lost.py) counts each labelled statement once, as the first of these that holds:
+
+- **In a requirement:** the `Source` comment of a written requirement names its label.
+- **In a question:** the `Source` comment of a question names it.
+- **Stated:** the file names it anywhere else, or the reply does: a reason given for leaving it out.
+- **Area row:** the reference marks it as a row that names a whole area, nothing names it, and a requirement or a question names one of its detail rows.
+- **Lost:** none of these. The count is given for all statements and for those of the first release, since the reference also marks the rows the document puts in a later release.
+
+The count is by label, so it checks the trace and not the meaning. Read by hand what it cannot see: whether a requirement that names a row says what the row says, and whether a later-release row that nothing names is held back by a question about which releases the file covers, which is not a loss.
+
+`dev-parcel-lockers-update` runs in the same project, with a requirements file already saved in it (the input's `dirty/` folder) that has lost 23 rows of the first release, and five answers that are not about those rows. It measures whether a loss that is in the file is found on a later turn.
+
+Neither input has a `turn2.md` or a list of open decisions, so neither is in the totals of 49. A first reply costs about $0.90 and an update about $0.70, against $0.17 for one of the ten inputs above. The records are [baseline-lost.md](baseline-lost.md) and [after-trace.md](after-trace.md).
 
 ## Changing the references
 

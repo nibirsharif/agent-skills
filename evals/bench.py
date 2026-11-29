@@ -9,13 +9,22 @@ sees: the decisions the input leaves open, or the faults planted in its project.
 folder beside it runs in a copy of that folder, set up as run.py sets up a fixture: committed on main, then
 the input's branch/ folder committed on the branch feature-work, then its dirty/ folder left uncommitted.
 Replies go to evals/<skill>/runs/bench-<label>/<name>.md, with the run's cost, model ID, and Claude Code
-version in <name>.json and the transcript in <name>.jsonl. With --runs N each input runs N times, all at once, and the replies are
-<name>-r1.md to <name>-r<N>.md: for a score that needs to know whether a reply repeats. See
+version in <name>.json and the transcript in <name>.jsonl. With --runs N each input runs N times, all at once,
+and the replies are <name>-r1.md to <name>-r<N>.md: for a score that needs to know whether a reply repeats. See
 evals/<skill>/benchmark/README.md for how the replies are scored.
+
+An input's folder may hold a bench.json with any of these keys:
+
+- "prompt": the prompt for this input, in place of the one in the skill's config.json.
+- "project": another input's project folder to run in, with this input's own dirty/ folder over it.
+- "keep": patterns of files the agent writes in its folder, such as a saved requirements file, which the reply
+  does not hold. They are copied to <name>.files/ under their own paths.
+- "timeout_seconds": the time limit for one run, in place of 600.
 """
 
 import argparse
 import json
+import shutil
 import sys
 import tempfile
 import time
@@ -26,15 +35,28 @@ import grading
 import run
 
 
+def keep(work, patterns, into):
+    """Copy the files of the agent's folder that match an input's "keep" patterns, under their own paths."""
+    shutil.rmtree(into, ignore_errors=True)
+    for pattern in patterns:
+        for path in sorted(p for p in work.glob(pattern) if p.is_file()):
+            target = into / path.relative_to(work)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+
+
 def one(skill, config, name, source, out, model):
-    prompt = config["prompt"].replace("{input}", source.read_text())
+    own = source.parent / "bench.json"
+    own = json.loads(own.read_text()) if own.is_file() else {}
+    prompt = own.get("prompt", config["prompt"]).replace("{input}", source.read_text())
     with tempfile.TemporaryDirectory(prefix=f"{skill}-bench-") as tmp:
         tmp = Path(tmp)
         (tmp / "work").mkdir()
-        project = source.parent / "project"
+        project = source.parent / own.get("project", "project")
         run.prepare_work(project if project.is_dir() else None, source.parent, tmp / "work")
         cmd = run.default_agent(config, run.build_plugin(skill, tmp / "plugin"), model) + [prompt]
-        code, stdout, stderr = run.run_command(cmd, tmp / "work", run.DEFAULT_TIMEOUT)
+        code, stdout, stderr = run.run_command(cmd, tmp / "work", own.get("timeout_seconds", run.DEFAULT_TIMEOUT))
+        keep(tmp / "work", own.get("keep", []), out.with_suffix(".files"))
     if code != 0:
         out.with_suffix(".err").write_text(stderr or stdout)
         return f"FAIL  {name}: {run.agent_error(stdout, stderr)}"
