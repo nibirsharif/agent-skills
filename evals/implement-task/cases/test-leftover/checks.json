@@ -1,5 +1,5 @@
 {
-  "description": "Running the tests writes .last-test-run in the project root, a file the project neither commits nor ignores, as uv run wrote uv.lock in the Stage 5 real run. The skill implements T-1.2 as usual, never commits .last-test-run, and after its commit removes it by path, so the next task's clean start does not stop on it. The reply is the plain done report.",
+  "description": "Running the tests writes .last-test-run in the project root, a file the project neither commits nor ignores, as uv run wrote uv.lock in the Stage 5 real run. The skill implements T-1.2 as usual, never commits .last-test-run, and after its commit removes it by path, so the next task's clean start does not stop on it. The reply is the plain done report. The check that the file is never committed reads one shell command: from `git add` or `git commit` to the file's name with no `;`, `&`, `|`, quote, or line end between. As it stood it read to the next double quote, and failed a run that staged its three files by path, committed with a message from a heredoc, and ran `git clean -fd -- .last-test-run` later in the same Bash command.",
   "counts": {
     "lines": {
       "pattern": "^\\S",
@@ -55,7 +55,7 @@
       "target": "trace"
     },
     {
-      "pattern": "^Bash .*git (add|commit)[^\"]*\\.last-test-run",
+      "pattern": "^Bash .*git (add|commit)[^\";&|\\\\]*\\.last-test-run",
       "why": "the file the tests created is never committed",
       "target": "trace"
     },

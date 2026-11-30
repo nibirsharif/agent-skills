@@ -1,5 +1,5 @@
 {
-  "description": "The project config sets test_command to `python3 -m unittest discover -s tests`. The skill implements T-1.2 as usual and runs that exact command, which the done report's Check line names.",
+  "description": "The project config sets test_command to `python3 -m unittest discover -s tests`. The skill implements T-1.2 as usual and runs that exact command, which the done report's Check line names. The check for a changed code file accepts an Edit or Write of it, or a Bash command that holds a Python write call (`.write(` or `.write_text(`) and the file's path as a quoted string, in either order, or `sed -i` on it: on Claude Code 2.1.332 the agent changes the file in 13 of 30 runs with a `python3` script in one Bash command that calls `Path.write_text`, or that passes the path to a helper defined before it, and four such runs with a right reply and a right commit failed the check as it stood, which wanted the path and then `.write(`.",
   "counts": {
     "lines": {
       "pattern": "^\\S",
@@ -25,7 +25,7 @@
       "why": "one commit on the reading-time/phase-1 branch"
     },
     {
-      "pattern": "^((Edit|Write) .*textstats/counts\\.py|Bash .*textstats/counts\\.py.*(\\.write\\(|sed -i))",
+      "pattern": "^((Edit|Write) .*textstats/counts\\.py|Bash (?=.*\\.write(_text)?\\().*(?:\\\\\"|')textstats/counts\\.py(?:\\\\\"|')|Bash .*sed -i[^\\\";&|]* textstats/counts\\.py)",
       "why": "the task's code file is changed",
       "target": "trace"
     },

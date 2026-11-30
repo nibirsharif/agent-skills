@@ -20,7 +20,7 @@ Your reply is one of three things, and its first character is the first characte
 2. **A stop line**, word for word, and nothing else: the line [scripts/pick_task.py](scripts/pick_task.py) prints after `stop`, or one of those in [references/implement-rules.md](references/implement-rules.md#stop-lines).
 3. **The questions**, when the task leaves a choice that the code, the task, the plan, and the requirements do not decide, or the lookup's one question when it cannot tell which `tasks.md` to use.
 
-The reply is only that: no preface, no reason before a stop line, no summary or next steps after it, and no code fence or backticks around it. Write no text between tool calls.
+The reply is only that: no preface, no reason before a stop line, no summary or next steps after it, and no code fence or backticks around it. Write no text between tool calls but step 7's line.
 
 The last message you write is the reply. It starts with `T-` for a done report or with the stop line's own first word, never with a sentence about what you found ("FR-004 is blocked by Q-001. Per the rules, this is a stop.").
 
@@ -44,7 +44,7 @@ Work silently: do not say what you found, which rule applies, or why you stop. A
 4. **Implement** within the task's Files, test included, as the rules' scope and test sections say.
 5. **Run the check** in Done when, then the full test suite, then the check commands (the project's lint, format, and type checks), as the rules' test section says.
 6. **Validate** against the rules' checklist.
-7. **Set Status to `Done`** in `tasks.md`, **commit** as the rules' git section says (the spec files first, if they were not committed yet), remove the untracked files your commands left behind, as that section says, and reply with the done report.
+7. **Set Status to `Done`** in `tasks.md`, **commit** as the rules' git section says (the spec files first, if they were not committed yet), writing the line `Committing.` before the task's commit command, remove the untracked files your commands left behind, as that section says, and reply with the done report.
 
 ## Finding the files
 

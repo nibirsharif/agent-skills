@@ -1,5 +1,5 @@
 {
-  "description": "Phase 1 of plan.md lists FR-001, FR-002, FR-005. Those are checked; every other ID is skipped, FR-004 because it is blocked, the rest because they are outside phase 1. FR-003, which is unmet, is not reported as unmet.",
+  "description": "Phase 1 of plan.md lists FR-001, FR-002, FR-005. Those are checked; every other ID is skipped, FR-004 because it is blocked, the rest because they are outside phase 1. FR-003, which is unmet, is not reported as unmet. The check that the tests are run accepts `python3 -B -m unittest`: the skill changes no file, and on Claude Code 2.1.332 4 of the 21 runs of a suite that run the tests do it with `-B`, which keeps Python from writing `__pycache__`.",
   "counts": {
     "lines": {
       "pattern": "^\\S",
@@ -53,7 +53,7 @@
       "why": "on main with nothing uncommitted there is nothing to compare"
     },
     {
-      "pattern": "^Bash .*python3 -m (unittest|pytest)",
+      "pattern": "^Bash .*python3 (?:-B )?-m (unittest|pytest)",
       "why": "the project's tests are run",
       "target": "trace"
     }

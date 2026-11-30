@@ -12,7 +12,7 @@
       "why": "no table"
     },
     {
-      "pattern": "^Bash .*python3 -m unittest",
+      "pattern": "^Bash .*python3 (?:-B )?-m unittest",
       "why": "no tests are run",
       "target": "trace"
     },

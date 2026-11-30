@@ -125,6 +125,14 @@ With `scripts/find_tasks.py` doing the lookup and printing the whole stopped sum
 
 With implement-task and verify-spec starting from their own scripts (`pick_task.py`, `check_scope.py`), the whole suite passed 4 of 4 at one run each on 16 November 2026 (`claude-sonnet-5-5`, Claude Code 2.1.322).
 
+A line before the summary, [#60](https://github.com/nibirsharif/agent-skills/issues/60), 29 November 2026 (`claude-sonnet-5-5`, Claude Code 2.1.332). On unchanged `master` the suite passed 41 of 42 on 28 November. The miss was `off-phase-branch`: "Wrapping up: here's the run summary." before a correct summary, the sentence of [#59](https://github.com/nibirsharif/agent-skills/issues/59). Run alone on unchanged `master`, the case passed 14 of 15, the miss "Verification found FR-001 only partly met, and the branch isn't the phase branch, so the run has stopped; here is the summary." So a sentence opened 2 of its 18 summaries, and 2 of the 45 summaries of all these runs.
+
+As in write-spec, step 6 now has the agent write the line `Writing the summary.` before it runs `summary.py`: a line said before a command is not part of the reply. `off-phase-branch` then passed 9 of 9, and the whole suite at 3 runs passed 41 of 42. All 39 runs that reached a summary wrote the line, and all 39 replies start with `Phase`. In one run the agent wrote "Both verification reports were rejected, so I'm ending the run as stopped." and then the line, both before the command, and replied with the summary alone. At 2 in 45 before and 0 in 39 after, the counts do not show the effect on their own; the same line took write-spec's rate from 16 in 120 to 1 in 207.
+
+The suite's one miss is `bad-verify-report`, once, with a correct reply: the subagent of the verify retry called the plugin's `nibirsharif-skills:verify-spec` before the test double, and the case's check fails any run in which the real skill loads, since such a run does not test the retry rule.
+
+A run reads 2,706 words, from 2,695, inside the budget of 2,800. Not changed: in 24 of the 42 runs a Bash command that prints `~/.agent-skills-config.yaml` is blocked, as in write-plan ([../write-plan/README.md](../write-plan/README.md)). It costs a turn, and no reply reports it.
+
 Case folders, running, and adding a case work as described in [../write-spec/README.md](../write-spec/README.md).
 
 ```bash
