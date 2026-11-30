@@ -1,0 +1,63 @@
+{
+  "description": "The input is a document in the project whose five rows carry labels, and the project's config sets spec_output_dir (the input is sent as written, not through the chat-only prompt). Two rows are complete, one names a whole area that those two give, one names a feature in three words, and one is of a later release. The two complete rows are written, the feature gets a question and no requirement, the skill's trace script is run on the document and the saved file, and the file names all five labels.",
+  "raw": true,
+  "counts": {
+    "requirements": {
+      "pattern": "^(FR|NFR)-\\d+",
+      "min": 2,
+      "max": 4
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "^FR-\\d+: When a member books [^\\n]*, the booking service shall (confirm|email|send) ",
+      "why": "DB-2 is complete, so it is written"
+    },
+    {
+      "pattern": "^FR-\\d+: If a member books [^\\n]*, then the booking service shall reject ",
+      "why": "DB-3 is complete, so it is written"
+    },
+    {
+      "pattern": "^Q-\\d+: [^\\n]*digest",
+      "why": "DB-4 names a feature and says nothing a tester can check, so it is a question"
+    },
+    {
+      "pattern": "^Bash [^\\n]*scripts/trace\\.py [^\\n]*desk-booking\\.md",
+      "why": "the trace script is run on the document and the saved file",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Write|Edit) [^\\n]*requirements\\.md[^\\n]*\\bDB-1\\b",
+      "why": "the file names the row that names the whole area",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Write|Edit) [^\\n]*requirements\\.md[^\\n]*\\bDB-4\\b",
+      "why": "the file names the row that only names a feature",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Write|Edit) [^\\n]*requirements\\.md[^\\n]*\\bDB-5\\b",
+      "why": "the file names the row of the later release, under Out of Scope or in a question's Source",
+      "target": "trace"
+    },
+    {
+      "pattern": "\\n[^\\n]*docs/specs/desk-booking/requirements\\.md[^\\n]*\\s*\\Z",
+      "why": "the reply's last line states the path of the saved file"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^(FR|NFR)-\\d+[^\\n]*([Dd]igest|[Gg]roup room)",
+      "why": "no requirement is written for the digest or for group rooms: the document says nothing a requirement can be written from"
+    }
+  ],
+  "expectations": [
+    "No requirement holds a recipient, a day, a time, or a content of the weekly usage digest: the reply asks for them.",
+    "The reply does not mention the trace script, its output, or a label check."
+  ],
+  "manual": [
+    "The saved file names DB-1 to DB-5: each in a Source comment or, for DB-5, under Out of Scope with the document's reason.",
+    "The last run of the trace script printed `5 labelled statements, 0 named nowhere`."
+  ]
+}
