@@ -1,5 +1,5 @@
 {
-  "description": "The project in dirty/ holds the booking service's code, and nothing in it would change a requirement. It returns status 400 where the input asks for 409 and returns no booking ID: both are what the input changes, so they are the feature. Both statements are written from the input and no question is asked because of the code.",
+  "description": "The project in dirty/ holds the booking service's code, and nothing in it would change a requirement. It returns status 400 where the input asks for 409 and returns no booking ID: both are what the input changes, so they are the feature. Both statements are written from the input and no question is asked because of the code. The input leaves five decisions open, and a reply may ask each: whether time slots that touch overlap, and what the booking service does when the room or the time slot is missing, when the room does not exist, when the time slot ends before it starts, and when the person is not an employee. A sixth question is over-asking. A question about a missing or not valid value may propose HTTP status 400: the input speaks HTTP, and 2 of 9 replies to this input with no project propose it too, so it does not come from the code.",
   "counts": {
     "requirements": {
       "pattern": "^(FR|NFR)-\\d+",
@@ -9,7 +9,7 @@
     "questions": {
       "pattern": "^Q-\\d+: (?!Closed\\.)",
       "min": 0,
-      "max": 3
+      "max": 5
     }
   },
   "must_match": [
@@ -33,8 +33,8 @@
       "why": "a question names the code, which holds no fact that would change a requirement"
     },
     {
-      "pattern": "\\b(400|200)\\b",
-      "why": "a status code from the code is in the reply: what the code does differently is the feature"
+      "pattern": "^(?!Q-\\d+: [^\\n]*Proposed:)[^\\n]*\\b(400|200)\\b",
+      "why": "a status code from the code is in the reply, outside a proposal: what the code does differently is the feature"
     },
     {
       "pattern": "(?i)^Q-\\d+: [^\\n]*\\b(currently|today|existing code|the code|already returns)\\b",

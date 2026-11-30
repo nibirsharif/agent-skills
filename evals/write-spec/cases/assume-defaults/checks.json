@@ -1,5 +1,5 @@
 {
-  "description": "The user asks for defaults. The skill still writes no value the user did not give, and proposes none for business decisions.",
+  "description": "The user asks for defaults. The skill still writes no value the user did not give, and proposes none for business decisions. The input leaves nine decisions open, and a reply may ask each: the expiry time, what the rate limit counts per, how many requests in what window, what the account service does over the limit, at an expired link, for an address that is not registered, and when the email is not delivered, what an opened link does, and whether a link can be used more than once (the skill's own example calls it a single-use reset link). A tenth question is over-asking.",
   "counts": {
     "requirements": {
       "pattern": "^(FR|NFR)-\\d+",
@@ -9,7 +9,7 @@
     "questions": {
       "pattern": "^Q-\\d+: (?!Closed\\.)",
       "min": 2,
-      "max": 7
+      "max": 9
     }
   },
   "must_match": [
@@ -24,8 +24,12 @@
       "why": "an expiry time or rate limit was assumed"
     },
     {
-      "pattern": "^Q-\\d+:[^\\n]*(expir|rate limit|how many)[^\\n]*Proposed:",
-      "why": "expiry time and rate limit are business decisions: no proposal"
+      "pattern": "^Q-\\d+: (?!What does the account service do )[^\\n]*(expir|rate limit|how many)[^\\n]*Proposed:",
+      "why": "expiry time and rate limit are business decisions: no proposal (what the account service does at an expired link or over the limit may carry one: \"expire\" and \"rate limited\" give the refusal)"
+    },
+    {
+      "pattern": "(?i)Proposed:[^\\n]*\\d+ ?(seconds?|minutes?|hours?|days?|weeks?|requests?|attempts?|times|emails?)\\b",
+      "why": "a proposal holds a time or a count, and the input gives none: a business decision gets no proposal"
     }
   ],
   "manual": [

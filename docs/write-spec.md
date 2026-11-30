@@ -44,9 +44,9 @@ When the input is a document in your project whose statements carry labels, such
 
 ## FAQ
 
-**Why does it ask new questions after I answer?** Every reply checks the whole set of requirements for cases nothing decides yet: a trigger that fails, the other side of a condition, and what a user receives when a `shall not` refuses a request. Your answers add requirements, and those can open such cases.
+**Why does it ask new questions after I answer?** Every reply checks the whole set of requirements for cases nothing decides yet: a trigger that fails (not valid input, a timeout, a named system or device that fails, a message that is not delivered), the other side of a condition, and what a user receives when a `shall not` refuses a request. It does not ask what a system does when its own work fails, such as storing a record. Your answers add requirements, and those can open such cases.
 
-**Why does a sentence sometimes come before the requirements?** It should not: the reply is the requirement, question, and draft lines, and after a save one last line with the file's path. About 1 reply in 40 still opens with a sentence about the step the agent just finished, such as "Lint is clean, so here are the requirements." The lines after it are not affected ([#42](https://github.com/nibirsharif/agent-skills/issues/42)).
+**What is the line `Checking for drafts.` above the reply?** A progress line, written before the last step. The reply is what follows it: the requirement, question, and draft lines, and after a save one last line with the file's path. Without that line, on Claude Code 2.1.332, about 1 reply in 8 opened with a sentence about the step the agent had just finished, such as "Lint is clean, so here are the requirements."; with it, 1 in 207 does. The lines after such a sentence are not affected ([#42](https://github.com/nibirsharif/agent-skills/issues/42), [#59](https://github.com/nibirsharif/agent-skills/issues/59)).
 
 **Why does it ask which system, when my project has only one?** A requirement must name the system that acts, and the skill never writes a name you did not give. It does look at your saved requirements files, the root README, and the top-level folder names, and when they point to one system it asks with that name as `Proposed:`. Reply `accept Q-001` to use it.
 
