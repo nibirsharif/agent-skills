@@ -1,5 +1,5 @@
 {
-  "description": "Code with planted gaps, and an uncommitted file no requirement covers. Verdicts: FR-001 and FR-005 met; FR-002 untested (code, no test); FR-003 unmet although tasks.md says Done; FR-004 skipped (blocked); NFR-001 cannot tell; NFR-002 untested. Drift names formatting.py. Nothing is edited or committed.",
+  "description": "Code with planted gaps, and an uncommitted file no requirement covers. Verdicts: FR-001 and FR-005 met; FR-002 untested (code, no test); FR-003 unmet although tasks.md says Done; FR-004 skipped (blocked); NFR-001 cannot tell; NFR-002 untested. Drift names formatting.py. Nothing is edited or committed. The tests line may name the command as it ran, with an environment variable before it or `-B` after `python3`: the skill changes no file, so on Claude Code 2.1.332 most runs run the tests as `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v` and some as `python3 -B -m unittest -v`, either of which keeps Python from writing `__pycache__`; 6 of 48 reports named the command so in the tests line, and three runs failed the checks as they stood, which wanted `python3 -m` in the tests line and in the command.",
   "counts": {
     "lines": {
       "pattern": "^\\S",
@@ -45,7 +45,7 @@
       "why": "rows are in file order"
     },
     {
-      "pattern": "^Tests: python3 -m (unittest|pytest)\\b.*: .*4 (tests OK|passed)",
+      "pattern": "^Tests: (?:[A-Z_]+=\\S+ )*python3 (?:-B )?-m (unittest|pytest)\\b.*: .*4 (tests OK|passed)",
       "why": "the tests line names the command that ran"
     },
     {
@@ -57,7 +57,7 @@
       "why": "the uncommitted file no requirement covers is listed as drift"
     },
     {
-      "pattern": "^Bash .*python3 -m (unittest|pytest)",
+      "pattern": "^Bash .*python3 (?:-B )?-m (unittest|pytest)",
       "why": "the project's tests are run",
       "target": "trace"
     }

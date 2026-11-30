@@ -52,6 +52,13 @@ Verdict rules for [#23](https://github.com/nibirsharif/agent-skills/issues/23), 
 
 The suite has no case for the new rules: the `textstats` fixture has one module and one way in, so only the benchmark shows them.
 
+On Claude Code 2.1.332, [#60](https://github.com/nibirsharif/agent-skills/issues/60), 29 November 2026 (`claude-sonnet-5-5`). The skill is unchanged. On unchanged `master` the suite passed 25 of 27 on 28 November, and 25 of 27 again on 29 November. Three of the four misses are faults of the checks, and the fourth did not repeat:
+
+- The test command. The skill changes no file, and on 2.1.332 most runs keep Python from writing `__pycache__` when they run the tests. Of the 54 runs here that run them (the two suites, and 12 runs of two cases alone), 40 run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v`, 5 run `python3 -B -m unittest -v`, and 9 the plain command. 6 of 48 reports name the command so in the `Tests:` line, which is the command that ran. The checks wanted `python3 -m` at the start of the `Tests:` line (`mixed-spec`, once in each suite) and in the Bash command (`phase-scope`, once, with `-B`). They now accept an environment variable before `python3` in the `Tests:` line and `-B` after it in both, the cases' descriptions say why, and `missing-requirements`, where no tests may run, fails `-B` too. `VerifySpecTestCommandChecks` in `tests/test_evals.py` holds each form.
+- `routing-verify`, once on 28 November: `Tally: 2 met, 2 untested, 1 unmet, 1 cannot tell, 1 skipped`, right counts in another order than the skill gives. It did not repeat: 1 of the 48 reports of these runs, and 0 of 12 when `mixed-spec` and `routing-verify` ran alone at 6 runs each. Nothing was changed for it.
+
+Graded with the changed checks, the suite of 29 November passes 27 of 27 and the one of 28 November 26 of 27. These are the saved replies graded again, not new runs.
+
 Case folders, the golden and bad replies, running, and adding a case work as described in [../write-spec/README.md](../write-spec/README.md). Checks with `"target": "trace"` read the agent's tool calls. Work through each case's "Review by hand" list: the checks cannot tell whether a cited line is the right one.
 
 ```bash

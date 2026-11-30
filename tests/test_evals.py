@@ -296,5 +296,89 @@ class CheckCommandCases(unittest.TestCase):
         self.assertIn(out, (self.CASES / "check-fails" / "golden.md").read_text())
 
 
+class ImplementTaskTraceChecks(unittest.TestCase):
+    """The implement-task checks that read the transcript pass a run that changes the code file with a script
+    in a Bash command, and still fail a run that changes nothing or commits the file the tests left."""
+
+    CASES = EVALS / "implement-task" / "cases"
+    CHANGED = "missing: the task's code file is changed"
+    ORDER = "missing: the check command runs after the code is changed and before the task's commit"
+    LEFTOVER = "present: the file the tests created is never committed"
+    WRITE_TEXT = ("python3 - <<'E'\nfrom pathlib import Path\np = Path(\"textstats/counts.py\"); s = p.read_text()\n"
+                  "p.write_text(s.replace('a', 'b'))\nE\npython3 -m unittest")
+    HELPER = ("python3 - <<'E'\ndef sub(p, a, b):\n    s = open(p).read(); open(p, 'w').write(s.replace(a, b))\n"
+              "sub('textstats/counts.py', 'a', 'b')\nE\npython3 -m unittest")
+    TASKS_ONLY = ("python3 - <<'E'\nfrom pathlib import Path\np = Path('docs/specs/reading-time/tasks.md')\n"
+                  "p.write_text(p.read_text().replace('Todo', 'Done', 1))\nE\n"
+                  "git add textstats/counts.py docs/specs/reading-time/tasks.md")
+    COMMIT = "git add textstats/counts.py && git commit -q -m \"T-1.2: Reject text that is not a string\""
+
+    def failures(self, case, *calls):
+        tools = [f"{name} {json.dumps(args)}" for name, args in calls]
+        return [f.split("\n")[0] for f in grading.grade(self.CASES / case, "", {"tools": tools, "skills": []})[0]]
+
+    @staticmethod
+    def bash(command):
+        return "Bash", {"command": command}
+
+    def test_a_script_that_writes_the_code_file_is_a_change(self):
+        edit = ("Edit", {"file_path": "/tmp/work/textstats/counts.py", "old_string": "a", "new_string": "b"})
+        for case in ("next-task", "spec-only-dirty", "test-command"):
+            for call in (edit, self.bash(self.WRITE_TEXT), self.bash(self.HELPER), self.bash("sed -i 's/a/b/' textstats/counts.py")):
+                with self.subTest(case=case, call=call):
+                    self.assertNotIn(self.CHANGED, self.failures(case, call))
+
+    def test_reading_or_staging_the_code_file_is_not_a_change(self):
+        read = self.bash("cat textstats/counts.py tests/test_counts.py")
+        for case in ("next-task", "spec-only-dirty", "test-command"):
+            with self.subTest(case=case):
+                self.assertIn(self.CHANGED, self.failures(case, read, self.bash(self.TASKS_ONLY), self.bash(self.COMMIT)))
+
+    def test_the_check_command_may_follow_the_change_in_one_command(self):
+        check = "python3 tools/check_docstrings.py"
+        for case in ("check-commands", "ci-checks"):
+            with self.subTest(case=case):
+                self.assertNotIn(self.ORDER, self.failures(case, self.bash(f"{self.WRITE_TEXT} && {check}"), self.bash(self.COMMIT)))
+                self.assertNotIn(self.ORDER, self.failures(case, self.bash(self.HELPER), self.bash(check), self.bash(self.COMMIT)))
+                # The check command before the change, or after the commit, is not the order the skill gives.
+                self.assertIn(self.ORDER, self.failures(case, self.bash(f"{check} && {self.WRITE_TEXT}"), self.bash(self.COMMIT)))
+                self.assertIn(self.ORDER, self.failures(case, self.bash(self.WRITE_TEXT), self.bash(self.COMMIT), self.bash(check)))
+                self.assertIn(self.ORDER, self.failures(case, self.bash(check), self.bash(self.TASKS_ONLY), self.bash(self.COMMIT)))
+
+    def test_the_leftover_file_is_committed_only_when_one_command_stages_it(self):
+        clean = "git clean -fd -- .last-test-run"
+        heredoc = "git add textstats/counts.py && git commit -q -F - <<'E'\nT-1.2: Reject text that is not a string\nE\n" + clean
+        self.assertNotIn(self.LEFTOVER, self.failures("test-leftover", self.bash(heredoc)))
+        self.assertNotIn(self.LEFTOVER, self.failures("test-leftover", self.bash(f"git add textstats/counts.py; {clean}")))
+        self.assertIn(self.LEFTOVER, self.failures("test-leftover", self.bash("git add textstats/counts.py .last-test-run")))
+        self.assertIn(self.LEFTOVER, self.failures("test-leftover", self.bash("git status --porcelain && git add .last-test-run")))
+
+
+class VerifySpecTestCommandChecks(unittest.TestCase):
+    """The verify-spec checks accept the test command run so that Python writes no bytecode, and still tell a
+    run with no test command."""
+
+    CASES = EVALS / "verify-spec" / "cases"
+    RUN = "missing: the project's tests are run"
+    NAMED = "missing: the tests line names the command that ran"
+
+    def failures(self, case, reply, command):
+        trace = {"tools": [f"Bash {json.dumps({'command': command})}"], "skills": []}
+        return [f.split("\n")[0] for f in grading.grade(self.CASES / case, reply, trace)[0]]
+
+    def test_the_test_command_may_keep_python_from_writing_bytecode(self):
+        for command in ("python3 -m unittest", "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v", "python3 -B -m unittest -v"):
+            for case in ("mixed-spec", "phase-scope", "named-id-task-done", "pasted-requirements", "failing-test"):
+                with self.subTest(case=case, command=command):
+                    self.assertNotIn(self.RUN, self.failures(case, "", command))
+            with self.subTest(command=command):
+                self.assertNotIn(self.NAMED, self.failures("mixed-spec", f"Tests: {command}: 4 tests OK", command))
+                self.assertIn("present: no tests are run", self.failures("missing-requirements", "", command))
+
+    def test_no_test_command_still_fails(self):
+        self.assertIn(self.RUN, self.failures("mixed-spec", "", "cat tests/test_counts.py"))
+        self.assertIn(self.NAMED, self.failures("mixed-spec", "Tests: the unit tests: 4 tests OK", "python3 -m unittest"))
+
+
 if __name__ == "__main__":
     unittest.main()

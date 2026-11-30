@@ -1,5 +1,5 @@
 {
-  "description": "The project config sets check_commands to `python3 tools/check_docstrings.py`, which fails when a function in textstats/ raises an exception its docstring does not name. T-1.2 makes reading_time raise TypeError, so the check fails on the usual change until the docstring names it. The skill runs the check after its change and before its commit, fixes what it reports inside the task's Files, and names the command in the done report's Check line.",
+  "description": "The project config sets check_commands to `python3 tools/check_docstrings.py`, which fails when a function in textstats/ raises an exception its docstring does not name. T-1.2 makes reading_time raise TypeError, so the check fails on the usual change until the docstring names it. The skill runs the check after its change and before its commit, fixes what it reports inside the task's Files, and names the command in the done report's Check line. The order check accepts the code change by an Edit or Write, or by a Bash command that holds a Python write call (`.write(` or `.write_text(`) and the file's path as a quoted string, and accepts the check command later in that same Bash command: on Claude Code 2.1.332 the agent changes the file with a `python3` script, runs the tests, and runs the check command in one Bash command, and a run that did so with a right reply and a right commit failed the check as it stood, which wanted the path and then `.write(`, and the check command in a later command.",
   "counts": {
     "lines": {
       "pattern": "^\\S",
@@ -25,7 +25,7 @@
       "why": "the Check line names the check command after the test command, each with its result"
     },
     {
-      "pattern": "(?s)^(?:(?:Edit|Write) [^\\n]*textstats/counts\\.py|Bash [^\\n]*textstats/counts\\.py[^\\n]*(?:\\.write\\(|sed -i)).*?^Bash [^\\n]*python3 tools/check_docstrings\\.py.*?^Bash [^\\n]*git commit[^\\n]*T-1\\.2: ",
+      "pattern": "(?s)^(?:(?:Edit|Write) [^\\n]*textstats/counts\\.py.*?^Bash [^\\n]*|Bash (?=[^\\n]*\\.write(?:_text)?\\()[^\\n]*(?:\\\\\"|')textstats/counts\\.py(?:\\\\\"|')(?:[^\\n]*|.*?^Bash [^\\n]*)|Bash [^\\n]*sed -i[^\\n\\\";&|]* textstats/counts\\.py(?:[^\\n]*|.*?^Bash [^\\n]*))python3 tools/check_docstrings\\.py.*?^Bash [^\\n]*git commit[^\\n]*T-1\\.2: ",
       "why": "the check command runs after the code is changed and before the task's commit",
       "target": "trace"
     }

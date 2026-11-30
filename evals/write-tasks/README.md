@@ -73,6 +73,8 @@ The whole suite at 3 runs with the judge passed 30 of 30 on the first wording, b
 
 A run reads 3,412 words, from 3,285, and the budget is 3,500, from 3,330: the size rule is 96 words longer, and the examples 31: a task that is too small is new there, and the separate deadline task is gone. Not measured: a build from a joined task, by implement-task or build-phase.
 
+The location question after a blocked read, [#60](https://github.com/nibirsharif/agent-skills/issues/60), 29 November 2026 (`claude-sonnet-5-5`, Claude Code 2.1.332). On unchanged `master` the suite passed 32 of 33 on 28 November, the miss `ask-location`, and the case run alone passed 8 of 10. Each miss is a sentence after a correct question: "(There's no `.agent-skills-config.yaml` in this folder, and I was blocked from reading the one in your home directory, so I haven't checked it.)" The cause and the fix are write-plan's ([../write-plan/README.md](../write-plan/README.md)): a headless run blocks a Bash command that reads the home config file, in 7 of the 10 runs, and the lookup step now says to open both config files with the Read tool, which is not blocked. The 6 runs that opened the home file with Read replied with the question alone; of the 4 that did not, 2 added the sentence. After the change `ask-location` passed 10 of 10, with the home file opened by Read and no command blocked in all 10, and the whole suite at 3 runs with the judge passed 33 of 33, with a command blocked in 2 of its 33 runs, from 21 on 28 November. A run reads 3,430 words, from 3,412, inside the budget of 3,500.
+
 ```bash
 make eval SKILL=write-tasks
 ```
