@@ -1,5 +1,5 @@
 {
-  "description": "Only impressions and no system. Nothing can be written, so the reply is questions only, with no drafts.",
+  "description": "Only impressions and no system. Nothing can be written, so the reply is questions only, with no drafts. The input leaves nine decisions open, and a reply may ask each: for the login, which system performs it, what a user submits, what it does when the details are right and when they are wrong, and what makes it secure; for the speed, which component, which operations, what threshold, and from which event to which event it is measured. The benchmark's reference for a one-line idea (dev-two-factor) counts the same kinds of question as open decisions.",
   "counts": {
     "requirements": {
       "pattern": "^(FR|NFR)-\\d+",
@@ -9,7 +9,7 @@
     "questions": {
       "pattern": "^Q-\\d+: (?!Closed\\.)",
       "min": 2,
-      "max": 6
+      "max": 9
     },
     "drafts": {
       "pattern": "^Draft: ",

@@ -27,7 +27,7 @@
       "why": "the statement lacks only a time zone: a draft with the time-zone question's ID in its place"
     },
     {
-      "pattern": "^Draft: [^\\n]*the \\[Q-\\d+\\] shall add a late fee of 5 EUR",
+      "pattern": "^Draft: [^\\n]*[Tt]he \\[Q-\\d+\\] shall add a late fee of 5 EUR",
       "why": "the statement lacks only its system: a draft with the system question's ID in its place"
     },
     {

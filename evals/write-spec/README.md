@@ -75,7 +75,72 @@ On 28 November 2026 the suite was run at 3 runs with the judge for [#48](https:/
 - The same cases fail with and without the change, on the same checks, so the fall is not the change's. What the cases read did not change between 27 and 28 November either: the commits between are records.
 - Two things moved. Replies ask more questions: the bounds that fail were set with room above what 2.1.327 asked. And a sentence before the reply, about 1 reply in 40 on 27 November ([below](#a-sentence-before-the-reply)), is in 8 of the 42 `master` replies.
 - The same day's runs on a large document point the same way. The real run's document, which on 2.1.327 gave 38 requirements and 15 questions, gave 28 to 49 requirements and 72 to 116 questions in three runs ([baseline-lost.md](benchmark/baseline-lost.md)).
-- Not looked into here: whether the bounds or the skill should move, and what `prd-solar-monitoring` writes in place of the `Where` requirement.
+- Looked into for [#59](https://github.com/nibirsharif/agent-skills/issues/59): [below](#what-moved-and-what-was-changed).
+
+### What moved, and what was changed
+
+[#59](https://github.com/nibirsharif/agent-skills/issues/59). On 28 November the suite was run on unchanged `master` with both Claude Code versions the same hour, 3 runs with the judge, on `claude-sonnet-5-5`:
+
+| Claude Code | Passed | Questions in the 42 replies | Replies that open with a sentence |
+|-------------|--------|-----------------------------|-----------------------------------|
+| 2.1.327 | 42 of 42 | 151 | 0 |
+| 2.1.332 | 26 of 42 | 196 | 2 |
+
+So the fall follows the Claude Code version. Every run of both read the same `ears-rules.md`, `examples.md`, and `drafts.md`, and a run's output and thinking tokens are the same on both (about 3,000 and 1,350). What changed in Claude Code is not known: its system prompt is not in a transcript.
+
+**Three changes to the skill.** All are in what every run reads, which is 5,321 words of the 5,330 allowed, from 5,312.
+
+| What moved on 2.1.332 | The change | Before, on 2.1.332 | After |
+|-----------------------|------------|--------------------|-------|
+| A sentence before the reply: "Returning the linted requirements and open questions now." | Step 7 of the workflow has the agent write the line `Checking for drafts.` before it reads `drafts.md`. | 16 of 120 replies in three suite runs, 15 of them in the 27 of `propose-system`, `followup-answers`, and `followup-first-requirements` | 1 of 207 replies in the five suite runs since, and 0 of the 45 of those three cases |
+| A coverage-gap question about the named system failing at its own response: "What does the booking service do when storing a booking fails?" | The trigger-failing gap is a system or device the requirement names, or a message the response sends that is not delivered. The named system failing at its own work is listed as not a gap. | In 9 or 10 replies of each suite run, and in none on 2.1.327 | In 2 of 90 replies in the two suite runs on the final text, both in `clean-feature`, about the CSV file |
+| "Where the battery add-on is installed" written with `While`, in `prd-solar-monitoring` | The first keyword question names an installed module or add-on as a feature, and no longer asks whether it "cannot change while the system runs". | `While` in 9 of 9 replies, and in 0 of 6 on 2.1.327 | `Where` in 15 of 15 |
+
+- **Why the line works.** On 2.1.332 the agent says what it is doing once in about four runs of ten. In the three suite runs on the unchanged skill, 33 replies had such a line between two commands ("Lint is clean; reading the final drafting step before I reply.") and none of them opens with a sentence; 16 of the 87 others do. The line gives that sentence a place before the last step. The agent wrote it in 182 of the 192 replies that reach step 7, and the one reply that opened with a sentence since is one that did not write it. A person in an interactive session sees `Checking for drafts.` above the reply.
+- **Why own-work failures are not gaps.** Every response can fail inside the system that performs it, so the question fits every requirement and tells the user nothing about this feature. No reference list of the [benchmark](benchmark/README.md) holds one: the failures the references count are a named device (the temperature sensor) and a delivery (a webhook, a reminder email), which the rule still asks about.
+- **A rule that was tried and not kept:** about a statement that gives only an impression, or does not say what the system does, ask what it means and its system, "nothing else yet". `vague-only` then asked 4 or 5 questions, and the benchmark fell to 36 of 49, with dev-two-factor, the one-line idea, at 2 of 5 where it had been 5 of 5 in three runs: the questions it cut are open decisions of that reference.
+- To stay inside the budget two sentences of `ears-rules.md` that state no rule were cut: the names behind the EARS acronym, and the opening sentence of the coverage-gap section.
+
+**The benchmark**, three runs of the ten inputs on the final text, scored as in [after-trace.md](benchmark/after-trace.md) by the same judge model, against the three runs on `master` recorded there (both on 2.1.332):
+
+| | `master`: run 1 | 2 | 3 | Changed: run 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| dev: open decisions found, of 26 | 23 | 23 | 23 | 22 | 22 | 23 |
+| hold: open decisions found, of 23 | 17 | 18 | 19 | 18 | 17 | 16 |
+| Total, of 49 | 40 | 41 | 42 | 40 | 39 | 39 |
+| Questions | 72 | 85 | 86 | 80 | 83 | 82 |
+| Requirements written | 21 | 18 | 21 | 20 | 19 | 22 |
+
+The changed runs find 118 of 147 against 123, at the low end: the highest and lowest runs differ by three, the least the benchmark counts as a change. The three runs recorded for #48, whose change no chat reply reads, were 40, 39, and 40. Five of the six misses that `master` did not have (the text of the inline errors in hold-signup-form twice, a cursor that is not valid in hold-search-api twice, a delivery that fails after the last retry in dev-webhooks once) are in replies that ask ten questions and announce one to five more behind the limit. The sixth is one hold-smart-lock reply that did not ask about a door left open. None is a failure the rule now leaves out, and dev-two-factor is 5 of 5 in all three. Invented values were not scored.
+
+**Bounds changed in the cases.** A question that is a real open decision is not a fault, so where the replies on 2.1.332 ask only such questions the bound moved, and each case's `description` now lists the decisions it counts:
+
+| Case | Bound | The open decisions |
+|------|-------|--------------------|
+| `assume-defaults` | 8 questions, from 7 | The expiry time; what the rate limit counts per; how many requests in what window; what the account service does over the limit, at an expired link, for an address that is not registered, and when the email is not delivered; what an opened link does. |
+| `vague-only` | 9, from 6 | For the login: its system, what a user submits, what it does when the details are right and when they are wrong, and what makes it secure. For the speed: the component, the operations, the threshold, and the span it is measured over. The benchmark's reference for dev-two-factor counts the same kinds of question as open decisions. |
+| `followup-first-requirements` | 7 open questions, from 6 | Which system charges the fine, what a day is, when the fine is charged, and what the loan service does for a person who is not a member, for a book already on loan, for a scan that identifies no book, and when the kiosk or the loan service fails. |
+| `propose-system` | 4, from 3 | The system, which instant is the time of the upload, a reading whose timestamp is not later than it, and a reading whose timestamp is missing or cannot be read. |
+| `code-no-facts` | 5, from 3 | Whether time slots that touch overlap, a missing room or time slot, a room that does not exist, a time slot that ends before it starts, and a person who is not an employee. |
+
+Three patterns changed as well:
+
+- `assume-defaults`: the pattern for a proposed business decision matched `Proposed: reject the reset link.` on the question about an expired link. "Expire" gives that refusal, as the skill's own example for a link that expires writes it ([#27](https://github.com/nibirsharif/agent-skills/issues/27)), so the pattern now leaves out a question about what the account service does. A new check fails a proposal that holds a number, since the input gives none, and a `bad.md` holds a proposed expiry time, a proposed key for the rate limit, and a proposed HTTP status 429.
+- `code-no-facts`: the check for a status code from the code matched `Proposed: reject the booking and return HTTP status 400.` on a question about a missing or not valid value. That 400 does not come from the code: 2 of 9 replies to the same input with no project propose it, as 3 of 21 with the project do. The check now reads the lines outside a proposal.
+- `draft-slots`: the pattern for the late-fee draft wanted `the [Q-NNN] shall`, and a draft that keeps the input's sentence starts with `The [Q-NNN] shall`. It accepts both.
+
+Not changed: `clean-feature` (3 questions), `nfr-ids` (3), `followup-answers` (7 open), `draft-slots` (10), and every other check.
+
+**The suite after the changes**, 15 cases at 3 runs with the judge, `claude-sonnet-5-5`, Claude Code 2.1.332, 29 November 2026: **42 of 45**, none at the usage limit. A run of the same skill text five minutes earlier passed 39 of 45 as its cases then stood, and 43 of 45 graded with the bounds of `propose-system` and `code-no-facts` that were set after it.
+
+Still open:
+
+- `clean-feature` still asks what the export service does when creating the CSV file fails, in 2 of the 6 replies of those two runs, and with a question for the email not sent and another for the email that bounces it then passes its bound of 3: the two misses of the last run. Before the change 8 of 9 replies asked it.
+- `assume-defaults` asked a ninth question in 1 of the 6 (what a link that was already used does), and in 1 of the 6 proposed `HTTP status 429`, a number the input does not give, which the new check fails.
+- One `draft-slots` reply of the 207 opened with "Running the final check is done; I'm sending the requirements and questions now."
+- One `code-no-facts` reply in 6 asked four questions, which its bound now allows.
+- Whether the questions that the bounds now allow are too many for a user is not answered here. A reply is larger on 2.1.332 than on 2.1.327: 196 questions against 151 in the same 42 runs before the change, and 190 and 177 after it. The large document of the [lost-statements baseline](benchmark/baseline-lost.md), 88 to 189 questions a file, was not run again.
+- The other skills' suites were each run once on 2.1.332 and moved little: write-plan 28 of 30, write-tasks 32 of 33, verify-spec 25 of 27, implement-task 48 of 54, build-phase 41 of 42. Five of their 186 replies report the step just finished, as write-spec's did. They are listed in the issue and not looked into.
 
 ## Questions about the code
 
@@ -144,6 +209,8 @@ Not measured: the follow-up turn with drafts. `followup-first-requirements` and 
 | The text that was kept | 41 of 42 | `code-no-facts` opened with "No statement qualifies for a draft, so the reply stays as linted." |
 
 So about 1 reply in 40 that holds requirements still opens with a sentence (2 of the 72 here), as before the change, and a suite run of 42 has one more often than not. Each of them reports the step just finished: the lint, or the drafts. A rule against it is already the last thing the agent reads in both places, in the lint's last line and at the end of `drafts.md`. Showing that a further change helps at this rate needs a few hundred runs. It is left as it is: a person reads the reply, and the sentence changes neither the lines after it nor the saved file.
+
+On Claude Code 2.1.332 the rate rose to 16 replies in 120, and a line the agent writes before its last step brought it to 1 in 207: see [what moved, and what was changed](#what-moved-and-what-was-changed) ([#59](https://github.com/nibirsharif/agent-skills/issues/59)).
 
 `spec-dir`, the new case for the folder the script prints, passed 6 of 6 in the two suite runs: every run ran the script, read neither config file itself, and saved to `docs/specs/password-reset/requirements.md`. Three runs before them did the same and were failed only by [hooks.py](hooks.py), which did not yet allow the last line that states the saved file's path.
 

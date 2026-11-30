@@ -1,6 +1,6 @@
 # EARS Rules
 
-EARS (Easy Approach to Requirements Syntax, Mavin et al., Rolls-Royce) writes each requirement as one constrained sentence. These rules are the EARS ruleset plus stricter rules against ambiguity. Follow every rule without exception; a requirement is output only when it passes the [checklist](#checklist). The lint, [scripts/lint.py](../scripts/lint.py), catches the mechanical breaks: wording, clause order, banned words, open limits, missing time zones, and line format.
+EARS writes each requirement as one constrained sentence. These rules are the EARS ruleset plus stricter rules against ambiguity. Follow every rule without exception; a requirement is output only when it passes the [checklist](#checklist). The lint, [scripts/lint.py](../scripts/lint.py), catches the mechanical breaks: wording, clause order, banned words, open limits, missing time zones, and line format.
 
 Wrong and Right pairs appear only where a rule is easy to get wrong. A Right uses only what its Wrong states, unless a note in parentheses says the input gave more. Their names and values are illustrations, not defaults. Full replies are in [examples.md](examples.md).
 
@@ -26,7 +26,7 @@ Example: `While the aircraft is on ground, when reverse thrust is commanded, the
 
 Ask these in order for each condition in the input:
 
-1. Is it a feature that a product, build, deployment, or licence either includes or does not, and that cannot change while the system runs? Use `Where`. Anything that can change at runtime (an account's plan, a user setting, a feature flag switched live) is a state: use `While`.
+1. Is it a feature that a product, build, deployment, or licence either includes or does not, such as an installed module or add-on? Use `Where`. Anything a user or the system changes at runtime (an account's plan, a user setting, a feature flag switched live) is a state: use `While`.
 2. Is it true for a period of time (a mode, a status, a condition)? Use `While`.
 3. Does it happen at an instant (a user action, a message arriving, a timer firing, a threshold being crossed)? It is a trigger. Use `When` for an expected event. Use `If ... then` for an unwanted one: a failure or fault, invalid input, misuse, an attack, or unexpected behaviour of another system, even when the input writes it with "when".
 4. None of these? The requirement is Ubiquitous. Check that it truly holds in every state; if it does not, find the missing condition.
@@ -107,15 +107,15 @@ Ask whenever the fix needs a fact the input does not give, which includes every 
 
 ## Coverage gaps
 
-A set of requirements can pass every rule above and still leave a case undecided. A coverage gap is a case that the requirements themselves make possible and that no requirement, no answer, and no statement in the input decides. Check every requirement of the set in every reply: those the reply writes, those written earlier in the conversation, and those in the target file. An answer can open a gap in an earlier requirement, and a gap missed in an earlier reply is still a gap.
+A coverage gap is a case that the requirements themselves make possible and that no requirement, no answer, and no statement in the input decides. Check every requirement of the set in every reply: those the reply writes, those written earlier in the conversation, and those in the target file. An answer can open a gap in an earlier requirement, and a gap missed in an earlier reply is still a gap.
 
 For each requirement, look at:
 
-- **The trigger failing:** its input is missing or not valid, it times out, or a system or device it depends on fails.
+- **The trigger failing:** its input is missing or not valid, it times out, a system or device the requirement names fails, or a message the response sends (an email, a notification) is not delivered.
 - **The other side of a condition:** the requirement applies only under a condition, which may be a `While` state, a limit, or a qualifier on the actor or the thing it acts on. What does the same trigger do when the condition does not hold?
 - **A refusal:** the response is a `shall not` that withholds what a requester asked for. What does the requester receive instead?
 
-Ask one question for each gap, unless another requirement decides the case or a question about it is open or closed. Never write the requirement for a gap yourself. Take gaps only from the words of the requirements and the input: a case that needs an actor, a thing, or a state that none of them mentions is not a gap.
+Ask one question for each gap, unless another requirement decides the case or a question about it is open or closed. Never write the requirement for a gap yourself. Take gaps only from the words of the requirements and the input. Not a gap: a case that needs an actor, a thing, or a state that none of them mentions; the named system failing at its own work (storing, creating, logging).
 
 ## Checklist
 

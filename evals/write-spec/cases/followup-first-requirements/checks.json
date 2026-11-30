@@ -1,5 +1,5 @@
 {
-  "description": "A follow-up turn after a first reply that held only questions. The answers unblock the first requirements: each is marked (new), the FR sequence starts at 001, the answered questions are not asked again, and a new question continues the Q sequence after Q-005.",
+  "description": "A follow-up turn after a first reply that held only questions. The answers unblock the first requirements: each is marked (new), the FR sequence starts at 001, the answered questions are not asked again, and a new question continues the Q sequence after Q-005. After the answers seven decisions are open, and a reply may ask each: which system charges the fine, what a day is, when the fine is charged, and what the loan service does for a person who is not a member, for a book already on loan, for a scan that identifies no book, and when the kiosk or the loan service fails. An eighth question is over-asking.",
   "counts": {
     "new requirements": {
       "pattern": "^FR-\\d+ \\(new\\): ",
@@ -9,7 +9,7 @@
     "open questions": {
       "pattern": "^Q-\\d+: (?!Closed\\.)",
       "min": 0,
-      "max": 6
+      "max": 7
     }
   },
   "must_match": [

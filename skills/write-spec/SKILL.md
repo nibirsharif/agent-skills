@@ -34,7 +34,7 @@ Stop and ask instead of writing when:
 4. **Write each requirement** from the input, the user's answers, and the target file only, as the rules say.
 5. **Check** each requirement and the set against the rules' [checklist](references/ears-rules.md#checklist), including coverage gaps. A requirement that still fails is not output: ask about its gap instead.
 6. **Lint** the draft reply, as [Lint](#lint) says, which is required.
-7. **Read [references/drafts.md](references/drafts.md)** once the lint is clean, and never before, and do what it says. Then return the reply, and save if a target path is set.
+7. **Read [references/drafts.md](references/drafts.md)** once the lint is clean, and never before, writing the line `Checking for drafts.` before the read, and do what it says. Then return the reply, and save if a target path is set.
 
 ## Output
 
