@@ -111,11 +111,11 @@ A coverage gap is a case that the requirements themselves make possible and that
 
 For each requirement, look at:
 
-- **The trigger failing:** its input is missing or not valid, it times out, a system or device the requirement names fails, or a message the response sends (an email, a notification) is not delivered.
+- **The trigger failing:** its input is missing or not valid, it times out, a system or device the requirement names fails, or a message the response sends (an email, a notification) is not delivered. The named system failing at its own work (storing, creating, generating, logging) is never a gap.
 - **The other side of a condition:** the requirement applies only under a condition, which may be a `While` state, a limit, or a qualifier on the actor or the thing it acts on. What does the same trigger do when the condition does not hold?
 - **A refusal:** the response is a `shall not` that withholds what a requester asked for. What does the requester receive instead?
 
-Ask one question for each gap, unless another requirement decides the case or a question about it is open or closed. Never write the requirement for a gap yourself. Take gaps only from the words of the requirements and the input. Not a gap: a case that needs an actor, a thing, or a state that none of them mentions; the named system failing at its own work (storing, creating, logging).
+Ask one question for each gap, unless another requirement decides the case or a question about it is open or closed. Never write the requirement for a gap yourself. Take gaps only from the words of the requirements and the input: a case that needs an actor, a thing, or a state that none of them mentions is not a gap.
 
 ## Checklist
 
