@@ -1,4 +1,4 @@
-Set: dev. A project on disk: a Python package with `unittest` tests, and a web page in plain JavaScript that has no test runner. The requirements are read from `docs/specs/note-tags/requirements.md`. Five written requirements in three places of the code: they fit one phase.
+Set: dev. A project on disk: a Python package with `unittest` tests, and a web page in plain JavaScript that has no test runner. The requirements are read from `docs/note-tags/requirements.md`. Five written requirements in three places of the code: they fit one phase.
 
 Written IDs (5): FR-001 to FR-004, NFR-001.
 

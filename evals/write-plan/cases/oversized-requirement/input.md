@@ -1,4 +1,4 @@
-Plan the implementation of the legacy-import feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/legacy-import/requirements.md:
+Plan the implementation of the legacy-import feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/legacy-import/requirements.md:
 
 ```markdown
 # Requirements Specification: Legacy Import

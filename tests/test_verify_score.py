@@ -129,7 +129,7 @@ class References(unittest.TestCase):
         for folder in inputs:
             with self.subTest(folder.name):
                 text = (folder / "reference.md").read_text()
-                requirements = next((folder / "project" / "docs" / "specs").glob("*/requirements.md")).read_text()
+                requirements = next((folder / "project" / "docs").glob("*/requirements.md")).read_text()
                 self.assertEqual(list(sc.read_reference(text)["rows"]), sc.parse_reply.requirement_ids(requirements))
                 self.assertRegex(text, r"(?m)^Expected drift: `")
 

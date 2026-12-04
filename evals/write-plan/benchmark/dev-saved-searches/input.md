@@ -1,4 +1,4 @@
-Plan the implementation of the saved-searches feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/saved-searches/requirements.md:
+Plan the implementation of the saved-searches feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/saved-searches/requirements.md:
 
 ```markdown
 # Requirements Specification: Saved Searches

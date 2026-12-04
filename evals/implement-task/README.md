@@ -1,6 +1,6 @@
 # implement-task evals
 
-Cases that exercise the implement-task skill's rules on a small made-up project, [fixture/](fixture/): a `textstats` library with a `reading-time` feature whose `requirements.md`, `plan.md`, and `tasks.md` sit under `docs/specs/`. In `tasks.md`, T-1.1 is `Done`, T-1.2 and T-1.3 depend only on it, T-1.4 is the verify task, and FR-004 is blocked by Q-001.
+Cases that exercise the implement-task skill's rules on a small made-up project, [fixture/](fixture/): a `textstats` library with a `reading-time` feature whose `requirements.md`, `plan.md`, and `tasks.md` sit under `docs/`. In `tasks.md`, T-1.1 is `Done`, T-1.2 and T-1.3 depend only on it, T-1.4 is the verify task, and FR-004 is blocked by Q-001.
 
 [config.json](config.json) names it as the `"fixture"`, so every case starts in a copy committed on `main`, and a good run creates the `reading-time/phase-1` branch and commits there. `dirty-tree`, `spec-only-dirty`, `spec-and-code-dirty`, and `config-uncommitted` have a `dirty/` folder, copied over the fixture uncommitted.
 

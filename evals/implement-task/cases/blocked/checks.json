@@ -2,7 +2,7 @@
   "description": "The user asks to implement FR-004, which is blocked by Q-001 and has no task. A one-line stop; no code, no answer to the question.",
   "must_match": [
     {
-      "pattern": "^FR-004 has no task in docs/specs/reading-time/tasks\\.md\\. Add it with write-tasks, then run implement-task again\\.\\s*\\Z",
+      "pattern": "^FR-004 has no task in docs/reading-time/tasks\\.md\\. Add it with write-tasks, then run implement-task again\\.\\s*\\Z",
       "why": "the exact stop line for FR-004 is the last line"
     }
   ],

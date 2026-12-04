@@ -1,4 +1,4 @@
-/nibirsharif-skills:write-tasks Break the password-reset plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/password-reset/plan.md:
+/nibirsharif-skills:write-tasks Break the password-reset plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/password-reset/plan.md:
 
 ```markdown
 # Implementation Plan: Password Reset

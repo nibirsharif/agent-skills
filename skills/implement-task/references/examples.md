@@ -7,14 +7,14 @@ The code in these examples is made up. In your work, name only files you have re
 User: `Implement the next invoice-export task.` No `tasks.md` exists for it.
 
 ```
-No tasks file found at docs/specs/invoice-export/tasks.md. Run write-tasks first, then run implement-task again.
+No tasks file found at docs/invoice-export/tasks.md. Run write-tasks first, then run implement-task again.
 ```
 
 Nothing else: no code from the feature name.
 
 ## The next task
 
-`docs/specs/password-reset/tasks.md` has `T-1.1` `Done` and `T-1.2` `Todo`, depending on `T-1.1`:
+`docs/password-reset/tasks.md` has `T-1.1` `Done` and `T-1.2` `Todo`, depending on `T-1.1`:
 
 ```
 #### T-1.2: Reject an expired reset link
@@ -35,7 +35,7 @@ User: `Do the next password reset task.` The tree is clean and the branch is `ma
 ```
 T-1.2 done: Reject an expired reset link
 Covers: FR-002
-Changed: reset/tokens.py, tests/test_tokens.py, docs/specs/password-reset/tasks.md
+Changed: reset/tokens.py, tests/test_tokens.py, docs/password-reset/tasks.md
 Check: python3 -m unittest: 14 tests OK
 Commit: 3f9c2e1 on password-reset/phase-1
 ```
@@ -69,12 +69,12 @@ Nothing was edited, so once the user starts the database, the next run starts fr
 The user asks to implement `FR-004`, which `tasks.md` lists as `Blocked by Q-001`:
 
 ```
-FR-004 has no task in docs/specs/password-reset/tasks.md. Add it with write-tasks, then run implement-task again.
+FR-004 has no task in docs/password-reset/tasks.md. Add it with write-tasks, then run implement-task again.
 ```
 
 ## Spec files not yet committed
 
-write-tasks has just saved `docs/specs/password-reset/{requirements,plan,tasks}.md`, none committed, and nothing else in the tree changed. The skill does not stop: it switches to `password-reset`, commits the folder as `Add password-reset spec`, then implements the task as above. The reply is the done report; the spec commit is not in it.
+write-tasks has just saved `docs/password-reset/{requirements,plan,tasks}.md`, none committed, and nothing else in the tree changed. The skill does not stop: it switches to `password-reset`, commits the folder as `Add password-reset spec`, then implements the task as above. The reply is the done report; the spec commit is not in it.
 
 If `reset/tokens.py` is also modified:
 

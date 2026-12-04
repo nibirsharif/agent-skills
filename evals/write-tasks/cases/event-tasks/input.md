@@ -1,4 +1,4 @@
-Break the file-upload plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/file-upload/plan.md:
+Break the file-upload plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/file-upload/plan.md:
 
 ```markdown
 # Implementation Plan: File Upload

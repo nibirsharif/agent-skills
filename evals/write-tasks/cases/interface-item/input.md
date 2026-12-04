@@ -1,4 +1,4 @@
-Break the report-export plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/report-export/plan.md:
+Break the report-export plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/report-export/plan.md:
 
 ```markdown
 # Implementation Plan: Report Export

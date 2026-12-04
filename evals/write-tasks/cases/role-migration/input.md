@@ -1,4 +1,4 @@
-Break the audit-export plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/audit-export/plan.md:
+Break the audit-export plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/audit-export/plan.md:
 
 ```markdown
 # Implementation Plan: Audit Export
