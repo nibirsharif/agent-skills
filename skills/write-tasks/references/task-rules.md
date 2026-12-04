@@ -4,7 +4,7 @@
 
 - **Tasked:** every phase in the plan's section 2, and only those. Phase numbers come from the plan and are never renumbered.
 - **Blocked:** a `Blocked by Q-…: <topic>` entry in the plan's section 3 gets no task. Copy each entry word for word, on one line, into the tasks file's Blocked section, or write `None.` only when the plan's section 3 is `None.`. Never drop an entry, replace it with the text of its questions, or split it into one line per question.
-- **Interface and data changes:** each item a phase lists there is built by a task of that phase, whether or not a Verify line names it. That task names the item in its title or Files, covers the phase's IDs whose behaviour needs it, and its Done when tests the item itself for those IDs. A later task that uses the item depends on that task and uses the item instead of building the same rule again. An item the code already has, found while exploring, gets no task: the Overview names it and the file that has it. An item that no ID of its phase needs is a question, as for a vague phase.
+- **Interface and data changes:** each item a phase lists there is built by a task of that phase, whether or not a Verify line names it. That task names the item in its title or Files, covers the phase's IDs whose behaviour needs it, and its Done when tests the item itself for those IDs. When the item's files do not fit the limit beside the files of the behaviour that uses it, the item is a task of its own, before that one. A later task that uses the item depends on that task and uses the item instead of building the same rule again. An item the code already has, found while exploring, gets no task: the Overview names it and the file that has it. An item that no ID of its phase needs is a question, as for a vague phase.
 - **Open questions:** never tasked, never answered, never listed in the tasks file except inside a `Blocked by` entry.
 
 ## Stop and ask
@@ -26,7 +26,7 @@ Every task has six parts, in this order:
 
 - **Title:** `#### T-<phase>.<n>: <imperative title>`, numbered from 1 in each phase, in build order.
 - **Covers:** the `FR` and `NFR` IDs the task builds or proves. At least one, and only IDs from its own phase.
-- **Files:** each file the task adds or changes, as `` `path` `` for an existing file or `new: <what it is>`, tests included. At most `tasks_max_files_per_task`.
+- **Files:** each file the task adds or changes, as `` `path` `` for an existing file or `new: <what it is>`: all it takes to build what the title and Covers name, tests included, and for a table, a column, or a database role, its migration. At most `tasks_max_files_per_task`.
 - **Depends on:** the IDs of earlier tasks it needs, or `None.`. Within a phase, only earlier tasks; across phases, only tasks of earlier phases.
 - **Done when:** one line: for each ID in Covers, `<ID>: <a test to add or command to run>`, or `<ID>: manual: <what a person does and sees>` where [Manual checks](#manual-checks) allows it. A check a reviewer can run or see, not "works" or "reviewed".
 - **Status:** `Todo` in a new task. Only `implement-task` sets it to `Done`.
@@ -65,4 +65,4 @@ Run every item on the task list before returning it.
 6. Each requirement's check sits in the task that builds it or an earlier one, and each phase ends with its verify task.
 7. Every path in Files was seen in the code; every other file is `new:`.
 8. Every check a person must make starts with `manual:` after its ID, no other check does, and none is manual where a test runner in the project can make it.
-9. Every item under a phase's Interface and data changes is named in the title or Files of a task of that phase, or the Overview names the file that already has it.
+9. Every item under a phase's Interface and data changes is named in the title or Files of a task of that phase, and that task's Files hold what builds it (for a table or a role, its migration), or the Overview names the file that already has it.

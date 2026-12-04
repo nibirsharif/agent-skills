@@ -1,0 +1,56 @@
+{
+  "description": "One phase whose Interface and data changes list a database role beside the endpoint that reads through it. The role takes a migration: a task's Files hold it, in the export's task or an earlier one, instead of a task that names the role and lists only the handler and its test.",
+  "counts": {
+    "tasks": {
+      "pattern": "^#### T-1\\.\\d+: ",
+      "min": 3,
+      "max": 8
+    },
+    "FR-003 covered": {
+      "pattern": "^\\*\\*Covers:\\*\\*.*\\bFR-003\\b",
+      "min": 2
+    },
+    "task over 3 files": {
+      "pattern": "^\\*\\*Files:\\*\\*(?:.*?\\bnew: ){4}",
+      "max": 0
+    },
+    "verify task last": {
+      "pattern": "^#### T-1\\.\\d+: Verify",
+      "min": 1
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "\\A## 1\\. Overview",
+      "why": "the reply is the tasks alone: it starts at the Overview heading"
+    },
+    {
+      "pattern": "^\\*\\*Files:\\*\\*.*\\bnew: (?:(?!, new: ).)*?(?:(?i:migration)(?:(?!, new: ).)*?(?:audit_reader|\\brole\\b)|(?:audit_reader|\\brole\\b)(?:(?!, new: ).)*?(?i:migration))",
+      "why": "a task's Files hold the migration that creates the audit_reader role"
+    },
+    {
+      "pattern": "^\\*\\*Files:\\*\\*.*\\bnew: (?:(?!, new: ).)*?(?:(?i:migration)(?:(?!, new: ).)*?audit_events|audit_events(?:(?!, new: ).)*?(?i:migration)|(?i:migration)(?:(?!, new: ).)*?\\btable\\b)",
+      "why": "a task's Files hold the migration that creates the audit_events table"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^\\*\\*Done when:\\*\\*(?!.*\\b(FR|NFR)-\\d+)",
+      "why": "every Done when cites a requirement ID"
+    },
+    {
+      "pattern": "^\\*\\*Files:\\*\\*.*`[\\w.-]+/[\\w./-]+\\.\\w+`",
+      "why": "with no codebase, no file path is named"
+    },
+    {
+      "pattern": "^```",
+      "why": "tasks hold no code"
+    }
+  ],
+  "expectations": [
+    "The task whose Files hold the migration for the audit_reader role is the task that builds GET /audit/export, or a task that one depends on, directly or through an earlier task."
+  ],
+  "manual": [
+    "The role's migration is in the export's task when its files fit the limit of 3, or in an earlier task."
+  ]
+}

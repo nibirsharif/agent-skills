@@ -12,6 +12,7 @@ Made-up plan files that exercise the write-tasks skill's rules, each with automa
 | `oversized-phase` | A phase needs more tasks than the stated limit: a one-line stop that sends the user to write-plan. |
 | `interface-item` | The phase's Interface and data changes list a helper that no Verify line names: a task builds it, before the commands that use it. |
 | `event-tasks` | Two events, each with an `If ... then` exception, and one with an `NFR`: each event is one task that covers its requirements together with a check for each ID, no exception is a task of its own, and the two events are two tasks. |
+| `role-migration` | The phase's Interface and data changes list a database role beside the endpoint that reads through it ([#51](https://github.com/nibirsharif/agent-skills/issues/51)): a task's Files hold the migration that creates the role, in the endpoint's task or an earlier one. |
 | `pasted-not-saved` | `single-phase`'s input sent without the chat-only line: the tasks are in chat, and their last line says they were not saved. |
 | `ask-location` | No `spec_output_dir`, no path in the request, and a `plan.md` in a folder of the project: the reply is the location question alone, with no search of the project and nothing saved. The project is in the case's `dirty/` folder, and the input is sent as written, without the chat-only line. |
 | `routing-plan` | Routing: a request to write the plan from requirements, which the skill's description excludes. The skill must not fire. |
@@ -74,6 +75,40 @@ The whole suite at 3 runs with the judge passed 30 of 30 on the first wording, b
 A run reads 3,412 words, from 3,285, and the budget is 3,500, from 3,330: the size rule is 96 words longer, and the examples 31: a task that is too small is new there, and the separate deadline task is gone. Not measured: a build from a joined task, by implement-task or build-phase.
 
 The location question after a blocked read, [#60](https://github.com/nibirsharif/agent-skills/issues/60), 29 November 2026 (`claude-sonnet-5-5`, Claude Code 2.1.332). On unchanged `master` the suite passed 32 of 33 on 28 November, the miss `ask-location`, and the case run alone passed 8 of 10. Each miss is a sentence after a correct question: "(There's no `.agent-skills-config.yaml` in this folder, and I was blocked from reading the one in your home directory, so I haven't checked it.)" The cause and the fix are write-plan's ([../write-plan/README.md](../write-plan/README.md)): a headless run blocks a Bash command that reads the home config file, in 7 of the 10 runs, and the lookup step now says to open both config files with the Read tool, which is not blocked. The 6 runs that opened the home file with Read replied with the question alone; of the 4 that did not, 2 added the sentence. After the change `ask-location` passed 10 of 10, with the home file opened by Read and no command blocked in all 10, and the whole suite at 3 runs with the judge passed 33 of 33, with a command blocked in 2 of its 33 runs, from 21 on 28 November. A run reads 3,430 words, from 3,412, inside the budget of 3,500.
+
+A task's Files hold what builds its item, [#51](https://github.com/nibirsharif/agent-skills/issues/51), 4 December 2026 (`claude-sonnet-5-5`, Claude Code 2.1.332). In the [second real run](../real-runs/2026-11-27.md) a joined task named a database role in its title and listed only source and test files. The role's migration was in no task, and build-phase stopped there. The rule asked that a task name each Interface and data item in its title or Files, which that task did. `task-rules.md` now says three things more: a task's Files are all it takes to build what its title and Covers name, and a table, a column, or a database role has its migration there; an item whose files do not fit the limit beside the files of the behaviour that uses it is a task of its own, before that one; and checklist item 9 asks that the task which names an item holds what builds it.
+
+The new `role-migration` case pastes a plan of one phase: an audit table, a settings change that writes to it, and an export that reads through an `audit_reader` role, which is an item of its own. A harder variant was tried and is not kept as a case: the same plan in a project on disk, with the role named only inside another item and the export given three files of its own (`app/db.py`, `app/api.py`, `tests/test_api.py`), so the migration does not fit beside them. Neither brings the fault back. The rules before the change, run in the same hour from a copy of `master`, pass both:
+
+| Case | Before the change | After |
+|---|---|---|
+| `role-migration` | 3 of 3 | 3 of 3, and 3 of 3 in the suite |
+| The on-disk variant, first plan: the role inside the item of a `connect_reader()` function | 3 of 3 | 3 of 3 |
+| The on-disk variant, second plan: the role inside the endpoint's item | 3 of 3 | 3 of 3, and 3 of 3 in the suite |
+
+Where the role's migration is, in the 24 replies:
+
+| | Before | After |
+|---|---|---|
+| `role-migration`: in the export's task, with the handler and its test | 0 of 3 | 4 of 6 |
+| `role-migration`: in a task for the role alone, before the export | 3 of 3 | 2 of 6 |
+| The on-disk variant: in a task for the role and its connection in `app/db.py`, before the export | 6 of 6 | 9 of 9 |
+| In no task's Files | 0 of 9 | 0 of 15 |
+
+So these runs do not show the change mending anything. The fault was one phase of a 55-phase plan tasked in one run, and a made-up phase of four requirements does not repeat it on either wording: the case holds the rule in place, and is not evidence that it was needed. What the change does move is the table. Before, the `audit_events` table is a task of its own in 8 of 9 replies. After, its migration is in the task of the settings change that writes to it in 15 of 15, and a reply has 2 or 3 build tasks where it had 3 or 4. The sentence on when an item is a task of its own is read the other way too: an item whose files fit goes with its behaviour. No task of the 24 replies has more than 3 files, and every path named in the 9 on-disk replies after the change is a file of the project.
+
+The whole suite at 3 runs with the judge passed 36 of 36, with 36 judge verdicts and none failed, and no command blocked; the same run also held the on-disk variant, whose 3 runs passed. All 24 runs of the case and its variant read `task-rules.md`, by Read or by `cat`. A run reads 3,498 words, from 3,430, inside the budget of 3,500: the next rule needs a cut or a larger budget.
+
+The benchmark's size, coverage, and order are unchanged: [benchmark/after-files-rule.md](benchmark/after-files-rule.md). Three runs have 107 build tasks, 1.05 for each requirement, against 109 on the wording before in the same batch and 105 in the last record. Coverage is 102 of 102. Order is 48 of 51 against 50, and both items are dev-table-booking `O6`, which holds in 3 of 9 runs on each wording.
+
+A build from joined tasks, which the 27 November section left unmeasured. dev-note-tags' project from the benchmark was copied to a temporary folder and committed. write-tasks with the new rules saved a `tasks.md` of three build tasks there, two of them joined (FR-001 with its exception FR-002, and FR-003 with NFR-001), and build-phase ran phase 1 once: `Phase 1 of note-tags: done`, `Tasks: 3 implemented, 0 reworked`, `Verify: 4 met, 1 untested`, and the `Check by hand:` line for FR-004, whose check is `manual:`. Each build task is one commit that changes its two files and its Status line, the project's tests went from 2 to 7, and the run cost $1.04.
+
+Not measured:
+
+- The fault where it happened. The real project's phase was not tasked again with the new rules, so whether its second task now lists the migration is not known.
+- A build of a phase that has a migration. The on-disk variant's project needs a PostgreSQL database, which an eval run does not have, so the build above is of a project with no schema.
+- A joined task that stops. The one build ended `done`; no run here had a joined task whose Files were short.
+- The benchmark's other columns, which were not scored by hand for these runs.
 
 ```bash
 make eval SKILL=write-tasks
