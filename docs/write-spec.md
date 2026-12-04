@@ -22,7 +22,7 @@ It does not write Given/When/Then scenarios, PRDs, design documents, or code. As
 
 ## Output
 
-A reply that is only requirement lines, then question lines, then draft lines, at most 10 questions at a time. When more are open, a line after the questions says how many.
+A reply that is only requirement lines, then question lines, then draft lines, at most 10 questions at a time. When more are open, a line after the questions says how many. A reply that saved a file ends with one more line, ``Saved to `<path>`.``
 
 ```
 FR-001: When a user submits an email address on the Forgot Password page, the auth service shall send a reset link to that address.
@@ -46,7 +46,7 @@ When the input is a document in your project whose statements carry labels, such
 
 **Why does it ask new questions after I answer?** Every reply checks the whole set of requirements for cases nothing decides yet: a trigger that fails (not valid input, a timeout, a named system or device that fails, a message that is not delivered), the other side of a condition, and what a user receives when a `shall not` refuses a request. It does not ask what a system does when its own work fails, such as storing a record. Your answers add requirements, and those can open such cases.
 
-**What is the line `Checking for drafts.` above the reply?** A progress line, written before the last step. The reply is what follows it: the requirement, question, and draft lines, and after a save one last line with the file's path. Without that line, on Claude Code 2.1.332, about 1 reply in 8 opened with a sentence about the step the agent had just finished, such as "Lint is clean, so here are the requirements."; with it, 1 in 207 does. The lines after such a sentence are not affected ([#42](https://github.com/nibirsharif/agent-skills/issues/42), [#59](https://github.com/nibirsharif/agent-skills/issues/59)).
+**What is the line `Checking for drafts.` above the reply?** A progress line, written before the last step. The reply is what follows it: the requirement, question, and draft lines, and after a save the `Saved to` line. Without that line, on Claude Code 2.1.332, about 1 reply in 8 opened with a sentence about the step the agent had just finished, such as "Lint is clean, so here are the requirements."; with it, 1 in 207 does. The lines after such a sentence are not affected ([#42](https://github.com/nibirsharif/agent-skills/issues/42), [#59](https://github.com/nibirsharif/agent-skills/issues/59)).
 
 **Why does it ask which system, when my project has only one?** A requirement must name the system that acts, and the skill never writes a name you did not give. It does look at your saved requirements files, the root README, and the top-level folder names, and when they point to one system it asks with that name as `Proposed:`. Reply `accept Q-001` to use it.
 

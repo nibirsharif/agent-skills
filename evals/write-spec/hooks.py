@@ -1,6 +1,6 @@
 """write-spec's own reply checks: the skill's lint must find no errors, and the reply holds only
 requirement lines, draft lines, question lines, the "N more open questions" line, and, as its last
-line, the one line that states the path of a saved file."""
+line, the saved line of saving.md: Saved to `<path>`."""
 
 import importlib.util
 import re
@@ -26,8 +26,8 @@ def check(reply):
             failures.append(f"lint: {where} {ident}: {message}")
 
     lines = [line for line in reply.splitlines() if line.strip()]
-    # saving.md: after writing a file, the reply states its path in one line.
-    if len(lines) > 1 and re.search(r"\S\.md\b", lines[-1]) and not re.match(r"(FR|NFR|Q)-\d+\b|Draft: ", lines[-1]):
+    # saving.md: after writing a file, the reply ends with this line and no other wording of it.
+    if len(lines) > 1 and re.fullmatch(r"Saved to `[^`]+`\.", lines[-1].strip()):
         lines.pop()
     for line in lines:
         if not re.match(r"(FR|NFR|Q)-\d+\b|Draft: |\d+ more open questions after these\b", line):

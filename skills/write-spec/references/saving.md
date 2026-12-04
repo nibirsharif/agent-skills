@@ -12,7 +12,7 @@ Pick the path in this order:
    - `ask <question>`: no folder is set. Write no requirement and run nothing more: `<question>` is your whole reply, as written.
 3. Only when you cannot run commands, find the folder yourself: `spec_output_dir` from `.agent-skills-config.yaml` in the project root (the repository root, or the current directory outside a repository), else from `~/.agent-skills-config.yaml`. Resolve a relative `spec_output_dir` against the project root. When neither sets it, the whole reply is the one line `Where should I save the requirements? Give a path, set `spec_output_dir` in `.agent-skills-config.yaml`, or say "chat only".`
 
-Write a file only when at least one requirement was written, and none when the user answers "chat only" or asked for chat only at the start. After writing, state the path in one line, the last of the reply, and run the lint on the file without `--follow-up`, since a file holds no markers: `python3 <this skill folder>/scripts/lint.py <file>`. Fix every `ERROR`.
+Write a file only when at least one requirement was written, and none when the user answers "chat only" or asked for chat only at the start. After writing, end the reply with the one line ``Saved to `<path>`.``, the path as the user named it or as the script printed it, with no version, count, or other word in that line or after it, and run the lint on the file without `--follow-up`, since a file holds no markers: `python3 <this skill folder>/scripts/lint.py <file>`. Fix every `ERROR`.
 
 ## A new file
 
