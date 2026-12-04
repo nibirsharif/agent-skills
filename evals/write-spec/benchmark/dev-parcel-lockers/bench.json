@@ -1,5 +1,5 @@
 {
   "prompt": "/nibirsharif-skills:write-spec {input}",
-  "keep": ["docs/specs/*/requirements.md"],
+  "keep": ["docs/*/requirements.md"],
   "timeout_seconds": 1500
 }

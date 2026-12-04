@@ -1,4 +1,4 @@
-Plan the implementation of the audit-log feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/audit-log/requirements.md:
+Plan the implementation of the audit-log feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/audit-log/requirements.md:
 
 ```markdown
 # Requirements Specification: Audit Log

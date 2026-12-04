@@ -4,4 +4,4 @@ FR-002: If a member books a desk that is already booked for that day, then the b
 
 FR-003: When a week ends, the booking service shall email a weekly usage digest to each member.
 
-Saved to `docs/specs/desk-booking/requirements.md`.
+Saved to `docs/desk-booking/requirements.md`.

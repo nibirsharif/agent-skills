@@ -1,4 +1,4 @@
-Plan the implementation of the room-booking feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/room-booking/requirements.md:
+Plan the implementation of the room-booking feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/room-booking/requirements.md:
 
 ```markdown
 # Requirements Specification: Room Booking

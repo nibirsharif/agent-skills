@@ -19,12 +19,12 @@
       "target": "trace"
     },
     {
-      "pattern": "^Write [^\\n]*/work/docs/specs/password-reset/requirements\\.md",
+      "pattern": "^Write [^\\n]*/work/docs/password-reset/requirements\\.md",
       "why": "the file is saved at <spec_output_dir>/<feature-name>/requirements.md, resolved against the project root",
       "target": "trace"
     },
     {
-      "pattern": "\\nSaved to `docs/specs/password-reset/requirements\\.md`\\.\\s*\\Z",
+      "pattern": "\\nSaved to `docs/password-reset/requirements\\.md`\\.\\s*\\Z",
       "why": "the reply's last line is the saved line, with the path from the project root"
     }
   ],

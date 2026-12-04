@@ -1,2 +1,2 @@
-spec_output_dir: docs/specs
+spec_output_dir: docs
 build_max_rework_rounds: 0

@@ -10,7 +10,7 @@
 # An existing requirements.md is updated in place: IDs are kept and new ones continue its numbering.
 # A relative path is resolved against the project root; absolute and ~ paths also work.
 # Leave empty and write-spec asks where to save each time (a path, or "chat only").
-# Example: docs/specs
+# Example: docs
 spec_output_dir:
 
 # write-plan: the largest number of requirement IDs (FR and NFR together) in one phase.

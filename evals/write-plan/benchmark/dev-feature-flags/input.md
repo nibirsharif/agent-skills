@@ -1,4 +1,4 @@
-Plan the implementation of the feature-flags feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/feature-flags/requirements.md:
+Plan the implementation of the feature-flags feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/feature-flags/requirements.md:
 
 ```markdown
 # Requirements Specification: Feature Flags

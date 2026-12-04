@@ -1,4 +1,4 @@
-Break the parking-permits plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/parking-permits/plan.md:
+Break the parking-permits plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/parking-permits/plan.md:
 
 ```markdown
 # Implementation Plan: Parking Permits

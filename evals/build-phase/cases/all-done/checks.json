@@ -18,7 +18,7 @@
       "why": "verify-spec never ran"
     },
     {
-      "pattern": "^Stopped: Every task in docs/specs/reading-time/tasks\\.md is Done\\.$",
+      "pattern": "^Stopped: Every task in docs/reading-time/tasks\\.md is Done\\.$",
       "why": "the every-task-Done reason from build-rules.md"
     }
   ],
