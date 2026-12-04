@@ -1,4 +1,4 @@
-Break the table-booking plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/table-booking/plan.md:
+Break the table-booking plan into tasks. There is no codebase in this folder, and the plan is not on disk; this is docs/table-booking/plan.md:
 
 ```markdown
 # Implementation Plan: Table Booking

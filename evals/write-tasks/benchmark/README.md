@@ -5,7 +5,7 @@ The eval cases in [../cases/](../cases/) check that a task list follows the skil
 Each folder holds an `input.md` and a `reference.md`, which the agent never sees. There are two kinds of input:
 
 - **A pasted plan, no codebase** (`dev-table-booking`, `hold-parking-permits`): the plan that write-plan 0.14.0 gave for its own [benchmark](../../write-plan/benchmark/README.md) input of the same name, in the file template. The plan is fixed, so a score does not depend on what write-plan would give today.
-- **A project on disk** (`dev-note-tags`, `hold-backup-verify`): a `project/` folder with code, tests, and a `plan.md` under `docs/specs/`. The agent runs in a copy of it. These test what a pasted plan cannot: naming files that exist, and choosing `manual:` by what the project's own test runner can reach.
+- **A project on disk** (`dev-note-tags`, `hold-backup-verify`): a `project/` folder with code, tests, and a `plan.md` under `docs/`. The agent runs in a copy of it. These test what a pasted plan cannot: naming files that exist, and choosing `manual:` by what the project's own test runner can reach.
 
 The reference lists the IDs of each phase, `O` items (a task that must come before another), `M` items (which checks are `manual:` and which are not), `F` items (files), and the blocked entries.
 

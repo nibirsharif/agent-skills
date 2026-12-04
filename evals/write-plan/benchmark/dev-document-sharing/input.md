@@ -1,4 +1,4 @@
-Plan the implementation of the document-sharing feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/document-sharing/requirements.md:
+Plan the implementation of the document-sharing feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/document-sharing/requirements.md:
 
 ```markdown
 # Requirements Specification: Document Sharing

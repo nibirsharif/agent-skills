@@ -91,10 +91,10 @@ The 5-minute email deadline sits in the phase of the requirement that sends the 
 
 ## A saved file
 
-The blocked-requirements plan above, saved with `spec_output_dir: docs/specs`. The file is `docs/specs/password-reset/plan.md`, and the reply is:
+The blocked-requirements plan above, saved with `spec_output_dir: docs`. The file is `docs/password-reset/plan.md`, and the reply is:
 
 ```
-Saved docs/specs/password-reset/plan.md.
+Saved docs/password-reset/plan.md.
 Phase 1: Reset link email and expiry (FR-001, FR-002, NFR-001)
 Blocked: Q-001, Q-002 (rate limiting)
 ```

@@ -1,4 +1,4 @@
-Plan the implementation of the parking-permits feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/parking-permits/requirements.md:
+Plan the implementation of the parking-permits feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/parking-permits/requirements.md:
 
 ```markdown
 # Requirements Specification: Parking Permits

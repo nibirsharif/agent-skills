@@ -1,4 +1,4 @@
-Plan the implementation of the message-search feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/message-search/requirements.md:
+Plan the implementation of the message-search feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/message-search/requirements.md:
 
 ```markdown
 # Requirements Specification: Message Search

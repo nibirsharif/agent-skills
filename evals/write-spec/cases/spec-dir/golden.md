@@ -2,4 +2,4 @@ FR-001: When a registered user requests a password reset, the authentication ser
 
 Q-001: What does the authentication service do when a password-reset request names an email address that is not registered?
 
-Saved to `docs/specs/password-reset/requirements.md`.
+Saved to `docs/password-reset/requirements.md`.

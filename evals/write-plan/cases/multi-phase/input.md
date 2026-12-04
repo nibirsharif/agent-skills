@@ -1,4 +1,4 @@
-Plan the implementation of the order-returns feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/order-returns/requirements.md:
+Plan the implementation of the order-returns feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/order-returns/requirements.md:
 
 ```markdown
 # Requirements Specification: Order Returns

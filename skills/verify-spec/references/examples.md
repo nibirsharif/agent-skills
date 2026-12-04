@@ -7,14 +7,14 @@ The code in these examples is made up. In your work, cite only files and lines y
 User: `Is FR-009 met?` `requirements.md` has FR-001 to FR-005, so the script prints `stop` and this line:
 
 ```
-No requirement FR-009 in docs/specs/reading-time/requirements.md.
+No requirement FR-009 in docs/reading-time/requirements.md.
 ```
 
 Nothing else: no verdicts for the requirements that do exist, no remarks on the code. A feature with no `requirements.md` is the same: its stop line alone, and no review of the code from the feature name.
 
 ## A mixed report
 
-`docs/specs/password-reset/requirements.md` has FR-001 to FR-004 and NFR-001, and FR-004 is `Blocked by Q-001`. The code on the `password-reset` branch sends the link and rejects an expired one, but nothing checks the token was already used, and the rate limit is written with no test. The tests ran: 14 passed. `reset/audit.py` was added and no requirement mentions it.
+`docs/password-reset/requirements.md` has FR-001 to FR-004 and NFR-001, and FR-004 is `Blocked by Q-001`. The code on the `password-reset` branch sends the link and rejects an expired one, but nothing checks the token was already used, and the rate limit is written with no test. The tests ran: 14 passed. `reset/audit.py` was added and no requirement mentions it.
 
 ```
 | ID | Verdict | Evidence |

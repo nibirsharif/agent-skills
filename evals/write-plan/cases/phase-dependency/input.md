@@ -1,4 +1,4 @@
-Plan the implementation of the expense-approval feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/expense-approval/requirements.md:
+Plan the implementation of the expense-approval feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/expense-approval/requirements.md:
 
 ```markdown
 # Requirements Specification: Expense Approval

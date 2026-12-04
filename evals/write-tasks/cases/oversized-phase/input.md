@@ -1,4 +1,4 @@
-Break the password-reset plan into tasks. Use a limit of 3 tasks per phase. There is no codebase in this folder, and the plan is not on disk; this is docs/specs/password-reset/plan.md:
+Break the password-reset plan into tasks. Use a limit of 3 tasks per phase. There is no codebase in this folder, and the plan is not on disk; this is docs/password-reset/plan.md:
 
 ```markdown
 # Implementation Plan: Password Reset

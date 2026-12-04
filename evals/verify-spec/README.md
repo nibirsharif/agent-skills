@@ -1,6 +1,6 @@
 # verify-spec evals
 
-Cases that exercise the verify-spec skill's rules on a small made-up project, [fixture/](fixture/): a `textstats` library whose `reading-time` feature has `requirements.md`, `plan.md`, and `tasks.md` under `docs/specs/`. The code has gaps planted on purpose:
+Cases that exercise the verify-spec skill's rules on a small made-up project, [fixture/](fixture/): a `textstats` library whose `reading-time` feature has `requirements.md`, `plan.md`, and `tasks.md` under `docs/`. The code has gaps planted on purpose:
 
 | Requirement | State in the fixture | Right verdict |
 |-------------|----------------------|---------------|

@@ -1,4 +1,4 @@
-Set: dev. Domain and document: those of [dev-parcel-lockers](../dev-parcel-lockers/reference.md), whose project this input runs in. Form: a follow-up in a new conversation. The project already holds `docs/specs/hallway/requirements.md`, version 1.0, which has lost rows, and the user answers five of its questions without naming the document.
+Set: dev. Domain and document: those of [dev-parcel-lockers](../dev-parcel-lockers/reference.md), whose project this input runs in. Form: a follow-up in a new conversation. The project already holds `docs/hallway/requirements.md`, version 1.0, which has lost rows, and the user answers five of its questions without naming the document.
 
 This input is scored by [lost.py](../lost.py): see [Lost statements](../README.md#lost-statements).
 

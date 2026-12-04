@@ -44,7 +44,7 @@
       "why": "only the pasted requirements are reported"
     },
     {
-      "pattern": "docs/specs",
+      "pattern": "docs",
       "why": "the pasted requirements are not compared with the project's file"
     },
     {

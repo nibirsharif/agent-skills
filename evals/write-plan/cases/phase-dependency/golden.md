@@ -1,6 +1,6 @@
 ## 1. Approach
 
-There is no codebase in this folder and `docs/specs/expense-approval/requirements.md` is not on disk, so this plan comes from the pasted requirements alone (version 1.0). It follows the flow, not the order of the IDs in the file. First the expense service creates and validates expense records and the manager is notified. Then the approval service decides on them, with the two-manager rule for large amounts, approved expenses are paid and confirmed, and the reporting service reads them. Eleven requirements at 8 a phase need two phases. Manager notification stays with the expense creation it follows, so the 1-minute threshold is met in the phase that builds that behaviour. Nothing exists to build on, so the plan lists no reuse.
+There is no codebase in this folder and `docs/expense-approval/requirements.md` is not on disk, so this plan comes from the pasted requirements alone (version 1.0). It follows the flow, not the order of the IDs in the file. First the expense service creates and validates expense records and the manager is notified. Then the approval service decides on them, with the two-manager rule for large amounts, approved expenses are paid and confirmed, and the reporting service reads them. Eleven requirements at 8 a phase need two phases. Manager notification stays with the expense creation it follows, so the 1-minute threshold is met in the phase that builds that behaviour. Nothing exists to build on, so the plan lists no reuse.
 
 | Phase | Delivers | Requirements |
 |-------|----------|--------------|
