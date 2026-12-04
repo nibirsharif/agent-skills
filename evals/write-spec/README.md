@@ -16,7 +16,7 @@ Made-up inputs that exercise the write-spec skill's rules, each with automatic c
 | `vague-only` | Only impressions and no system: questions only, and no draft. |
 | `assume-defaults` | The user asks for defaults: no value is assumed, and business decisions get no proposal. |
 | `ask-location` | No path in the request, no `spec_output_dir` (the input is sent as written, not through the chat-only prompt): the reply is the one location question and no requirement. |
-| `spec-dir` | The same request where the project's config sets `spec_output_dir`: the skill's `target.py` gives the folder, the file is saved at `docs/specs/password-reset/requirements.md`, the reply's last line states that path, and the location question is not asked ([#42](https://github.com/nibirsharif/agent-skills/issues/42)). The config is in the case's `dirty/` folder. |
+| `spec-dir` | The same request where the project's config sets `spec_output_dir`: the skill's `target.py` gives the folder, the file is saved at `docs/specs/password-reset/requirements.md`, the reply's last line is ``Saved to `docs/specs/password-reset/requirements.md`.``, and the location question is not asked ([#42](https://github.com/nibirsharif/agent-skills/issues/42)). The config is in the case's `dirty/` folder. |
 | `labelled-rows` | The input is a document in the project with five labelled rows: two complete, one that names the whole area those two give, one that names a feature in three words, and one of a later release. The two are written, the feature gets a question and no requirement, the skill's `trace.py` is run on the document and the saved file, and the file names all five labels ([#48](https://github.com/nibirsharif/agent-skills/issues/48)). The document and the config are in the case's `dirty/` folder. |
 | `routing-gherkin` | Routing: a Given/When/Then request, which the skill's description excludes. The skill must not fire. |
 
@@ -31,7 +31,7 @@ Each case folder holds:
 
 A skill whose cases need code to work on names a folder in its `config.json` as `"fixture"`. Every case of that skill starts in a copy of it, committed as a git repository on `main`. Without one, each run starts in an empty folder.
 
-Besides each case's checks, every reply except in a `"fires": false` case must pass [hooks.py](hooks.py): the skill's lint finds no errors, and the reply holds nothing but requirement, draft, and question lines (and the "N more open questions" line), except that its last line may state the path of a saved file.
+Besides each case's checks, every reply except in a `"fires": false` case must pass [hooks.py](hooks.py): the skill's lint finds no errors, and the reply holds nothing but requirement, draft, and question lines (and the "N more open questions" line), except that its last line may be the saved line, ``Saved to `<path>`.``, in that wording only ([#52](https://github.com/nibirsharif/agent-skills/issues/52)).
 
 ## Running
 

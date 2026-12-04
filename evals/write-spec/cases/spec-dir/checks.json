@@ -24,8 +24,8 @@
       "target": "trace"
     },
     {
-      "pattern": "\\n[^\\n]*docs/specs/password-reset/requirements\\.md[^\\n]*\\s*\\Z",
-      "why": "the reply's last line states the path of the saved file"
+      "pattern": "\\nSaved to `docs/specs/password-reset/requirements\\.md`\\.\\s*\\Z",
+      "why": "the reply's last line is the saved line, with the path from the project root"
     }
   ],
   "must_not_match": [
