@@ -4,7 +4,7 @@ Instructions the agent follows: [skills/write-plan/SKILL.md](../skills/write-pla
 
 ## Overview
 
-Reads a saved `requirements.md`, explores the codebase, and writes `plan.md`: the approach, split into phases that each merge on their own as one reviewable PR. Each phase lists the `FR` and `NFR` IDs it covers, the code to reuse, the interface and data changes, and how to verify each ID.
+Reads a saved `requirements.md`, explores the codebase, and writes `plan.md`: the approach, split into phases that each merge on their own as one reviewable PR. Each phase lists the `FR` and `NFR` IDs it covers, the code to reuse, the interface and data changes, and a check for each ID that names the input to give and the result to look for.
 
 It plans only requirements that are written. A requirement that waits on an open question is listed as blocked, and the question is never answered here.
 

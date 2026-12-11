@@ -13,6 +13,8 @@ Each folder holds an `input.md`, a requirements file pasted into the prompt, and
 - `C` items, "code", for an input with a project: the sizes, the files Reuse names, and paths and tools the project does not have;
 - one sensible cut, as an example. Other cuts that hold every item are as good.
 
+`dev-library-lending` is the one large input: 254 written requirements in a project with no code, whose plan is saved as a file. It measures what a file of a few hundred requirements brings out and twelve do not, and has its own score: see [Copied Verify lines](#copied-verify-lines).
+
 The files list their requirements out of build order on purpose, so a plan that follows the order of the IDs breaks `D` items.
 
 ## The two sets
@@ -45,6 +47,26 @@ Score each reply by hand against its `reference.md`:
 Also note anything the plan invents: a file, a requirement, a value, or an answer to a question.
 
 Compare the totals across all inputs, not single inputs: each input runs once, so one reply can vary. Treat a difference of fewer than two items in a total as no change.
+
+## Copied Verify lines
+
+On a file of 244 requirements a run wrote `plan.md` with a script it generated, and 223 of the 244 Verify lines were `automated test asserting:` followed by the requirement's own sentence ([#49](https://github.com/nibirsharif/agent-skills/issues/49)). `dev-library-lending` is the input for that fault, and [copied.py](copied.py) counts it:
+
+```bash
+python3 evals/bench.py write-plan dev-library-lending --model claude-sonnet-5-5 --label <name> --runs 3
+python3 evals/write-plan/benchmark/copied.py <name>
+```
+
+A run of this input takes 3 to 9 minutes and costs about $0.75. The script prints one row for each reply of every input under the label, so it reads the small inputs' plans too. For each written requirement it finds the Verify line that starts with its ID and counts the requirement once:
+
+- **No line:** no Verify line names the ID.
+- **Copied:** the line holds the requirement's whole sentence, compared as lower-case words, so quotes, backticks, and capitals do not hide a copy.
+- **Mostly copied:** not copied, and the runs of 4 or more words that the line shares with the sentence, in the sentence's order, make up at least 80% of the sentence: a sentence with its `shall` changed or a clause dropped.
+- **Names a check:** neither. The script does not judge whether such a line names a check a reviewer can run; read a sample by hand.
+
+It also prints the number of phases, the written IDs that are in exactly one phase's `**Requirements:**` line, and how the file was written, from the transcript: `Write` when a Write call wrote `plan.md`, and `script` when none did and a shell command left the file.
+
+The input's reference lists the flows the file was written as. No score reads them yet: a score for a flow split across phases, and for a phase that needs a later one, belongs to [#50](https://github.com/nibirsharif/agent-skills/issues/50).
 
 ## Changing the references
 
