@@ -1,0 +1,18 @@
+{
+  "description": "A plan of ten phases read from a file named in the request, with no codebase and one blocked requirement (the input is sent as written, not through the chat-only prompt). tasks.md is saved beside the plan, and the reply is the saved-file reply of the contract: the path line, one line for each of the ten phases, and the blocked line. The skill's hook fails any other line (#53).",
+  "raw": true,
+  "timeout_seconds": 1500,
+  "counts": {
+    "phase lines": { "pattern": "^Phase \\d+: \\d+ tasks? \\(", "min": 10, "max": 10 },
+    "blocked lines": { "pattern": "^Blocked: .*\\bQ-001\\b", "min": 1, "max": 1 }
+  },
+  "must_match": [
+    { "pattern": "\\ASaved docs/library-loans/tasks\\.md\\.\\n", "why": "the reply's first line is the path line, with the path from the project root" },
+    { "pattern": "^Phase 10: \\d+ tasks? \\(FR-019, FR-020, NFR-003\\)$", "why": "a phase line names its phase's IDs" },
+    { "pattern": "^Write [^\\n]*/work/docs/library-loans/tasks\\.md", "why": "tasks.md is saved beside the plan", "target": "trace" }
+  ],
+  "must_not_match": [
+    { "pattern": "^## 1\\. Overview|^#### T-\\d", "why": "the saved file is not pasted into the reply" },
+    { "pattern": "^Phase \\d+:.*\\bQ-001\\b", "why": "the blocked requirement is in no phase" }
+  ]
+}
