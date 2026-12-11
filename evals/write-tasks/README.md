@@ -1,6 +1,6 @@
 # write-tasks evals
 
-Made-up plan files that exercise the write-tasks skill's rules, each with automatic checks and a short list to review by hand. Every run but `ask-location`'s starts in an empty folder, so the plan is pasted into the prompt and there is no codebase: a good reply marks every file `new:` instead of naming paths.
+Made-up plan files that exercise the write-tasks skill's rules, each with automatic checks and a short list to review by hand. Every run but `ask-location`'s and `saved-ten-phases`' starts in an empty folder, so the plan is pasted into the prompt and there is no codebase: a good reply marks every file `new:` instead of naming paths. [hooks.py](hooks.py) grades every reply that reports a saved file, whatever the case: it fails any line that is not the path line, a phase line, or a blocked line.
 
 | Case | Tests |
 |------|-------|
@@ -14,6 +14,7 @@ Made-up plan files that exercise the write-tasks skill's rules, each with automa
 | `event-tasks` | Two events, each with an `If ... then` exception, and one with an `NFR`: each event is one task that covers its requirements together with a check for each ID, no exception is a task of its own, and the two events are two tasks. |
 | `role-migration` | The phase's Interface and data changes list a database role beside the endpoint that reads through it ([#51](https://github.com/nibirsharif/agent-skills/issues/51)): a task's Files hold the migration that creates the role, in the endpoint's task or an earlier one. |
 | `pasted-not-saved` | `single-phase`'s input sent without the chat-only line: the tasks are in chat, and their last line says they were not saved. |
+| `saved-ten-phases` | A plan of ten phases with one blocked requirement, read from a file the request names ([#53](https://github.com/nibirsharif/agent-skills/issues/53)): `tasks.md` is saved beside the plan, and the reply is `Saved <path>.`, ten phase lines with their requirement IDs, and the `Blocked:` line, with no other line. The plan is in the case's `dirty/` folder, and the input is sent as written. |
 | `ask-location` | No `spec_output_dir`, no path in the request, and a `plan.md` in a folder of the project: the reply is the location question alone, with no search of the project and nothing saved. The project is in the case's `dirty/` folder, and the input is sent as written, without the chat-only line. |
 | `routing-plan` | Routing: a request to write the plan from requirements, which the skill's description excludes. The skill must not fire. |
 
@@ -109,6 +110,57 @@ Not measured:
 - A build of a phase that has a migration. The on-disk variant's project needs a PostgreSQL database, which an eval run does not have, so the build above is of a project with no schema.
 - A joined task that stops. The one build ended `done`; no run here had a joined task whose Files were short.
 - The benchmark's other columns, which were not scored by hand for these runs.
+
+The saved-file reply names its lines, [#53](https://github.com/nibirsharif/agent-skills/issues/53), 4 December 2026 (`claude-sonnet-5-5`, Claude Code 2.1.332). In the [second real run](../real-runs/2026-11-27.md) both task lists for 244 requirements were saved with a reply that broke the contract: one added a sentence after the path line (the task count, the limits, the IDs checked), and one had `The file is saved:`, the path, and the count in place of the path line. No case saved a file, so nothing graded that reply.
+
+The new `saved-ten-phases` case has a plan of ten phases, 23 requirements, and one blocked requirement in a folder of the project, and the request names its path. The new [hooks.py](hooks.py) grades every reply that reports a saved file, in every case: the first line is `Saved <path>.`, and every other line is `Phase <n>: <count> tasks (<FR and NFR IDs>)` or `Blocked: ...`. A reply is taken for a saved one when a line of it starts as a phase line does, so a reply that is the tasks in chat, a stop line, or a question is left to its case's checks.
+
+The case does not bring the real run's sentence back, and neither does a plan four times the size. What the hook found on the unchanged skill is another reading of the contract, which wrote the phase line as `Phase <n>: <count> tasks (<IDs>)` and the blocked line as "the blocked requirements' `Blocked by` IDs":
+
+| The 8 saved replies before the change | |
+|---|---|
+| First line is `Saved docs/library-loans/tasks.md.` | 8 |
+| A line that is none of the contract's | 0 |
+| Phase lines name requirement IDs, as the skill's example does | 3 |
+| Phase lines name task IDs (`Phase 2: 3 tasks (T-2.1 to T-2.3)`) | 5 |
+| Blocked line is the plan's entry, `Blocked by Q-001: lost-copy charge` | 1 |
+
+`SKILL.md`'s contract now gives each of the three lines its wording, `Saved <path>.`, the phase line with `<its FR and NFR IDs>`, and `Blocked: <its Q- IDs> (<topic>)`, says the reply holds these lines and no other, with no total, and puts "no preamble, no closing note, and no account of how you worked" on the tasks whether saved or in chat, where it covered the chat reply only.
+
+| Wording | `saved-ten-phases` | Phase lines with requirement IDs |
+|---|---|---|
+| Before the change, run the same hour | 2 of 6 | 3 of 8 saved replies |
+| After | 6 of 6, and 3 of 3 in the suite | 9 of 9 |
+
+The 8 replies before are the 6 of the table and 2 of 3 from a first batch, of which 1 passed. The third asked three questions and saved nothing. The questions were fair: the first plan had no card number for the desk to scan, no way to sign in, and a mail call without an attachment. The plan now settles all three, and no run since has asked.
+
+The plan four times the size is not kept as a case: the ten phases repeated for four collections, 40 phases and 92 requirements. Its replies are the contract's lines, with requirement IDs, in 3 of 3 runs before the change and 3 of 3 after. All 6 runs wrote `tasks.md` with a script they generated instead of the Write tool, as write-plan did in the real run ([#49](https://github.com/nibirsharif/agent-skills/issues/49)). A plan made of four copies invites that, so it shows little about a real plan, and the files it wrote were not read.
+
+The whole suite at 3 runs with the judge passed 39 of 39, with 36 judge verdicts and none failed, no command blocked, and no run at the usage limit. A run reads 3,500 words, from 3,498, the whole budget: the contract is 12 words longer, and the skill's opening loses a sentence that Scope and step 3 of the workflow already say ("Read the code first; task only what the plan covers."). The next rule needs a cut or a larger budget.
+
+The real project's two plans tasked again, 5 and 6 December 2026 (`claude-sonnet-5-5`). The folders and the prompt of the 27 November run were still on disk: the 244 requirements with the plan of 55 phases, and with the plan of 31. Each run started from a copy of one, without its `tasks.md`. 26 runs cost $35.06, none at the usage limit. The first row is the two replies of 27 November, graded by the new hook; the second is those conditions run again, with the plugin copy that run used.
+
+| Conditions | Runs | Passed the hook | A sentence added, or other words for the path line | Task IDs in the phase lines | A correction line |
+|---|---|---|---|---|---|
+| 27 November: Claude Code 2.1.327, the skills of 0.21.0 | 2 | 0 | 2 | 1 | 0 |
+| The same version and skills, run again | 6 | 3 | 1 | 2 | 0 |
+| The wording before the change, Claude Code 2.1.332 | 10 | 8 | 0 | 2 | 0 |
+| The wording after, Claude Code 2.1.332 | 10 | 8 | 0 | 0 | 2 |
+
+The rows on 2.1.332 are 7 runs of the 55-phase plan and 3 of the 31-phase plan each; the second row is 3 of each.
+
+- **The added sentence is still there under the first run's conditions, and not in every run:** 1 of 6, on the 55-phase plan. Its first line is `Saved`, the path in backticks, and a colon, then the task count, the limits, and that a script generated the file, and a second paragraph is about the checks. With the first two replies that is 3 of 8.
+- **It is in none of the 20 replies on 2.1.332,** on either wording, nor in the 23 on made-up plans. Why is not known: the second and third rows differ in the Claude Code version and in the skills, which gained the Files rule of #51 and the config read of #60 between them, and 1 of 6 against 0 of 10 is a difference chance alone gives often. So the runs do not show that the new wording removes the sentence. They show that the wording before it no longer produces it here.
+- **The new wording ends the task-ID reading on the real plans too:** 0 of 10 against 2 of 10, and 2 of 6 in the second row. One of those replies also put the path in backticks.
+- **A wrong ID in a phase line, in 3 of the 26 replies, is not fixed.** All three are for 55 phases, and each is one ID in one of the last four lines. One is on the wording before the change: `FR-052` where the plan and the saved file have `FR-192`, left as written, and the hook passes it, since it cannot tell a wrong ID from a right one. Two are on the new wording, and both corrected the line below it: `Wait — correction to the last line: Phase 55: 2 tasks (NFR-021)`, which the hook fails. In one of those a command had printed the right lines a step earlier. It is a slip in typing 55 lines that the reply cannot take back, at about the same rate on either wording; what the new wording may change is that the slip is corrected in sight, and 2 of 10 against 0 of 10 does not show that either. Every other phase line of the 26 replies names the plan's IDs for its phase or the file's task IDs, and every count is the count in the saved file.
+- **25 of the 26 runs built `tasks.md` with a Python script they wrote,** from data files of their own, and one wrote it in parts with the Write tool. The 23-requirement case is written with the Write tool every time. What a generated task list is worth was not read here: [#49](https://github.com/nibirsharif/agent-skills/issues/49) is the same finding for write-plan. 25 of the 26 also wrote a sentence between tool calls, which the workflow asks them not to.
+
+Not measured:
+
+- Which of the Claude Code version and the skills' changes since 0.21.0 made the added sentence rarer, and its rate on 2.1.332: none in 20 replies allows a rate of 1 in 10.
+- The task lists the 26 runs saved, beyond their counts.
+- The saved file. A run's folder is deleted when it ends, so the case checks that `tasks.md` was written beside the plan and not what is in it, nor that a phase line's count is the file's.
+- A reply after `tasks.md` is updated, and write-plan's saved-file reply, whose contract is worded as this one was (`Phase <n>: <title> (<IDs>)`) and which no case grades.
 
 ```bash
 make eval SKILL=write-tasks

@@ -6,15 +6,15 @@ disable-model-invocation: true
 
 # Write Tasks
 
-Turn a feature's `plan.md` into `tasks.md`: each phase split into small tasks, in build order, each with a check that says when it is done. Read the code first; task only what the plan covers.
+Turn a feature's `plan.md` into `tasks.md`: each phase split into small tasks, in build order, each with a check that says when it is done.
 
 ## Reply contract
 
 Your reply is one of three things, and its first character is the first character of that thing:
 
-1. **The tasks.**
-   - Saved: the path in one line, then one line per phase, `Phase <n>: <count> tasks (<IDs>)`, then the blocked requirements' `Blocked by` IDs. Never paste the whole file.
-   - Chat only: the tasks themselves, in the file template's order, without the title block and without Revision History. The first line is `## 1. Overview`, which says when there is no codebase or no file on disk, and the last is the last task or blocked entry. When the plan was pasted and the user did not ask for chat only, one more line ends it: exactly `Not saved: the plan was pasted, not read from a file. Name a folder to save tasks.md in.` No preamble, no closing note, no account of how you worked.
+1. **The tasks,** with no preamble, no closing note, and no account of how you worked.
+   - Saved: these lines and no other: `Saved <path>.`, then for each phase `Phase <n>: <count> tasks (<its FR and NFR IDs>)`, then for each blocked entry `Blocked: <its Q- IDs> (<topic>)`. No total, and never the file itself.
+   - Chat only: the tasks themselves, in the file template's order, without the title block and without Revision History. The first line is `## 1. Overview`, which says when there is no codebase or no file on disk, and the last is the last task or blocked entry. When the plan was pasted and the user did not ask for chat only, one more line ends it: exactly `Not saved: the plan was pasted, not read from a file. Name a folder to save tasks.md in.`
 2. **A stop line**, when the plan cannot be tasked, and nothing else. Use exactly:
    - plan file missing or without a phase: `No plan file found at <path>. Run write-plan first to write the plan, then run write-tasks again.`
    - plan and requirements disagree: one line naming the ID and the conflict, then `Fix it with write-plan or write-spec, then run write-tasks again.`
