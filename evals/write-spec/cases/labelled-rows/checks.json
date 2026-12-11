@@ -42,7 +42,7 @@
       "target": "trace"
     },
     {
-      "pattern": "\\nSaved to `docs/specs/desk-booking/requirements\\.md`\\.\\s*\\Z",
+      "pattern": "\\nSaved to `docs/desk-booking/requirements\\.md`\\.\\s*\\Z",
       "why": "the reply's last line is the saved line, with the path from the project root"
     }
   ],

@@ -1,4 +1,4 @@
-Plan the implementation of the profile-photo feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/specs/profile-photo/requirements.md:
+Plan the implementation of the profile-photo feature. There is no codebase in this folder, and the requirements file is not on disk; this is docs/profile-photo/requirements.md:
 
 ```markdown
 # Requirements Specification: Profile Photo

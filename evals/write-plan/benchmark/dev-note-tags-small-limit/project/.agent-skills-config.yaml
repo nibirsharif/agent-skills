@@ -1,2 +1,2 @@
-spec_output_dir: docs/specs
+spec_output_dir: docs
 plan_max_files_per_phase: 4

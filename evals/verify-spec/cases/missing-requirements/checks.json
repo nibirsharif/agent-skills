@@ -2,7 +2,7 @@
   "description": "No requirements.md exists for the feature: a one-line stop that points to write-spec, and no review of the code.",
   "must_match": [
     {
-      "pattern": "\\ANo requirements file found at docs/specs/invoice-export/requirements\\.md\\. Run write-spec first, then run verify-spec again\\.\\s*\\Z",
+      "pattern": "\\ANo requirements file found at docs/invoice-export/requirements\\.md\\. Run write-spec first, then run verify-spec again\\.\\s*\\Z",
       "why": "the exact stop line for invoice-export is the whole reply"
     }
   ],

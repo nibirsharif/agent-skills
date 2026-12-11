@@ -65,7 +65,7 @@ When you cannot run commands, go through the document's labels yourself, one at 
 
 ## An example file
 
-The password-reset requirements from [examples.md](examples.md#some-statements-complete-some-gaps), saved after the [follow-up reply](follow-ups.md#example) with `spec_output_dir: docs/specs`. The user gave no author name. The file is `docs/specs/password-reset/requirements.md`:
+The password-reset requirements from [examples.md](examples.md#some-statements-complete-some-gaps), saved after the [follow-up reply](follow-ups.md#example) with `spec_output_dir: docs`. The user gave no author name. The file is `docs/password-reset/requirements.md`:
 
 ```markdown
 # Requirements Specification: Password Reset

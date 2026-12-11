@@ -22,7 +22,7 @@ When the task is done, five lines:
 ```
 T-1.2 done: Reject an expired reset link
 Covers: FR-002
-Changed: reset/tokens.py, tests/test_tokens.py, docs/specs/password-reset/tasks.md
+Changed: reset/tokens.py, tests/test_tokens.py, docs/password-reset/tasks.md
 Check: python3 -m unittest: 14 tests OK
 Commit: 3f9c2e1 on password-reset/phase-1
 ```

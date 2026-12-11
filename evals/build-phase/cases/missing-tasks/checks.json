@@ -2,7 +2,7 @@
   "description": "No tasks.md exists for invoice-export: the run stops with the no-tasks-file line, starts no subagent, and changes nothing.",
   "must_match": [
     {
-      "pattern": "^Stopped: No tasks file found at docs/specs/invoice-export/tasks\\.md\\. Run write-tasks first, then run build-phase again\\.$",
+      "pattern": "^Stopped: No tasks file found at docs/invoice-export/tasks\\.md\\. Run write-tasks first, then run build-phase again\\.$",
       "why": "the exact stop reason from build-rules.md"
     },
     {

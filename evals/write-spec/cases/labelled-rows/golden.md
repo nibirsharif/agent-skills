@@ -10,4 +10,4 @@ Q-003: Who receives the weekly usage digest?
 
 Q-004: On which day, at what time, and in which time zone is the weekly usage digest sent?
 
-Saved to `docs/specs/desk-booking/requirements.md`.
+Saved to `docs/desk-booking/requirements.md`.

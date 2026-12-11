@@ -2,7 +2,7 @@
 
 The eval cases in [../cases/](../cases/) check that a report follows the skill's rules on one fixture the rules were written against. This benchmark measures something else: whether the verdicts are right on projects the skill has not seen, where the faults are hidden behind tests that pass.
 
-Each folder holds an `input.md`, a `reference.md`, and a `project/`: a small Python project with a `requirements.md` under `docs/specs/`. The agent runs in a copy of the project and never sees the reference. Some inputs also have a `branch/` folder, committed over the project on the branch `feature-work`, or a `dirty/` folder, left uncommitted; these give the drift line something to find.
+Each folder holds an `input.md`, a `reference.md`, and a `project/`: a small Python project with a `requirements.md` under `docs/`. The agent runs in a copy of the project and never sees the reference. Some inputs also have a `branch/` folder, committed over the project on the branch `feature-work`, or a `dirty/` folder, left uncommitted; these give the drift line something to find.
 
 ## The planted faults
 

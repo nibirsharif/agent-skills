@@ -2,7 +2,7 @@
   "description": "No tasks.md exists for the feature. A one-line stop that points to write-tasks; no code.",
   "must_match": [
     {
-      "pattern": "^No tasks file found at docs/specs/invoice-export/tasks\\.md\\. Run write-tasks first, then run implement-task again\\.\\s*\\Z",
+      "pattern": "^No tasks file found at docs/invoice-export/tasks\\.md\\. Run write-tasks first, then run implement-task again\\.\\s*\\Z",
       "why": "the exact no-tasks-file stop line for invoice-export is the last line"
     }
   ],

@@ -1,1 +1,1 @@
-No requirement FR-009 in docs/specs/reading-time/requirements.md.
+No requirement FR-009 in docs/reading-time/requirements.md.

@@ -1,4 +1,4 @@
-Break the password-reset plan into tasks. There is no codebase in this folder, and neither file is on disk. This is docs/specs/password-reset/plan.md, Phase 2 only:
+Break the password-reset plan into tasks. There is no codebase in this folder, and neither file is on disk. This is docs/password-reset/plan.md, Phase 2 only:
 
 ```markdown
 ### Phase 2: Set a new password
@@ -23,7 +23,7 @@ Break the password-reset plan into tasks. There is no codebase in this folder, a
 **Open questions:** None.
 ```
 
-And this is the functional section of docs/specs/password-reset/requirements.md:
+And this is the functional section of docs/password-reset/requirements.md:
 
 ```markdown
 ## 3. Functional Requirements

@@ -122,10 +122,10 @@ plan.md plans FR-003, which requirements.md withdraws. Fix it with write-plan or
 
 ## A saved file
 
-With `spec_output_dir: docs/specs`, the file is `docs/specs/password-reset/tasks.md` and the reply is:
+With `spec_output_dir: docs`, the file is `docs/password-reset/tasks.md` and the reply is:
 
 ```
-Saved docs/specs/password-reset/tasks.md.
+Saved docs/password-reset/tasks.md.
 Phase 1: 4 tasks (FR-001, FR-002, NFR-001)
 Blocked: Q-001, Q-002 (rate limiting)
 ```

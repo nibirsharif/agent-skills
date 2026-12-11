@@ -1,2 +1,2 @@
-spec_output_dir: docs/specs
+spec_output_dir: docs
 test_command: python3 -m unittest discover -s tests
