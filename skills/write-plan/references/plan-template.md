@@ -7,7 +7,6 @@ Use the template below the line for every new `plan.md`. Everything above the li
 - One section per phase, numbered from 1 in build order. Every phase has all seven fields; write `None.` for one that is empty, and `**Reuse:** None found.` on one line where there is nothing to reuse.
 - Section 3 lists each blocked requirement once, as `Blocked by <every Q- ID it waits on>: <topic>`, or holds `None.` when nothing is blocked.
 - Section 4 lists every open `Q-` ID from the requirements file, copied without rewording, each followed by `(touches Phase <n>)` or `(touches the blocked <topic> requirement)`, in chat replies too. Closed questions are not listed.
-- A new file is version 1.0.
 
 ---
 

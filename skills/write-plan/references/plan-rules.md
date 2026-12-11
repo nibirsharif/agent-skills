@@ -46,7 +46,7 @@ A phase is one PR, read in one sitting, that merges with every test green and le
 - **Size:** the file estimate, as `about <n> files` and nothing more.
 - **Reuse:** existing files, patterns, and utilities, with their paths, or `None found.` on the same line. Only code that exists before the plan counts: what an earlier phase adds is not reuse; name it in Scope or Interface and data changes.
 - **Interface and data changes:** new or changed endpoints, function signatures, events, schemas, config.
-- **Verify:** how a reviewer checks each requirement ID: the test to add, the command to run, or the behaviour to observe.
+- **Verify:** how a reviewer checks each requirement ID: the test to add, the command to run, or the behaviour to observe, with the input it gives and the result it looks for. It checks the case the requirement states and no other, and never repeats the requirement's sentence.
 - **Open questions:** the open `Q-` IDs that touch this phase, or `None.`
 
 ## Validation checklist
@@ -60,5 +60,5 @@ Run every item before returning the plan.
 5. No phase exceeds a limit that applies, each states its size and lists at least one requirement ID, and no two neighbours fit the limits as one, except a later `NFR` phase.
 6. Each `NFR` sits with the `FR` it constrains, or has a stated reason for a later phase.
 7. Every file or utility named in Reuse was seen in the code, and none is built by an earlier phase; with no codebase, every Reuse is `None found.`
-8. Every requirement ID in Verify names a check a reviewer can run or observe.
+8. Every requirement ID in Verify names a check a reviewer can run or observe: an input and a result, not the requirement's sentence repeated.
 9. No code, no task breakdown, and no new requirement.
