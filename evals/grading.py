@@ -13,15 +13,19 @@ Each case folder (evals/<skill>/cases/<case>/) holds a checks.json with any of t
 - disallowed_tools: ["Agent"], tools the agent is denied in this case, whatever config.json allows.
 
 A case can also hold branch/, files committed over the skill's fixture (config.json "fixture") on the branch
-feature-work, and dirty/, files copied over it after that and left uncommitted. A default-branch file
+feature-work, and dirty/, files copied over it after that and left uncommitted. A branch-name file names
+that branch instead, and then the default branch is checked out again, so the run starts beside an unmerged
+branch and not on it. A default-branch file
 naming a branch such as master puts the fixture on that branch, with an origin whose HEAD names it and a
 stale local main. See evals/run.py.
 
 A skill can add its own reply check in evals/<skill>/hooks.py: check(reply) returns a list of failures.
-It runs on every case except one with "fires": false.
+It runs on every case except one with "fires": false. A check that takes a second argument is given the
+case's folder, for a rule that needs the case's files.
 """
 
 import importlib.util
+import inspect
 import json
 import re
 from pathlib import Path
@@ -58,7 +62,8 @@ def grade(case_dir, reply, trace=None):
     # The skill's own reply rules apply only when the skill is meant to run.
     hooks = load_hooks(skill)
     if hooks and checks.get("fires", True):
-        failures += hooks.check(reply)
+        with_case = len(inspect.signature(hooks.check).parameters) > 1
+        failures += hooks.check(reply, Path(case_dir)) if with_case else hooks.check(reply)
 
     for label, bounds in checks.get("counts", {}).items():
         count = len(re.findall(bounds["pattern"], reply, re.M))

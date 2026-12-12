@@ -6,6 +6,8 @@ These rules are authoritative for `verify-spec`. A report is checked against the
 
 Requirements are the lines that start with an ID: `FR-<n>:` for functional and `NFR-<n>:` for non-functional ones. Each is one `shall` sentence in an EARS pattern. A requirement ending `Blocked by Q-<n>.` waits on an open question. Section 2 (Open Questions) lists the questions; they are not requirements and get no row. The `**Status:**` line under the title is not a verdict.
 
+A requirement whose response is `shall meet <feature>/<ID>` (`foundation/NFR-002`) points at a requirement in another feature's file, `<feature>/requirements.md` beside this feature's folder. Read that sentence and judge this row against it, for the system this row names, with evidence as for any row. When the file or the ID is not there, the verdict is `cannot tell` with the evidence `<feature>/<ID> not found`.
+
 `plan.md`, when it is in the same folder, has phases (`### Phase <n>: <title>`), each with a `**Requirements:**` list, and a Blocked Requirements section. `tasks.md` is never read: a task's Status says what someone intended, not what the code does.
 
 ## Choosing the scope

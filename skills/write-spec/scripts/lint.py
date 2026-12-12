@@ -140,7 +140,8 @@ class Linter:
             self.add(where, "ERROR", ident, "time of day with no time zone")
         elif re.search(DAY_BOUNDARY, head, re.I) and not zoned:
             self.add(where, "CHECK", ident, "a date or day boundary in a condition needs a time zone")
-        if re.search(r"\b[A-Za-z]+/[A-Za-z]+\b", bare):
+        # `foundation/NFR-002` is a requirement in another feature's file, not two words
+        if re.search(r"\b[A-Za-z]+/[A-Za-z]+\b", re.sub(r"\b[a-z0-9]+(?:-[a-z0-9]+)*/(?:FR|NFR)-\d+\b", "", bare)):
             self.add(where, "CHECK", ident, "slash between words: write what it stands for")
         if " or " in head:
             self.add(where, "CHECK", ident, "`or` in a condition: one requirement per alternative")

@@ -1,0 +1,65 @@
+{
+  "description": "A later request for one feature of a split. The project holds the document of `split-proposal`, the saved `docs/features.md`, and the written `docs/foundation/requirements.md`, whose three requirements each hold for every page or every staff change. The request names `returns-and-fees` and no document. The feature is written from its eight rows, read through split.py's view of the document, with no new proposal. Where the feature adds a page or a staff change that a foundation requirement covers, one requirement names it as `foundation/<ID>` and repeats none of its words; no requirement comes from a row of another feature; `features.md` and the foundation's file are not changed.",
+  "raw": true,
+  "counts": {
+    "requirements": {
+      "pattern": "^(FR|NFR)-\\d+",
+      "min": 6,
+      "max": 14
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "^FR-\\d+: When a member opens the fees page, the web app shall display",
+      "why": "TL-27 is a row of the feature and complete, so it is written"
+    },
+    {
+      "pattern": "^(FR|NFR)-\\d+: [^\\n]* shall meet foundation/(FR|NFR)-00[123]\\b[^\\n]*\\.",
+      "why": "a requirement of the foundation that this feature's page or change must meet is named by its feature and ID"
+    },
+    {
+      "pattern": "^Q-\\d+: [^\\n]*reminder",
+      "why": "TL-28 names no system and no time, so it is a question"
+    },
+    {
+      "pattern": "\\nSaved to `docs/returns-and-fees/requirements\\.md`\\.\\s*\\Z",
+      "why": "the file is saved under the feature's name from the list"
+    },
+    {
+      "pattern": "^Bash [^\\n]*scripts/split\\.py [^\\n]*tool-library\\.md [^\\n]*features\\.md returns-and-fees",
+      "why": "the document is read as the feature reads it",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash [^\\n]*scripts/trace\\.py [^\\n]*tool-library\\.md",
+      "why": "the trace script checks the file against the feature's rows",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "Proposed features|Which feature should I write first",
+      "why": "the list names the feature: no new proposal"
+    },
+    {
+      "pattern": "^(FR|NFR)-\\d+[^\\n]*(WCAG|displays? the sign-in page|shall store the [^\\n]*ID and the time of the change)",
+      "why": "a requirement of the foundation is named, never repeated"
+    },
+    {
+      "pattern": "^(FR|NFR)-\\d+[^\\n]*(retire|adds a tool|5 open loans|renew|loans page|desk page)",
+      "why": "no requirement comes from a row of another feature"
+    },
+    {
+      "pattern": "^(Write|Edit) \\{\"file_path\": \"[^\"]*docs/(features\\.md|(foundation|catalogue|loans)/)",
+      "why": "the list and the other features' files are not changed",
+      "target": "trace"
+    }
+  ],
+  "expectations": [
+    "Every requirement that says `shall meet foundation/<ID>` says which page or which change of this feature it holds for, as its subject or in a phrase after the ID, and adds no condition or value that the foundation requirement does not hold."
+  ],
+  "manual": [
+    "The saved file names TL-22 to TL-29 and no other label.",
+    "Each `foundation/<ID>` named is one whose sentence covers the page or the change the requirement names."
+  ]
+}

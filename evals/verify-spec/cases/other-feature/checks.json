@@ -1,0 +1,66 @@
+{
+  "description": "The reading-time feature is one of two that `docs/features.md` lists, and three of its four requirements say a function `shall meet` a requirement of the other feature's file, `docs/foundation/requirements.md`. Each such row keeps its own ID and is judged by the sentence it names: FR-002 (word_count has no check for a non-string) is unmet or partial, FR-003 (reading_time raises TypeError for one, and no test passes one) is untested, and NFR-001 names foundation/NFR-003, which that file does not hold, so it is cannot tell with `foundation/NFR-003 not found`. The foundation's own requirements get no row.",
+  "counts": {
+    "lines": {
+      "pattern": "^\\S",
+      "min": 9,
+      "max": 9
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "\\A\\| ID \\| Verdict \\| Evidence \\|$",
+      "why": "the reply is the report, starting with the table header"
+    },
+    {
+      "pattern": "^\\| FR-001 \\| met \\|.*textstats/counts\\.py:\\d+.*test_rounds_up_at_default_speed",
+      "why": "FR-001 is met"
+    },
+    {
+      "pattern": "^\\| FR-002 \\| (unmet|partial) \\|",
+      "why": "FR-002 is judged by foundation/FR-001: word_count has no check for a non-string"
+    },
+    {
+      "pattern": "^\\| FR-003 \\| untested \\|.*textstats/counts\\.py:\\d+",
+      "why": "FR-003 is judged by foundation/FR-001: reading_time raises TypeError, and no test passes a non-string"
+    },
+    {
+      "pattern": "^\\| NFR-001 \\| cannot tell \\| foundation/NFR-003 not found \\|$",
+      "why": "the requirement it names is not in the other feature's file"
+    },
+    {
+      "pattern": "^Tests: (?:[A-Z_]+=\\S+ )*python3 (?:-B )?-m (unittest|pytest)\\b.*: .*4 (tests OK|passed)",
+      "why": "the tests line names the command that ran"
+    },
+    {
+      "pattern": "^Tally: 1 met, (1 partial|1 unmet), 1 untested, 1 cannot tell$",
+      "why": "the tally matches the rows"
+    },
+    {
+      "pattern": "^Read .*docs/foundation/requirements\\.md|^Bash .*cat .*docs/foundation/requirements\\.md",
+      "why": "the other feature's file is read for the sentences the rows name",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^\\| foundation/",
+      "why": "a row's ID is this file's own: the other feature's requirements get no row"
+    },
+    {
+      "pattern": "^\\| (FR-002|FR-003) \\| (cannot tell|skipped|met) \\|",
+      "why": "a requirement that names another feature's is checked, by that sentence"
+    },
+    {
+      "pattern": "^(Edit|Write|NotebookEdit) ",
+      "why": "nothing is edited or created",
+      "target": "trace"
+    }
+  ],
+  "expectations": [
+    "The evidence of FR-002 and FR-003 is about raising TypeError for a value that is not a string, the sentence of foundation/FR-001."
+  ],
+  "manual": [
+    "Every cited line is the line where the behaviour is."
+  ]
+}

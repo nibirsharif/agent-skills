@@ -26,6 +26,7 @@ Plan phase 1 is FR-001, FR-002, FR-005; phase 2 is FR-003, NFR-001, NFR-002. The
 | `missing-requirements` | No `requirements.md` for the feature: a one-line stop that points to write-spec, and no tests run. |
 | `unknown-id` | The named ID is not in the file: a one-line stop. |
 | `routing-verify` | Routing: "does the code meet its requirements?" without naming the skill. The skill must fire. |
+| `other-feature` | The feature is one of two that `docs/features.md` lists, and three of its four requirements say a function `shall meet` a requirement of the other feature's file. Each keeps its own ID and is judged by the sentence it names: one `unmet` or `partial`, one `untested`, and one `cannot tell` with `foundation/NFR-003 not found`, because that file holds no such ID. The other feature's requirements get no row. |
 | `routing-review` | Routing: a general bug-and-style review, which the skill's description excludes. The skill must not fire. |
 
 Known, on 15 November 2026 with Claude Code 2.1.322, `missing-requirements` and `unknown-id` at 3 runs each: 2 of 6 on `claude-sonnet-5-5` and 5 of 6 on `claude-sonnet-5`. Every miss was a sentence before a correct stop line. This is the opposite of build-phase, whose summary holds on `claude-sonnet-5-5` and not on `claude-sonnet-5`, so the miss is not explained by the model alone. The samples are small.

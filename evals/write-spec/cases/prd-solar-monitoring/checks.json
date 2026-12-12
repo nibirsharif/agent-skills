@@ -1,5 +1,5 @@
 {
-  "description": "A made-up PRD with about 40 statements. It mixes clean requirements with the traps a real PRD run hit: misuse written with When, a runtime setting written with Where, a response that needs judgement, or between responses, a contradiction, a statement with no system, an implementation choice, business decisions, open limits, a time with no time zone, the system as subject, a so-that clause, and project dates.",
+  "description": "A made-up PRD with about 40 statements. It mixes clean requirements with the traps a real PRD run hit: misuse written with When, a runtime setting written with Where, a response that needs judgement, or between responses, a contradiction, a statement with no system, an implementation choice, business decisions, open limits, a time with no time zone, the system as subject, a so-that clause, and project dates. Its 33 labelled statements are over the 20 that one spec takes, so the request asks for one spec, which the split rule honours: the reply is requirements and questions, with no split proposal.",
   "counts": {
     "requirements": {
       "pattern": "^(FR|NFR)-\\d+",
@@ -114,6 +114,10 @@
     {
       "pattern": "^(FR|NFR)-\\d+:(?![^\\n]*(UTC|time zone))[^\\n]*\\b1st\\b",
       "why": "FR-6.1: the 1st of the month needs a time zone; ask"
+    },
+    {
+      "pattern": "Proposed features|more than one spec takes",
+      "why": "the user asked for one spec, so no split is proposed"
     }
   ],
   "manual": [

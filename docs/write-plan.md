@@ -29,6 +29,9 @@ Phase size is limited by `plan_max_requirements_per_phase` (default 8) and `plan
 
 ## FAQ
 
+**My requirements are one feature of several. What changes?** When write-spec split a large document, `features.md` beside the feature folders says which features this one needs. The plan builds nothing those deliver and its Approach ends by naming them: ``Builds on `foundation` and `loans`.`` A requirement that says `shall meet foundation/NFR-002` is planned by that sentence in the foundation's file.
+
+
 **Do I need `spec_output_dir`?** No, but without it each step has to learn where the files are. When write-spec saved to a path you gave, or you named a path earlier in the same conversation, write-plan uses that folder and saves `plan.md` there; write-tasks, implement-task, verify-spec, and build-phase do the same. In a new conversation, or after you move the folder, they ask `Where is requirements.md?` (or `plan.md`, or `tasks.md`) instead of searching the project. Set `spec_output_dir` to skip the question.
 
 **Where does a deadline requirement go?** An `NFR` goes in the phase of the `FR` it constrains, because that phase must meet the threshold. It gets its own later phase only when it can be met afterwards without changing behaviour, such as performance tuning.

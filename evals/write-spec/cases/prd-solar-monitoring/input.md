@@ -1,4 +1,4 @@
-Write EARS requirements for this PRD.
+Write EARS requirements for this PRD, as one spec.
 
 # Rooftop Solar Monitoring: Product Requirements
 

@@ -21,6 +21,8 @@ Use the template below the line for every new `plan.md`. Everything above the li
 
 [The overall approach in 2 to 5 sentences: what is built, in what order, and the existing code it builds on.]
 
+[Only when `features.md` names features this one needs, a last sentence: Builds on `foundation` and `loans`.]
+
 | Phase | Delivers | Requirements |
 |-------|----------|--------------|
 | 1 | [title] | FR-001, FR-002, NFR-001 |

@@ -12,6 +12,11 @@ repository's root, or the current directory outside a repository. Prints one of 
                   that a reply can state it as the user knows it, and in full otherwise.
   ask <question>  no spec_output_dir is set: <question> is the whole reply
 
+After a `dir` line it prints one more line when that folder holds a features.md, the list of the features an
+input was split into:
+
+  features <path>  the list: a request that names one of its features is written from that feature's statements
+
 Exits 2 on a usage error. Python 3 standard library only.
 """
 
@@ -60,7 +65,10 @@ def target(root, home, cwd):
         shown = path.relative_to(cwd)
     except ValueError:
         shown = path
-    return f"dir {shown}"
+    lines = [f"dir {shown}"]
+    if (path / "features.md").is_file():
+        lines.append(f"features {shown / 'features.md'}")
+    return "\n".join(lines)
 
 
 def main(argv):

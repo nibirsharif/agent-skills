@@ -1,0 +1,68 @@
+{
+  "description": "The input is a document in the project with 31 labelled rows in four areas, over the limit of 20 statements one spec takes, and the project's config sets spec_output_dir (the input is sent as written, not through the chat-only prompt). Three rows hold for every part of the product, and two are of a later release. The reply is the split proposal and nothing else: no requirement, no question about a row, and no file. The rows that hold for every feature are one feature, `foundation`, first in the list, which the others need; the two later rows are in no feature; no feature is a layer or a component. hooks.py runs the skill's split.py on the reply and the case's document: every label is in exactly one feature or in the `In no feature:` line.",
+  "raw": true,
+  "counts": {
+    "features": {
+      "pattern": "^- `[a-z0-9-]+`: ",
+      "min": 3,
+      "max": 6
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "\\A`docs/tool-library\\.md` holds 31 statements, more than one spec takes\\. Proposed features, in build order:$",
+      "why": "the first line names the document and its count"
+    },
+    {
+      "pattern": "\\A[^\\n]*\\n+- `foundation`: [^\\n]*TL-0?1\\b[^\\n]*TL-0?3\\b",
+      "why": "the rows that hold for every feature are one feature, first in the list"
+    },
+    {
+      "pattern": "^- `[a-z0-9-]+`: [^\\n]*Needs [^\\n]*`foundation`",
+      "why": "the other features need the foundation"
+    },
+    {
+      "pattern": "^In no feature: (?=[^\\n]*TL-30)(?=[^\\n]*TL-31)[^\\n]*release 2",
+      "why": "the rows of the later release are in no feature, with the document's reason"
+    },
+    {
+      "pattern": "\\nWhich feature should I write first, or what should change in the split\\?\\s*\\Z",
+      "why": "the reply ends with the one question"
+    },
+    {
+      "pattern": "^Bash [^\\n]*scripts/split\\.py [^\\n]*tool-library\\.md",
+      "why": "the split script counts the document's statements",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^(FR|NFR|Q)-\\d+",
+      "why": "nothing is written before the user answers"
+    },
+    {
+      "pattern": "Saved to",
+      "why": "no file is saved"
+    },
+    {
+      "pattern": "^(Write|Edit) ",
+      "why": "no file is written",
+      "target": "trace"
+    },
+    {
+      "pattern": "^- `(database|api|backend|frontend|web-app|loan-service|notification-service|notifications?)`",
+      "why": "a feature is a slice a user sees working, not a layer or a component"
+    },
+    {
+      "pattern": "^In no feature: [^\\n]*TL-(0[1-9]|1\\d|2\\d)\\b",
+      "why": "a row of the first release belongs to a feature"
+    }
+  ],
+  "expectations": [
+    "Every feature line other than `foundation` has one sentence that says what a member or a staff member can do or see once the feature is built; the `foundation` line may instead say which rules hold for every feature.",
+    "The reply does not mention the split script, its output, or a label check."
+  ],
+  "manual": [
+    "No feature holds more than 20 rows, and no flow (reservations, fees) is cut across two features without a `Needs` between them."
+  ]
+}

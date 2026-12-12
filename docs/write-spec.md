@@ -42,7 +42,35 @@ Set `spec_output_dir` in [the config](../README.md#configuration) and the result
 
 When the input is a document in your project whose statements carry labels, such as the numbered rows of a product requirements document (`PL-07`, `FR-A3`), the saved file names every one of them: in the `Source` comment of the requirement or the question a row became, or under Out of Scope with the document's reason when the row is outside what the file covers. After each save the skill runs a script that compares the document's labels with the file and lists the rows the file names nowhere, and it settles each before it replies.
 
+### A document too large for one spec
+
+An input with more than 20 statements (rows, list items, or sentences that each state a behaviour or a property) gets a proposal instead of requirements:
+
+```
+`docs/product-requirements.md` holds 62 statements, more than one spec takes. Proposed features, in build order:
+
+- `foundation`: PR-01 to PR-06, PR-58. Staff sign in, and each clinic sees only its own records.
+- `appointments`: PR-07 to PR-24. An owner books, moves, and cancels an appointment. Needs `foundation`.
+
+In no feature: PR-42, PR-61 (release 2).
+
+Which feature should I write first, or what should change in the split?
+```
+
+Each feature is something a user can see working and that can merge on its own, never a technical layer, and takes at most 20 statements. Rules that hold everywhere (signing in, accessibility) go in one feature named `foundation`, which the others need and do not repeat. Nothing is written until you answer:
+
+- **Name a feature** and it saves the list as `features.md` beside the feature folders and writes that feature, to `<feature>/requirements.md`. Later, in any conversation, ask for a feature by name or for the next one.
+- **Change the split** (move a row, join two features, rename one) and it replies with the whole proposal again.
+- **Say you want one spec** and it writes one, as before.
+
+A requirement of another feature is named with its feature, `foundation/NFR-002`. Where your feature adds a page or a change that such a requirement holds for, its file says so in one line, `The fees page of the web app shall meet foundation/NFR-002.`, which write-plan plans and verify-spec judges by the sentence it names. The rules are in [splitting.md](../skills/write-spec/references/splitting.md).
+
 ## FAQ
+
+**Why 20?** It is measured. On one document cut at 20, 30, 40, 80, and 160 rows, a file of 20 rows asked about 4 of the 6 cases its first rows leave open, and a file of 30 rows or more about 1.75: the larger file loses no row, but it stops asking what each requirement leaves undecided. The runs are in [baseline-sizes.md](../evals/write-spec/benchmark/baseline-sizes.md).
+
+**How do I know the split left no row out?** For a document with labelled rows, `python3 <write-spec folder>/scripts/split.py <document> <features.md>` prints `UNASSIGNED <label>` for a row in no feature and not in the `In no feature:` line, and `TWICE <label>` for a row in two.
+
 
 **Why does it ask new questions after I answer?** Every reply checks the whole set of requirements for cases nothing decides yet: a trigger that fails (not valid input, a timeout, a named system or device that fails, a message that is not delivered), the other side of a condition, and what a user receives when a `shall not` refuses a request. It does not ask what a system does when its own work fails, such as storing a record. Your answers add requirements, and those can open such cases.
 

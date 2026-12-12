@@ -9,6 +9,11 @@
 - **Open question:** a `Q-` line that is not `Closed.` A closed question is history; ignore it.
 - **Blocked requirement:** a requirement that is not written yet because it waits on open questions. A section's `Pending:` line names only those questions (`Pending: Q-001, Q-002.`), so take the topic from each question's text and its `Source` comment. Questions on one topic block one requirement: list them together as `Blocked by Q-001, Q-002: <topic>`, with no approach, no phase, and no guess at what it will say.
 
+When `features.md` sits beside the feature's folder, the requirements are one feature of several:
+
+- **A requirement that says `shall meet <feature>/<ID>`** is planned by the sentence of that ID in `<feature>/requirements.md`, in the phase that builds the system it names. Its Verify line checks that sentence and never copies it.
+- **`Needs`:** the plan builds on what the features named on this feature's line in `features.md` deliver, and no phase builds any of it. The Approach's last sentence names each, as the template shows.
+
 ## Stop and ask
 
 Each stop is its line or its question from the reply contract and nothing else: no plan.

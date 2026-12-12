@@ -380,5 +380,19 @@ class VerifySpecTestCommandChecks(unittest.TestCase):
         self.assertIn(self.NAMED, self.failures("mixed-spec", "Tests: the unit tests: 4 tests OK", "python3 -m unittest"))
 
 
+class NamedBranch(unittest.TestCase):
+    """A case's branch-name file: branch/ is committed on that branch, and the run starts on the default one."""
+
+    def test_the_named_branch_is_unmerged_and_not_checked_out(self):
+        case = EVALS / "implement-task" / "cases" / "needed-feature"
+        with tempfile.TemporaryDirectory() as tmp:
+            run.prepare_work(EVALS / "implement-task" / "fixture", case, Path(tmp))
+            git = lambda *args: subprocess.run(["git", *args], cwd=tmp, capture_output=True, text=True).stdout.strip()
+            self.assertEqual(git("branch", "--show-current"), "main")
+            self.assertEqual(git("branch", "--no-merged", "main", "--format=%(refname:short)"), "sentences/phase-2")
+            self.assertFalse((Path(tmp) / "textstats" / "sentences.py").exists())
+            self.assertIn("textstats/sentences.py", git("ls-tree", "-r", "--name-only", "sentences/phase-2"))
+
+
 if __name__ == "__main__":
     unittest.main()

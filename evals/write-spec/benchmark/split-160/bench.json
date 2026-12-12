@@ -1,0 +1,9 @@
+{
+  "prompt": "/nibirsharif-skills:write-spec {input}",
+  "project": "../size-160/project",
+  "keep": [
+    "docs/*/requirements.md",
+    "docs/features.md"
+  ],
+  "timeout_seconds": 3600
+}
