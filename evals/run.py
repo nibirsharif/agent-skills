@@ -118,8 +118,9 @@ def prepare_work(fixture, case_dir, work):
     """Fill the agent's folder: the skill's fixture (config.json "fixture") becomes a git repository with
     one commit on main, then the case's dirty/ is copied over it uncommitted. A case's committed/ folder is
     copied over the fixture before that commit, for a case that needs its own committed config. A case's
-    branch/ folder is copied over that and committed on a new branch, BRANCH, which stays checked out. Without
-    a fixture, the folder starts empty.
+    branch/ folder is copied over that and committed on a new branch, BRANCH, which stays checked out. A
+    case's branch-name file names that branch instead, and the default branch is then checked out again: an
+    unmerged branch the run does not start on. Without a fixture, the folder starts empty.
 
     A case's default-branch file names another default branch, such as master. The fixture is then committed
     on that branch, which is pushed to a bare repository, origin, beside the work folder, and origin/HEAD names
@@ -143,7 +144,12 @@ def prepare_work(fixture, case_dir, work):
             subprocess.run(cmd, cwd=work, check=True, capture_output=True)
         if (case_dir / "branch").is_dir():
             shutil.copytree(case_dir / "branch", work, dirs_exist_ok=True)
-            for cmd in (["git", "checkout", "-q", "-b", BRANCH], ["git", "add", "-A"], git + ["commit", "-q", "-m", "Feature work"]):
+            named = case_dir / "branch-name"
+            branch = named.read_text().strip() if named.is_file() else BRANCH
+            cmds = [["git", "checkout", "-q", "-b", branch], ["git", "add", "-A"], git + ["commit", "-q", "-m", "Feature work"]]
+            if named.is_file():
+                cmds.append(["git", "checkout", "-q", default])
+            for cmd in cmds:
                 subprocess.run(cmd, cwd=work, check=True, capture_output=True)
     dirty = case_dir / "dirty"
     if dirty.is_dir():

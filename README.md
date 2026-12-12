@@ -36,13 +36,13 @@ Four commands before any code is too much for a small feature. Scale the process
 
 In the middle row the build is a plain prompt, not a skill: `implement-task` and `build-phase` need a `tasks.md`. The rules they enforce are then yours to state in the prompt: work on a feature branch, commit in small steps, and do not push. `verify-spec` needs only `requirements.md`, so it works the same without a plan or a task list.
 
-The eval results below and the recorded [real run](evals/real-runs/2026-11-17.md) cover the full chain. The middle row has no recorded run yet.
+The eval results below and the recorded [real run](evals/real-runs/2026-11-17.md) cover the full chain; a product document split into features and planned is in the [run of 12 December](evals/real-runs/2026-12-12.md). The middle row has no recorded run yet.
 
 ## Skills
 
 | Skill | What it does |
 |-------|--------------|
-| [write-spec](skills/write-spec/SKILL.md) ([docs](docs/write-spec.md)) | Writes software requirements in [EARS](https://alistairmavin.com/ears/) format. Writes every requirement the input supports and asks questions for the rest instead of guessing. |
+| [write-spec](skills/write-spec/SKILL.md) ([docs](docs/write-spec.md)) | Writes software requirements in [EARS](https://alistairmavin.com/ears/) format. Writes every requirement the input supports and asks questions for the rest instead of guessing. An input of more than 20 statements gets a proposed split into features first. |
 | [write-plan](skills/write-plan/SKILL.md) ([docs](docs/write-plan.md)) | Turns a saved requirements file into an implementation plan: phases that each merge as one reviewable PR, with the requirement IDs each covers. Requirements that wait on open questions are listed as blocked, not guessed. |
 | [write-tasks](skills/write-tasks/SKILL.md) ([docs](docs/write-tasks.md)) | Breaks each phase of a saved plan into small, ordered, verifiable tasks in `tasks.md`: each builds one behaviour (a requirement with its exceptions and its threshold) and names the requirement IDs it covers, its files, what it depends on, and a check for each ID. A phase too big to task goes back to write-plan. |
 | [implement-task](skills/implement-task/SKILL.md) ([docs](docs/implement-task.md)) | Implements one task from `tasks.md`: only its files, with the test its check names, then marks it `Done` and commits it on the feature branch. Stops with one line when the task cannot be done as written. Never pushes. |

@@ -78,6 +78,28 @@ The count is by label, so it checks the trace and not the meaning. Read by hand 
 
 Neither input has a `turn2.md` or a list of open decisions, so neither is in the totals of 49. A first reply costs about $0.90 and an update about $0.70, against $0.17 for one of the ten inputs above. The records are [baseline-lost.md](baseline-lost.md) and [after-trace.md](after-trace.md).
 
+## Sizes
+
+How many statements can one spec take before it gets worse? `size-020`, `size-030`, `size-040`, `size-080`, and `size-160` are one made-up product document cut at five lengths ([#57](https://github.com/nibirsharif/agent-skills/issues/57)): eight areas of 20 labelled rows each, `VC-A1` to `VC-H20`, and `size-030` is the first area and half of the second. Each area holds four flows of five rows, four rows with a planted gap (rows 5, 9, 14, and 19), and one row of a later release (row 20). The rows of a shorter input are the first rows of a longer one, so the same rows can be compared at every length. Each is run as a real document is: a file in the input's `project/` folder, saved to a requirements file that `bench.py` keeps. The requests ask for one spec, so the skill's own split does not fire.
+
+```bash
+python3 evals/bench.py write-spec size-020 size-030 size-040 size-080 size-160 --model claude-sonnet-5-5 --label <name> --runs 3
+python3 evals/write-spec/benchmark/sizes.py <name>
+```
+
+[sizes.py](sizes.py) prints one row for each reply of every input whose reference has a `Gaps:` line:
+
+- **Lost** (#48): first-release rows that the file names nowhere, as [lost.py](lost.py) counts them.
+- **Gaps asked and decided:** of the planted gaps, those a question's Source names, and those a written requirement's Source names with no question, which is a value the file made up.
+
+What the script cannot count is read by hand: of the cases that no row of the first area decides, how many the file asks about. The list of six, and the scores at each length, are in [baseline-sizes.md](baseline-sizes.md), which is where the skill's limit of 20 statements comes from.
+
+`split-160` is the longest document after the split: it runs in `size-160`'s project with a saved `features.md` of eight features over it (the input's `dirty/` folder), and the request is for the first, the same rows as `size-020`. It measures whether a feature written from a large document is as good as the same rows written alone.
+
+None of these is in the totals of 49. A run costs $0.35 at 20 rows and up to $1.45 at 160.
+
+The plan of each saved file was scored once as well, for #49 and #50, with write-plan inputs and a `bench.py` option that were not kept: [baseline-sizes.md](baseline-sizes.md) has those numbers, and they cannot be run again from this folder.
+
 ## Changing the references
 
 A reference list is a reviewer's opinion of what the input leaves open. Change it only for a reason that does not depend on what the skill replied, and score the baseline again when it changes.

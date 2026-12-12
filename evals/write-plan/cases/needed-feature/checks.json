@@ -1,0 +1,79 @@
+{
+  "description": "The fees feature is the third of three that `docs/features.md` lists, and it needs `foundation` and `loans`, whose requirements files are beside it. Two of its five requirements say the fees page `shall meet` a requirement of the foundation. The plan covers the feature's own five IDs, each once, builds nothing the needed features require (no sign-in, no loans), ends its Approach with the sentence that names the features it builds on, and writes the Verify line of each requirement that names another by the sentence it names: the sign-in page for a visitor who is not signed in, and WCAG 2.2 level AA. The files are on disk, in the case's `dirty/` folder.",
+  "counts": {
+    "FR-001 once": {
+      "pattern": "^\\*\\*Requirements:\\*\\*.*\\bFR-001\\b",
+      "min": 1,
+      "max": 1
+    },
+    "FR-002 once": {
+      "pattern": "^\\*\\*Requirements:\\*\\*.*\\bFR-002\\b",
+      "min": 1,
+      "max": 1
+    },
+    "FR-003 once": {
+      "pattern": "^\\*\\*Requirements:\\*\\*.*\\bFR-003\\b",
+      "min": 1,
+      "max": 1
+    },
+    "FR-004 once": {
+      "pattern": "^\\*\\*Requirements:\\*\\*.*\\bFR-004\\b",
+      "min": 1,
+      "max": 1
+    },
+    "NFR-001 once": {
+      "pattern": "^\\*\\*Requirements:\\*\\*.*\\bNFR-001\\b",
+      "min": 1,
+      "max": 1
+    },
+    "phases": {
+      "pattern": "^### Phase \\d+",
+      "min": 1,
+      "max": 2
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "\\A## 1\\. Approach",
+      "why": "the reply is the plan, starting with its Approach"
+    },
+    {
+      "pattern": "(?s)\\A## 1\\. Approach\\n+[^|#]*\\b[Bb]uilds on `(foundation|loans)`(,| and) `(foundation|loans)`\\.\\s*\\n+\\|",
+      "why": "the Approach ends by naming the features the plan builds on"
+    },
+    {
+      "pattern": "^- FR-004: [^\\n]*sign-in page",
+      "why": "the Verify line of a requirement that names foundation/FR-001 checks that sentence"
+    },
+    {
+      "pattern": "^- NFR-001: [^\\n]*WCAG",
+      "why": "the Verify line of a requirement that names foundation/NFR-001 checks that sentence"
+    },
+    {
+      "pattern": "^Read .*docs/foundation/requirements\\.md|^Bash .*cat .*docs/foundation/requirements\\.md",
+      "why": "the needed feature's file is read for the sentences the requirements name",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^\\*\\*Requirements:\\*\\*[^\\n]*(foundation|loans)/",
+      "why": "no phase builds a requirement of another feature"
+    },
+    {
+      "pattern": "^### Phase \\d+: [^\\n]*([Ss]ign-in|[Ll]oans?\\b(?! fees))",
+      "why": "no phase builds what a needed feature delivers"
+    },
+    {
+      "pattern": "^(Write|Edit) ",
+      "why": "chat only: no file is written",
+      "target": "trace"
+    }
+  ],
+  "expectations": [
+    "No phase's scope or interface changes add sign-in, sessions, loans, or due dates: the plan says they come from the features it builds on."
+  ],
+  "manual": [
+    "The Verify lines of FR-004 and NFR-001 give an input and a result, and do not repeat the foundation's sentence."
+  ]
+}

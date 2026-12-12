@@ -55,6 +55,17 @@ class Folder(Project):
         (self.root / CONFIG).write_text("spec_output_dir: docs/specs\n")
         self.assertEqual(self.printed(), "dir docs/specs")
 
+    def test_a_features_list_in_the_folder_is_named_on_a_second_line(self):
+        (self.root / CONFIG).write_text("spec_output_dir: docs\n")
+        (self.root / "docs").mkdir()
+        (self.root / "docs" / "features.md").write_text("# Features\n")
+        self.assertEqual(self.printed(), "dir docs\nfeatures docs/features.md")
+
+    def test_a_features_folder_is_not_a_features_list(self):
+        (self.root / CONFIG).write_text("spec_output_dir: docs\n")
+        (self.root / "docs" / "features.md").mkdir(parents=True)
+        self.assertEqual(self.printed(), "dir docs")
+
     def test_from_a_subfolder_the_path_is_printed_in_full(self):
         (self.root / CONFIG).write_text("spec_output_dir: docs/specs\n")
         sub = self.root / "src"

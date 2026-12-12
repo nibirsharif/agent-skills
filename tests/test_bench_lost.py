@@ -115,7 +115,9 @@ class Lost(unittest.TestCase):
                 reference = lost.read_reference(path.read_text())
                 stated = lost.re.search(r"^Statements: (\d+)", path.read_text(), lost.re.M)
                 self.assertEqual(len(reference["labels"]), int(stated.group(1)))
-                self.assertGreaterEqual(len(reference["labels"]), 40)
+                # the size set starts at one area of 20 rows; every other labelled input is a large one
+                if not path.read_text().startswith("Set: size."):
+                    self.assertGreaterEqual(len(reference["labels"]), 40)
 
 
 class Keep(unittest.TestCase):

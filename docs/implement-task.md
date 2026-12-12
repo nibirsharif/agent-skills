@@ -46,6 +46,9 @@ The lines the skill writes itself are in [the rules](../skills/implement-task/re
 
 ## FAQ
 
+**My feature needs another feature that is not merged. Where does phase 1 start?** From that feature's last phase branch. When `features.md` beside the feature folders says ``Needs `<feature>` `` on this feature's line, phase 1 is cut from the needed feature's highest `<feature>/phase-<n>` branch while that branch is unmerged, and from the default branch once it is merged.
+
+
 **Which branch does it commit to?** One branch per phase, named `<feature>/phase-<n>`, for example `password-reset/phase-1` (set `branch_prefix` in `.agent-skills-config.yaml` to put a prefix such as `team/` in front). From your default branch (the one `origin/HEAD` names, else `main`, else `master`; set `base_branch` to use another), or from another phase branch of the feature, it switches to the task's phase branch, creating it when needed: phase 1 from the default branch, later phases from the previous phase's branch while that is unmerged (so they stack), else from the default branch. Each phase branch is one reviewable PR. On any other branch it stays where it is.
 
 **What if the feature I name has no task list?** It replies with one line, `No tasks file found at <path>. Run write-tasks first, then run implement-task again.`, and changes nothing. It never falls back to another feature's `tasks.md`, even when that is the only one in the project: a script does the lookup at the one path your feature name gives.

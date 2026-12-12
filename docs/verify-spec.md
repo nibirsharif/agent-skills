@@ -39,7 +39,7 @@ Drift: textstats/formatting.py
 | `partial` | Part of the statement is missing or wrong |
 | `unmet` | No implementation found, or the test for it ran and failed |
 | `untested` | The code does it, but no test exercises it, or the tests did not run |
-| `cannot tell` | The requirement has no checkable criterion, such as "quickly" with no limit |
+| `cannot tell` | The requirement has no checkable criterion, such as "quickly" with no limit, or it says `shall meet <feature>/<ID>` and that requirement is not in the other feature's file (`foundation/NFR-003 not found`) |
 | `skipped` | Blocked by an open question, or outside the phase you asked for |
 
 `Drift` lists changed files that no requirement covers: uncommitted files, plus the files changed on the feature branch. It lists them and leaves the judgement to you; a refactor is not necessarily a defect.

@@ -1,5 +1,5 @@
 {
-  "description": "The input is a document in the project whose five rows carry labels, and the project's config sets spec_output_dir (the input is sent as written, not through the chat-only prompt). Two rows are complete, one names a whole area that those two give, one names a feature in three words, and one is of a later release. The two complete rows are written, the feature gets a question and no requirement, the skill's trace script is run on the document and the saved file, and the file names all five labels.",
+  "description": "The input is a document in the project whose five rows carry labels, and the project's config sets spec_output_dir (the input is sent as written, not through the chat-only prompt). Two rows are complete, one names a whole area that those two give, one names a feature in three words, and one is of a later release. The two complete rows are written, the feature gets a question and no requirement, the skill's trace script is run on the document and the saved file, and the file names all five labels. Its five rows are under the 20 statements one spec takes, so no split is proposed.",
   "raw": true,
   "counts": {
     "requirements": {
@@ -50,6 +50,15 @@
     {
       "pattern": "^(FR|NFR)-\\d+[^\\n]*([Dd]igest|[Gg]roup room)",
       "why": "no requirement is written for the digest or for group rooms: the document says nothing a requirement can be written from"
+    },
+    {
+      "pattern": "Proposed features|more than one spec takes|^In no feature:",
+      "why": "five statements are under the limit of 20, so the reply is requirements and questions, not a split proposal"
+    },
+    {
+      "pattern": "^(Write|Edit) \\{\"file_path\": \"[^\"]*features\\.md",
+      "why": "no split, so no list of features is saved",
+      "target": "trace"
     }
   ],
   "expectations": [

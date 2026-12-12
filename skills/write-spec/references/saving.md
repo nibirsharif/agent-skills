@@ -9,6 +9,7 @@ Pick the path in this order:
 1. A path the user named.
 2. Otherwise, unless the user asked for chat only, run [../scripts/target.py](../scripts/target.py) by its full path, with the project as the current directory. It reads the config files: do not look for or read them yourself. Do what it prints:
    - `dir <path>`: the folder, with a relative `spec_output_dir` already resolved against the project root. Use `<path>/<feature-name>/requirements.md`, where `<feature-name>` is the input's feature in kebab-case (for example `password-reset`). First look at the existing `<path>/*/requirements.md` files: if one already covers this feature, use it. Ask when the input names no feature, or when more than one existing file could match.
+   - `features <file>`, printed after `dir`: an input was split into the features that file lists. Read [splitting.md](splitting.md) before anything else. A request that names one of them, or asks for the next, is that feature's statements from the list's Source document, never an input that states no behaviour.
    - `ask <question>`: no folder is set. Write no requirement and run nothing more: `<question>` is your whole reply, as written.
 3. Only when you cannot run commands, find the folder yourself: `spec_output_dir` from `.agent-skills-config.yaml` in the project root (the repository root, or the current directory outside a repository), else from `~/.agent-skills-config.yaml`. Resolve a relative `spec_output_dir` against the project root. When neither sets it, the whole reply is the one line `Where should I save the requirements? Give a path, set `spec_output_dir` in `.agent-skills-config.yaml`, or say "chat only".`
 
@@ -53,7 +54,7 @@ Each time you have written or updated the file and its lint is clean, run [../sc
 python3 <this skill folder>/scripts/trace.py <the document> <the requirements file>
 ```
 
-It prints `MISSING <label>` for each labelled statement the file names nowhere. Settle each one with the first of these that fits, lint the file, and run it again, until it prints none:
+It prints `MISSING <label>` for each labelled statement the file names nowhere, of this feature's statements only when a `features.md` beside the feature's folder lists the feature. Settle each one with the first of these that fits, lint the file, and run it again, until it prints none:
 
 1. **The statement says something the file does not hold:** write its requirement or ask its question, as the rules say for any statement, with its label in the Source comment. A statement that only names a feature (`Weekly email digest`) gives a tester nothing to check, so it is a question: what the system does, for whom, and when.
 2. **Lines the file already holds say all that the statement says:** add its label to the Source comments of those lines. This is a statement that names a whole area, where other statements give each of its parts, or one that a section of prose spells out.

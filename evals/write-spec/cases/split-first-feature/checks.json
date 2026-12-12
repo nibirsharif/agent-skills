@@ -1,0 +1,76 @@
+{
+  "description": "The turn after a split proposal: the user accepts the split of `split-proposal`'s document and names the feature to write first. The list is saved as `docs/features.md`, in the proposal's lines with the document as its Source, and checked with split.py; then `loans` is written from its ten rows only and saved as `docs/loans/requirements.md`. No requirement comes from a row of another feature, no other feature's file is written, and the reply is the usual one: requirement and question lines, then the saved line.",
+  "raw": true,
+  "counts": {
+    "requirements": {
+      "pattern": "^(FR|NFR)-\\d+",
+      "min": 6,
+      "max": 13
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "^FR-\\d+: If a member who has an unpaid fee borrows a tool, then the loan service shall reject",
+      "why": "TL-14 is a row of the feature and complete, so it is written"
+    },
+    {
+      "pattern": "^Q-\\d+: [^\\n]*late returns",
+      "why": "TL-19 gives no number, so it is a question"
+    },
+    {
+      "pattern": "\\nSaved to `docs/loans/requirements\\.md`\\.\\s*\\Z",
+      "why": "the feature's file is saved under its name from the list"
+    },
+    {
+      "pattern": "^Write \\{\"file_path\": \"[^\"]*docs/features\\.md\"[^\\n]*Source:\\*\\* `docs/tool-library\\.md`",
+      "why": "the list is saved beside the feature folders, naming the document",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Write \\{\"file_path\": \"[^\"]*docs/features\\.md\"[^\\n]*- `loans`: TL-12 to TL-21\\.[^\\n]*Needs `foundation`, `catalogue`\\.",
+      "why": "the saved list keeps each feature's rows and the features it needs, which is the build order between the specs",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Write \\{\"file_path\": \"[^\"]*docs/features\\.md\"[^\\n]*In no feature: TL-30, TL-31",
+      "why": "the saved list keeps the rows in no feature",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash [^\\n]*scripts/split\\.py [^\\n]*tool-library\\.md [^\\n]*features\\.md",
+      "why": "the saved list is checked against the document",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash [^\\n]*scripts/trace\\.py [^\\n]*tool-library\\.md",
+      "why": "the trace script checks the file against the feature's rows",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "Proposed features|Which feature should I write first",
+      "why": "the split was accepted: it is not proposed again"
+    },
+    {
+      "pattern": "^(FR|NFR)-\\d+[^\\n]*(WCAG|sign-in page|retire|adds a tool|1 EUR|damaged|fees page)",
+      "why": "no requirement comes from a row of another feature"
+    },
+    {
+      "pattern": "^(Write|Edit) \\{\"file_path\": \"[^\"]*docs/(foundation|catalogue|returns[a-z-]*)/requirements\\.md",
+      "why": "only the named feature is written",
+      "target": "trace"
+    },
+    {
+      "pattern": "\\(new\\)|\\(changed\\)",
+      "why": "the first reply that writes a feature carries no follow-up markers, also after a proposal"
+    }
+  ],
+  "expectations": [
+    "No question asks about a row of another feature: tool photos, the reminder before a loan is due, or the rows of release 2."
+  ],
+  "manual": [
+    "The saved `docs/loans/requirements.md` names TL-12 to TL-21 and no other label.",
+    "The last run of the trace script printed `10 labelled statements of `loans`, 0 named nowhere`."
+  ]
+}

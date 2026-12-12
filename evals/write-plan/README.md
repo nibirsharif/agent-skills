@@ -13,6 +13,7 @@ Made-up requirements files that exercise the write-plan skill's rules, each with
 | `oversized-requirement` | One requirement that alone needs more than the 10-file phase limit: no plan, the requirement is named, and the user is sent to write-spec to split it. |
 | `ask-location` | No `spec_output_dir`, no path, and the requirements sit in a folder the user moved them to (`dirty/notes/`): the whole reply is the location question, and the project is not listed or searched. Sent as written, without the chat-only line. |
 | `pasted-not-saved` | `withdrawn`'s input sent without the chat-only line: the plan is in chat, and its last line says it was not saved. |
+| `needed-feature` | The feature is the third of three in `docs/features.md` and needs the other two. The plan covers its own five IDs once, builds nothing the needed features require, ends its Approach with ``Builds on `foundation` and `loans`.``, and writes the Verify line of each requirement that says `shall meet foundation/<ID>` by the sentence it names. |
 | `routing-requirements` | Routing: a request to write requirements, which the skill's description excludes. The skill must not fire. |
 
 The input requirements pass write-spec's lint (`python3 skills/write-spec/scripts/lint.py`). Case folders, the golden and bad replies, running, and adding a case work as described in [../write-spec/README.md](../write-spec/README.md).
