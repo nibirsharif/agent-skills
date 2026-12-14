@@ -7,6 +7,8 @@
 # write-spec: directory where requirements are written.
 # Each feature gets its own subdirectory:
 #   <spec_output_dir>/<feature-name>/requirements.md
+# When write-spec splits a large input into features, it saves the list of them beside those folders:
+#   <spec_output_dir>/features.md
 # An existing requirements.md is updated in place: IDs are kept and new ones continue its numbering.
 # A relative path is resolved against the project root; absolute and ~ paths also work.
 # Leave empty and write-spec asks where to save each time (a path, or "chat only").

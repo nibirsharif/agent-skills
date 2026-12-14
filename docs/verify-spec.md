@@ -6,7 +6,7 @@ Instructions the agent follows: [skills/verify-spec/SKILL.md](../skills/verify-s
 
 Checks the code against a saved `requirements.md` and gives one verdict per requirement, each with the evidence behind it: the line where the behaviour is, and the test that proves it, run now. It runs the project's own test command once, changes nothing, and commits nothing.
 
-It reads only `requirements.md` (and `plan.md` when it is there, to limit the check to one phase and to spot blocked requirements). It never reads `tasks.md`: a task marked `Done` says what someone intended, not what the code does.
+It reads `requirements.md`, `plan.md` when it is there (to limit the check to one phase and to spot blocked requirements), and another feature's `requirements.md` when a requirement names one in it. It never reads `tasks.md`: a task marked `Done` says what someone intended, not what the code does.
 
 ## When to use it
 
@@ -50,6 +50,8 @@ It stops with a single line instead when there is no `requirements.md` for the f
 
 **Can I check just one phase, or one requirement?** Yes. Ask for "phase 2" (it needs `plan.md`) or name an ID such as `FR-003`. Requirements outside the phase appear as `skipped`.
 
+**My requirements are one feature of several. What changes?** When write-spec split a large document, a requirement can say `shall meet foundation/NFR-002`. It is judged by that sentence in `foundation/requirements.md`, for the system your requirement names, and reported under its own ID. When that file or that ID is not there, the verdict is `cannot tell` with the evidence `foundation/NFR-002 not found`.
+
 **Can I paste requirements instead of using a file?** Yes. It verifies exactly what you pasted and compares nothing with a file.
 
 **Why is a requirement `untested` when the code is right?** `met` needs both the code and a passing test. When two verdicts fit, it takes the weaker one, so a requirement is never rounded up.
@@ -71,4 +73,4 @@ It stops with a single line instead when there is no `requirements.md` for the f
 
 ## Related skills
 
-Checks the output of the chain [write-spec](write-spec.md) → [write-plan](write-plan.md) → [write-tasks](write-tasks.md) → [implement-task](implement-task.md). It reads `requirements.md` and, optionally, `plan.md` from `spec_output_dir`.
+Checks the output of the chain [write-spec](write-spec.md) → [write-plan](write-plan.md) → [write-tasks](write-tasks.md) → [implement-task](implement-task.md). It reads `requirements.md` and, optionally, `plan.md` from `spec_output_dir`, and the `requirements.md` of another feature that a requirement names.
