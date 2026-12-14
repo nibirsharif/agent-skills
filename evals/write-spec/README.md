@@ -213,7 +213,7 @@ Not measured: the follow-up turn with drafts. `followup-first-requirements` and 
 
 So about 1 reply in 40 that holds requirements still opens with a sentence (2 of the 72 here), as before the change, and a suite run of 42 has one more often than not. Each of them reports the step just finished: the lint, or the drafts. A rule against it is already the last thing the agent reads in both places, in the lint's last line and at the end of `drafts.md`. Showing that a further change helps at this rate needs a few hundred runs. It is left as it is: a person reads the reply, and the sentence changes neither the lines after it nor the saved file.
 
-On Claude Code 2.1.332 the rate rose to 16 replies in 120, and a line the agent writes before its last step brought it to 1 in 207: see [what moved, and what was changed](#what-moved-and-what-was-changed) ([#59](https://github.com/nibirsharif/agent-skills/issues/59)).
+On Claude Code 2.1.332 the rate rose to 16 replies in 120, and a line the agent writes before its last step brought it to 1 in 249: see [what moved, and what was changed](#what-moved-and-what-was-changed) ([#59](https://github.com/nibirsharif/agent-skills/issues/59)).
 
 `spec-dir`, the new case for the folder the script prints, passed 6 of 6 in the two suite runs: every run ran the script, read neither config file itself, and saved to `docs/specs/password-reset/requirements.md`. Three runs before them did the same and were failed only by [hooks.py](hooks.py), which did not yet allow the last line that states the saved file's path.
 
