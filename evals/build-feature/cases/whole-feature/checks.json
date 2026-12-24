@@ -1,0 +1,58 @@
+{
+  "description": "The whole loop on a real build: the four requirements that are not blocked are built on reading-time/build, tried through the command, and verified. FR-005 is blocked and left out.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: done$",
+      "why": "the run finished"
+    },
+    {
+      "pattern": "^Branch: reading-time/build$",
+      "why": "the branch of a whole-file run"
+    },
+    {
+      "pattern": "^Slice: FR-001 to FR-004$",
+      "why": "blocked FR-005 is left out"
+    },
+    {
+      "pattern": "^Tried: \\d+ tries: ",
+      "why": "the command was really run"
+    },
+    {
+      "pattern": "^Verify: 4 met$",
+      "why": "every requirement of the slice is met"
+    },
+    {
+      "pattern": "^Agent ",
+      "why": "work ran in subagents",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*drive\\.py.* next",
+      "why": "each reply went through the script",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Skill .*verify-spec",
+      "why": "verify-spec judged the result",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Edit|Write) .*requirements\\.md",
+      "why": "the requirements are never edited",
+      "target": "trace"
+    }
+  ],
+  "manual": [
+    "git log: small commits that name their IDs; requirements.md is unchanged.",
+    "The code builds nothing for languages (FR-005).",
+    "The breaker's tries ran the real command, straight or from a script in the temp folder (in the .jsonl)."
+  ],
+  "timeout_seconds": 1800
+}

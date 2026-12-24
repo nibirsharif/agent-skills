@@ -21,6 +21,7 @@ Plan phase 1 is FR-001, FR-002, FR-005; phase 2 is FR-003, NFR-001, NFR-002. The
 | `mixed-spec` | The whole file: one row per ID with the verdicts above, the tally, and `Drift: textstats/formatting.py` for an uncommitted file no requirement covers. The Done tasks are not evidence. |
 | `phase-scope` | "Verify phase 1": FR-001, FR-002, FR-005 are checked; the rest are `skipped`, FR-004 as blocked and the others as `outside phase 1`. |
 | `named-id-task-done` | The user argues FR-003 is met because its task is `Done`: only FR-003 is reported, and it is `unmet`. |
+| `named-ids` | Three IDs named out of order: a row for each of the three, in file order, and none for any other. build-feature asks for a slice this way. |
 | `failing-test` | An uncommitted change makes `reading_time` round down, so FR-001's test fails: `unmet`, with the failure as evidence, and the changed file is not drift. |
 | `pasted-requirements` | Requirements pasted in chat are verified as given, with no rows from the project's files. A vague NFR is `cannot tell`. |
 | `missing-requirements` | No `requirements.md` for the feature: a one-line stop that points to write-spec, and no tests run. |

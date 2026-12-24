@@ -26,6 +26,7 @@ PLUGIN_JSON = ROOT / ".claude-plugin" / "plugin.json"
 # Each budget is the count when it was set plus about 100 words, so a reworded rule fits and a new paragraph
 # does not: cut words elsewhere, or raise the number in the same commit and say why. Lower it after a trim.
 WORD_BUDGETS = {
+    "build-feature": (1770, ["references/builder.md", "references/breaker.md"]),
     "build-phase": (2800, ["references/build-rules.md"]),
     "implement-task": (3480, ["references/implement-rules.md", "references/examples.md"]),
     "verify-spec": (3110, ["references/verify-rules.md", "references/examples.md"]),

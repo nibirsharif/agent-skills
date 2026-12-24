@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Find requirements.md and check the scope verify-spec was asked for, or say what to reply when it cannot start.
 
-Usage: python3 check_scope.py [--feature NAME | --path PATH] [--id ID | --phase N] [--root DIR]
+Usage: python3 check_scope.py [--feature NAME | --path PATH] [--id ID[,ID...] | --phase N] [--root DIR]
 
 Run it with the project as the current directory. It finds requirements.md as find_requirements.py does
 (same folder, same options), then checks that the named ID or phase exists. Prints one of these and exits 0:
 
   found <path>      two lines: the file to use,
-  scope <what>      and the scope: `all`, `<ID>`, or `phase <n>: <the IDs in that phase's Requirements list>`
+  scope <what>      and the scope: `all`, `<ID>` (or several, `<ID>, <ID>`, in file order), or `phase <n>: <the IDs in that phase's Requirements list>`
   stop <line>       <line> is the whole reply: one of the skill's stop lines
   ask <what>        ask the user <what>
 
---id is the one requirement the user named (FR-003). --phase is the phase of plan.md the user named.
+--id is the requirement the user named (FR-003), or several with commas between them (FR-003,FR-005). --phase is the phase of plan.md the user named.
 With neither, the scope is every requirement in the file.
 
 Stops, in this order: no requirements file; no FR or NFR requirement in it; a named ID that is not in the
@@ -57,7 +57,11 @@ def scope(root, shown, req_id=None, phase=None):
     if not ids:
         return f"stop {shown} has no FR or NFR requirements. Run write-spec first, then run verify-spec again."
     if req_id:
-        return f"scope {req_id}" if req_id in ids else f"stop No requirement {req_id} in {shown}."
+        named = REQ_ID.findall(req_id)
+        missing = [i for i in named if i not in ids]
+        if missing:
+            return f"stop No requirement {missing[0]} in {shown}."
+        return "scope " + ", ".join(i for i in dict.fromkeys(ids) if i in named)
     if phase:
         plan = str(Path(shown).parent / "plan.md")
         try:
@@ -93,8 +97,8 @@ def main(argv):
     args = parser.parse_args(argv)
     if args.feature is not None and (not args.feature.strip() or "/" in args.feature or args.feature in (".", "..")):
         parser.error("--feature is a folder name, without a slash")
-    if args.id and not REQ_ID.fullmatch(args.id):
-        parser.error("--id is an ID such as FR-003 or NFR-001")
+    if args.id and not re.fullmatch(rf"{REQ_ID.pattern}(\s*,\s*{REQ_ID.pattern})*", args.id.strip()):
+        parser.error("--id is an ID such as FR-003, or several: FR-003,NFR-001")
     if args.phase and not args.phase.isdigit():
         parser.error("--phase is a number")
     root = Path(args.root).resolve() if args.root else find_requirements.project_root(Path.cwd())

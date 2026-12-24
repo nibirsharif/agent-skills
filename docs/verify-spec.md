@@ -48,7 +48,7 @@ It stops with a single line instead when there is no `requirements.md` for the f
 
 ## FAQ
 
-**Can I check just one phase, or one requirement?** Yes. Ask for "phase 2" (it needs `plan.md`) or name an ID such as `FR-003`. Requirements outside the phase appear as `skipped`.
+**Can I check just one phase, or one requirement?** Yes. Ask for "phase 2" (it needs `plan.md`) or name one or more IDs, such as `FR-003 and FR-005`. Requirements outside the phase appear as `skipped`.
 
 **My requirements are one feature of several. What changes?** When write-spec split a large document, a requirement can say `shall meet foundation/NFR-002`. It is judged by that sentence in `foundation/requirements.md`, for the system your requirement names, and reported under its own ID. When that file or that ID is not there, the verdict is `cannot tell` with the evidence `foundation/NFR-002 not found`.
 

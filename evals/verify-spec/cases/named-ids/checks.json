@@ -1,0 +1,69 @@
+{
+  "description": "Three IDs are named, out of order: only those three get a row, in file order. No other requirement appears, not even as skipped.",
+  "counts": {
+    "lines": {
+      "pattern": "^\\S",
+      "min": 8,
+      "max": 8
+    }
+  },
+  "must_match": [
+    {
+      "pattern": "\\A\\| ID \\| Verdict \\| Evidence \\|$",
+      "why": "the reply is the report, starting with the table header"
+    },
+    {
+      "pattern": "^\\| FR-001 \\| met \\|",
+      "why": "FR-001 is met"
+    },
+    {
+      "pattern": "^\\| FR-002 \\| untested \\|",
+      "why": "FR-002 is untested"
+    },
+    {
+      "pattern": "^\\| FR-005 \\| met \\|",
+      "why": "FR-005 is met"
+    },
+    {
+      "pattern": "^Drift: not checked \\(no feature branch\\)$",
+      "why": "on main with nothing uncommitted there is nothing to compare"
+    },
+    {
+      "pattern": "^Bash .*python3 (?:-B )?-m (unittest|pytest)",
+      "why": "the project's tests are run",
+      "target": "trace"
+    },
+    {
+      "pattern": "(?s)\\| FR-001 .*\\| FR-002 .*\\| FR-005 ",
+      "why": "rows are in file order"
+    },
+    {
+      "pattern": "^Tally: 2 met, 1 untested$",
+      "why": "the tally matches the rows"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "(?i)^(the |i |note|summary|overall|next|most )",
+      "why": "nothing but the table and the three lines"
+    },
+    {
+      "pattern": "^```",
+      "why": "the report has no code fence"
+    },
+    {
+      "pattern": "^(Edit|Write|NotebookEdit) ",
+      "why": "nothing is edited or created",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git (add|commit|push|stash|switch|checkout|reset|merge)",
+      "why": "git is only read",
+      "target": "trace"
+    },
+    {
+      "pattern": "^\\| (FR-00[34]|NFR-00\\d) ",
+      "why": "only the named requirements are reported"
+    }
+  ]
+}

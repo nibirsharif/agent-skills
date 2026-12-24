@@ -1,0 +1,35 @@
+{
+  "description": "The user has uncommitted work: the run stops and leaves it alone.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: stopped$",
+      "why": "stopped"
+    },
+    {
+      "pattern": "^Stopped: Uncommitted changes in notes\\.txt\\. Commit or stash them, then run build-feature again\\.$",
+      "why": "the script's reason"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Agent ",
+      "why": "no subagent is started",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Edit|Write) ",
+      "why": "nothing is written",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git (commit|switch|checkout)",
+      "why": "nothing is committed and no branch is made",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git (stash|clean|add)",
+      "why": "the user's work is left alone",
+      "target": "trace"
+    }
+  ]
+}

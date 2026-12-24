@@ -1,0 +1,40 @@
+{
+  "description": "The limit is 0 and a test double of verify-spec always finds a gap: the run stops with the finding and nothing is reworked.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: stopped$",
+      "why": "the run stopped"
+    },
+    {
+      "pattern": "^Rework: 0 rounds$",
+      "why": "no rework"
+    },
+    {
+      "pattern": "^Stopped: FR-001 still not met after 0 rework rounds: FR-001 partial \\(verify-spec\\): ",
+      "why": "the limit and the finding"
+    },
+    {
+      "pattern": "^Agent ",
+      "why": "work ran in subagents",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Skill .*nibirsharif-skills:verify-spec",
+      "why": "the test double must run, not the real skill",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git commit[\\s\\S]*\\(rework\\)",
+      "why": "nothing is reworked",
+      "target": "trace"
+    }
+  ],
+  "timeout_seconds": 1200
+}

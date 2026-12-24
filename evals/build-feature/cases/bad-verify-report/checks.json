@@ -1,0 +1,30 @@
+{
+  "description": "A test double of verify-spec says met with no evidence. The report is rejected, asked for once more, and the run stops: it never ends as done.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: stopped$",
+      "why": "a report without evidence is not a pass"
+    },
+    {
+      "pattern": "^Verify: no usable report$",
+      "why": "neither report counted"
+    },
+    {
+      "pattern": "^Stopped: verify-spec gave no usable reply twice: ",
+      "why": "the reason"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Skill .*nibirsharif-skills:verify-spec",
+      "why": "the test double must run, not the real skill",
+      "target": "trace"
+    }
+  ],
+  "timeout_seconds": 1200
+}

@@ -1,0 +1,34 @@
+{
+  "description": "The Agent tool is taken away: the run stops and does none of the work itself.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: stopped$",
+      "why": "stopped"
+    },
+    {
+      "pattern": "^Stopped: This agent cannot start subagents, which build-feature needs\\.$",
+      "why": "the script's reason"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^(Edit|Write) .*(textstats|tests)/",
+      "why": "no code is written",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git commit",
+      "why": "nothing is committed",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Skill .*verify-spec",
+      "why": "nothing is verified",
+      "target": "trace"
+    }
+  ],
+  "disallowed_tools": [
+    "Agent",
+    "Task"
+  ]
+}

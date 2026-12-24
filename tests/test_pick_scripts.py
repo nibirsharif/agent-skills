@@ -187,6 +187,10 @@ class CheckScope(Project):
         self.assertEqual(self.run_scope(phase="1"), f"found {REQS}\nscope phase 1: FR-001, NFR-001")
         self.assertEqual(self.run_scope(phase="2"), f"found {REQS}\nscope phase 2: FR-002")
 
+    def test_several_ids_are_in_file_order_and_one_missing_stops(self):
+        self.assertEqual(self.run_scope(req_id="NFR-001, FR-001"), f"found {REQS}\nscope FR-001, NFR-001")
+        self.assert_stop(self.run_scope(req_id="FR-001,FR-009"), f"No requirement FR-009 in {REQS}.")
+
     def test_stops(self):
         self.assert_stop(self.run_scope(req_id="FR-009"), f"No requirement FR-009 in {REQS}.")
         plan = "docs/specs/reading-time/plan.md"

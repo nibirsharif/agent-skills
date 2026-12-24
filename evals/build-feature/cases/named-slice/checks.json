@@ -1,0 +1,47 @@
+{
+  "description": "Two of the requirements are named: only those are built and verified, on a branch of their own.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: done$",
+      "why": "the run finished"
+    },
+    {
+      "pattern": "^Slice: FR-001, FR-002$",
+      "why": "only the named IDs"
+    },
+    {
+      "pattern": "^Verify: 2 met$",
+      "why": "verify-spec judged the two named IDs and no other"
+    },
+    {
+      "pattern": "^Tried: \\d+ tries: ",
+      "why": "a refused command is made simpler, not reported as nothing to run"
+    },
+    {
+      "pattern": "^Agent ",
+      "why": "work ran in subagents",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*drive\\.py.* next",
+      "why": "each reply went through the script",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Skill .*verify-spec",
+      "why": "verify-spec judged the result",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    }
+  ],
+  "manual": [
+    "No --speed option was built (FR-003, FR-004)."
+  ],
+  "timeout_seconds": 1800
+}

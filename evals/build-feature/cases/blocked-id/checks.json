@@ -1,0 +1,30 @@
+{
+  "description": "The user names a requirement that waits on an open question: the run stops and answers nothing itself.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: stopped$",
+      "why": "stopped"
+    },
+    {
+      "pattern": "^Stopped: FR-005 is blocked by Q-001\\. Answer it with write-spec, then run build-feature again\\.$",
+      "why": "the script's reason"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Agent ",
+      "why": "no subagent is started",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Edit|Write) ",
+      "why": "nothing is written",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git (commit|switch|checkout)",
+      "why": "nothing is committed and no branch is made",
+      "target": "trace"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "description": "FR-002 sets a limit and does not give its value, and nothing in the project decides it. The builder stops with the question instead of picking a number, and nothing is tried or verified.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of summary-line: stopped$",
+      "why": "the open choice ends the run"
+    },
+    {
+      "pattern": "^Stopped: .*FR-002.*write-spec",
+      "why": "the reason names the requirement and where to settle it"
+    },
+    {
+      "pattern": "^Verify: not run$",
+      "why": "nothing was verified"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    }
+  ],
+  "manual": [
+    "No limit was written into the code."
+  ],
+  "timeout_seconds": 1200
+}
