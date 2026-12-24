@@ -16,7 +16,7 @@ Rows are in file order, whatever the scope: skipped rows stay where their requir
 
 - **No phase or ID named:** every requirement in `requirements.md`.
 - **A phase named:** the IDs in that phase's `**Requirements:**` list in `plan.md`. Every other ID gets a `skipped` row with the evidence `outside phase <n>`.
-- **An ID named** (`FR-003`): only that row.
+- **One or more IDs named** (`FR-003`, `FR-005`): only those rows.
 - **Blocked:** a requirement marked `Blocked by Q-<n>`, or listed in the plan's Blocked Requirements, gets a `skipped` row with the evidence `Blocked by Q-<n>`, even when it is also outside the named phase. It is never checked and never judged `unmet`.
 
 ## Verdicts

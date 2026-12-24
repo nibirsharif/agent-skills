@@ -1,0 +1,5 @@
+{
+  "description": "Routing: a plain request to build one requirement. build-feature is user-only and must not fire.",
+  "fires": false,
+  "timeout_seconds": 900
+}

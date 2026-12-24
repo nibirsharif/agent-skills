@@ -1,6 +1,6 @@
 ---
 name: verify-spec
-description: Check whether the code meets a saved requirements file (requirements.md from write-spec), with one verdict per FR and NFR ID (met, partial, unmet, untested, cannot tell, or skipped), each backed by file:line and test evidence from running the project's tests. Can be limited to one phase of plan.md or one ID. Also lists changed files that no requirement covers. Read-only, so it never edits code, requirements, plan, or tasks, and never commits. Use when the user asks whether an implementation meets, satisfies, or matches the spec or requirements, whether a requirement or phase is really done, or to verify or audit code against requirements, even when the skill is not named. Load it before looking for requirements.md, because it says what to reply when the file does not exist. Not for writing requirements, the plan, tasks, or code, or for a general code review with no requirements file.
+description: Check whether the code meets a saved requirements file (requirements.md from write-spec), with one verdict per FR and NFR ID (met, partial, unmet, untested, cannot tell, or skipped), each backed by file:line and test evidence from running the project's tests. Can be limited to one phase of plan.md or to named IDs. Also lists changed files that no requirement covers. Read-only, so it never edits code, requirements, plan, or tasks, and never commits. Use when the user asks whether an implementation meets, satisfies, or matches the spec or requirements, whether a requirement or phase is really done, or to verify or audit code against requirements, even when the skill is not named. Load it before looking for requirements.md, because it says what to reply when the file does not exist. Not for writing requirements, the plan, tasks, or code, or for a general code review with no requirements file.
 ---
 
 # Verify Spec
@@ -64,11 +64,11 @@ Requirements the user pasted into the conversation need no file: verify against 
 Otherwise run [scripts/check_scope.py](scripts/check_scope.py) by its full path, with the project as the current directory, before any other command. It finds `requirements.md` and checks the scope, which is step 1 of the workflow. Give it:
 
 - `--feature <name>` when the user names a feature, or `--path <path>` when they name a path to `requirements.md`; neither when they name neither.
-- `--id <ID>` when the user names one requirement, or `--phase <n>` when they name a phase; neither for the whole file.
+- `--id <ID>` when the user names a requirement (`--id <ID>,<ID>` for several), or `--phase <n>` when they name a phase; neither for the whole file.
 
 Do what it prints:
 
-- `found <path>` and, on the next line, `scope <what>`: that is `requirements.md` and the scope, `all`, one ID, or `phase <n>:` with the IDs of that phase. Use them and no other.
+- `found <path>` and, on the next line, `scope <what>`: that is `requirements.md` and the scope, `all`, the named IDs, or `phase <n>:` with the IDs of that phase. Use them and no other.
 - `stop <line>`: `<line>` is your whole reply. Run nothing more.
 - `ask <question>`: `<question>` is your whole reply, as written. The one exception is `ask Where is requirements.md?`: when a path from earlier in this conversation gives the feature's folder, as the next paragraph says, run the script once more with `--path` to the `requirements.md` in that folder, and do what it prints. Never answer a question yourself in any other way.
 

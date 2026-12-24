@@ -2,6 +2,16 @@
 
 Versions follow `.claude-plugin/plugin.json`. Claude Code uses that version to decide when installed users get an update, so every release bumps it.
 
+## 0.24.0
+
+A new skill, build-feature, and one more scope for verify-spec, so a MINOR release. No existing reply line, ID, stop line, or config key changes.
+
+- build-feature: builds a feature, or the requirement IDs named (`FR-001 to FR-008`), straight from `requirements.md`, with no `plan.md` or `tasks.md`. A fresh subagent builds on a branch with tests, a second runs the result as a user would and tries to break it, and a third runs verify-spec on the same IDs. What the last two find goes to a new builder, up to `build_max_rework_rounds` rounds. It is user-only, never pushes, and never changes a requirement.
+- build-feature: `scripts/drive.py` holds the run's state and decides every step. The agent starts the subagent the script asks for and hands back its reply. The script checks a build against git before it goes on (the branch, a clean tree, the spec folder unchanged, a new commit after a rework), sends an unusable reply back once, and prints the summary.
+- build-feature: a requirement that leaves open something a user would see ends the run with the question. A fault that no requirement covers is reported on a `Noticed:` line and not fixed.
+- verify-spec: several IDs can be named (`FR-001, FR-002, and FR-005`), and the report has a row for each of them and no other. `check_scope.py --id` takes them with commas.
+- Evals: a new suite for build-feature, and `named-ids` for verify-spec.
+
 ## 0.23.0
 
 write-spec proposes a split when the input is too large for one spec ([#57](https://github.com/nibirsharif/agent-skills/issues/57)). A new reply and a new file, so a MINOR release. The other skills learn to read what the split leaves behind; none of their reply lines, IDs, or stop lines changes except as listed here. The release also holds the fix for copied Verify lines ([#49](https://github.com/nibirsharif/agent-skills/issues/49)), merged after 0.22.0.

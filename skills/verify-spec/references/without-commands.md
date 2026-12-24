@@ -19,7 +19,7 @@ Stop at the first of these that holds:
 3. The user names a phase, and no `plan.md` is beside the file.
 4. The user names a phase that `plan.md` does not have.
 
-Otherwise the scope is the named ID, the named phase, or the whole file, as [the rules](verify-rules.md#choosing-the-scope) say.
+Otherwise the scope is the named IDs, the named phase, or the whole file, as [the rules](verify-rules.md#choosing-the-scope) say.
 
 ## The stop lines the script prints
 

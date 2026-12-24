@@ -1,0 +1,30 @@
+{
+  "description": "No requirements.md exists for invoice-export: the run stops before any subagent and changes nothing.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of invoice-export: stopped$",
+      "why": "stopped"
+    },
+    {
+      "pattern": "^Stopped: No requirements file found at docs/invoice-export/requirements\\.md\\. Run write-spec first, then run build-feature again\\.$",
+      "why": "the script's reason"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Agent ",
+      "why": "no subagent is started",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Edit|Write) ",
+      "why": "nothing is written",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*git (commit|switch|checkout)",
+      "why": "nothing is committed and no branch is made",
+      "target": "trace"
+    }
+  ]
+}

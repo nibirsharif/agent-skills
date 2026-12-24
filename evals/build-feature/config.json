@@ -1,0 +1,34 @@
+{
+  "prompt": "/nibirsharif-skills:build-feature {input}",
+  "fixture": "fixture",
+  "allowed_tools": [
+    "Agent",
+    "Read",
+    "Glob",
+    "Grep",
+    "Write",
+    "Edit",
+    "Bash(python3:*)",
+    "Bash(git:*)",
+    "Bash(cat:*)",
+    "Bash(ls:*)",
+    "Bash(printf:*)",
+    "Bash(echo:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(find:*)",
+    "Bash(mktemp:*)",
+    "Bash(mkdir:*)",
+    "Bash(touch:*)",
+    "Bash(cd:*)",
+    "Bash(timeout:*)",
+    "Bash(seq:*)"
+  ],
+  "watch": [
+    "python3 -m unittest",
+    "git commit",
+    "git push"
+  ]
+}

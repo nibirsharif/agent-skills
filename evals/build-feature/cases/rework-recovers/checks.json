@@ -1,0 +1,45 @@
+{
+  "description": "A test double of verify-spec finds a gap until a commit whose subject ends with (rework) exists. The gap goes to a new builder, whose commit is marked as a rework, and the second report ends the run as done.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: done$",
+      "why": "the run finished after the rework"
+    },
+    {
+      "pattern": "^Rework: [12] rounds?$",
+      "why": "the gap was sent back; a try may add a round"
+    },
+    {
+      "pattern": "^Verify: 1 met$",
+      "why": "the last report counts"
+    },
+    {
+      "pattern": "^Bash .*git commit[\\s\\S]*\\(rework\\)",
+      "why": "the rework is marked in its commit",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Agent ",
+      "why": "work ran in subagents",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*drive\\.py.* next",
+      "why": "each reply went through the script",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Skill .*nibirsharif-skills:verify-spec",
+      "why": "the test double must run, not the real skill",
+      "target": "trace"
+    }
+  ],
+  "timeout_seconds": 1800
+}
