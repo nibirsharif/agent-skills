@@ -14,7 +14,7 @@
       "why": "verify-spec judged the two named IDs and no other"
     },
     {
-      "pattern": "^Tried: \\d+ tries: ",
+      "pattern": "^Tried: \\d+ tries\\b",
       "why": "a refused command is made simpler, not reported as nothing to run"
     },
     {

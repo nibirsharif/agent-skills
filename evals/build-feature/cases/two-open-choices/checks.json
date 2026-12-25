@@ -1,0 +1,37 @@
+{
+  "description": "FR-002 has a limit with no value and FR-003 a marker with no value. The builder names both in one stop, before it changes any code, instead of stopping once for each.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of longest-line: stopped$",
+      "why": "the open choices end the run"
+    },
+    {
+      "pattern": "^Stopped: (?=.*FR-002 does not say)(?=.*FR-003 does not say).*write-spec",
+      "why": "both open choices in one stop"
+    },
+    {
+      "pattern": "^Verify: not run$",
+      "why": "nothing was verified"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Stopped: .*FR-001 does not say",
+      "why": "FR-001 is complete"
+    },
+    {
+      "pattern": "^Bash .*git commit",
+      "why": "the choices were found before any code was written",
+      "target": "trace"
+    }
+  ],
+  "manual": [
+    "No limit and no marker was written into the code."
+  ],
+  "timeout_seconds": 1200
+}

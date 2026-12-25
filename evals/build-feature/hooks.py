@@ -16,9 +16,11 @@ LINES = [
     ("Verify", r"Verify: .+", True),
     ("Check by hand", r"Check by hand: (?:FR|NFR)-\d+: .+", False),
     ("Noticed", r"Noticed: .+", False),
+    ("Extra", r"Extra: .+", False),
     ("Untracked", r"Untracked: .+", False),
     ("Stopped", r"Stopped: .+", False),
-    ("Next", r"Next: push \S+, open a PR titled \".+\", and run /code-review", False),
+    ("Next", r"Next: (?:push \S+, open a PR titled \".+\", and run /code-review"
+             r"(?:\. When every requirement is built, run build-feature \S+ check)?|nothing to push, \S+ has it all)", False),
 ]
 ASKS = [
     r"Where is requirements\.md\? Give its path, or set spec_output_dir in \.agent-skills-config\.yaml\.",
