@@ -163,6 +163,27 @@ class Start(Project):
         self.git("switch", "-q", "-c", "mine")
         self.assertIn("on the branch mine.", self.start(ids="FR-002"))
 
+    def test_a_merged_slice_branch_does_not_bring_back_old_code(self):
+        self.start(ids="FR-001")
+        self.git("switch", "-q", "main")
+        self.commit("Later", later="1")
+        self.start(ids="FR-001")
+        self.assertEqual(self.git("branch", "--show-current"), "fees/fr-001")
+        self.assertTrue((self.root / "later.py").exists())
+
+    def test_a_check_takes_the_whole_file_and_its_branch(self):
+        self.file.write_text("\n".join(f"FR-{n:03}: The tool shall x." for n in range(1, 41)))
+        self.commit("More")
+        out = self.start(check=True)
+        self.assertIn("references/breaker.md in full", out)
+        self.assertIn("FR-040.", out)
+        self.assertNotIn("The build started from", out)
+        self.assertEqual(self.git("branch", "--show-current"), "fees/check")
+        self.git("switch", "-q", "-c", "fees/fr-001")
+        self.commit("FR-001: work")
+        self.start(check=True)
+        self.assertEqual(self.git("branch", "--show-current"), "fees/fr-001", "the branch that holds the slices")
+
     def test_a_folder_that_is_not_a_repository(self):
         subprocess.run(["rm", "-rf", str(self.root / ".git")], check=True)
         self.assertIn("Stopped: This is not a git repository with a commit", self.start())
@@ -189,6 +210,32 @@ class Steps(Project):
             "Tried: 9 tries: the command with odd files", "Verify: 4 met", "Noticed: a 2 GB file: ran out of memory",
             'Next: push fees/build, open a PR titled "fees: FR-001, FR-002, FR-004, NFR-001", and run /code-review']))
         self.assertTrue(drive.Run.load(self.state).next().startswith("finish\n"), "a finished run stays finished")
+
+    def test_a_check_with_no_finding_has_nothing_to_push(self):
+        self.start(check=True)
+        self.reply(TRIED)
+        reply = self.summary(self.reply(report(**self.ALL)))
+        self.assertTrue(reply.endswith("Verify: 4 met\nNext: nothing to push, main has it all"), reply)
+
+    def test_a_check_with_a_finding_goes_to_a_builder(self):
+        self.start(check=True)
+        self.reply(TRIED + "\nFAIL FR-002: tool b: c; the requirement says b")
+        self.assertIn("This is a rework. The checks of the last build found:\n- FR-002 broke when tried", self.reply(report(**self.ALL)))
+        self.build()
+        self.reply(TRIED)
+        reply = self.summary(self.reply(report(**self.ALL)))
+        self.assertIn("Branch: fees/check\n", reply)
+        self.assertIn("Rework: 1 round\n", reply)
+        self.assertTrue(reply.endswith("and run /code-review"), reply)
+
+    def test_a_slice_names_what_it_built_too_much_and_the_check(self):
+        self.start(ids="FR-001")
+        start = self.git("rev-parse", "HEAD")
+        self.assertIn(f"The build started from the commit {start}.", self.build("FR-001"))
+        self.reply(TRIED + "\nEXTRA: the d option of FR-004: tool.py")
+        reply = self.summary(self.reply(report(FR_001="met")))
+        self.assertIn("\nExtra: the d option of FR-004: tool.py\nNext: ", reply)
+        self.assertTrue(reply.endswith("When every requirement is built, run build-feature fees check"), reply)
 
     def test_findings_of_both_checks_go_into_one_rework(self):
         self.start()
@@ -232,6 +279,11 @@ class Steps(Project):
         self.start(ids="FR-001")
         reply = self.summary(self.reply("I looked.\nStopped: FR-001 does not say how. Settle it with write-spec, then run build-feature again."))
         self.assertIn("Tried: not run\nVerify: not run\nStopped: FR-001 does not say how. Settle", reply)
+
+    def test_a_stop_can_name_every_open_choice(self):
+        self.start(ids="FR-001, FR-002")
+        reason = "FR-001 does not say how; FR-002 does not say when. Settle them with write-spec, then run build-feature again."
+        self.assertIn("\nStopped: " + reason, self.summary(self.reply("Stopped: " + reason)))
 
     def test_a_stop_in_other_words_is_asked_for_once_more(self):
         self.start(ids="FR-001")

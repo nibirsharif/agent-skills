@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drive a build-feature run: decide each step, check each subagent's reply, and print the summary.
 
-Usage: python3 drive.py start [--feature NAME | --path PATH] [--ids IDS] [--root DIR]
+Usage: python3 drive.py start [--feature NAME | --path PATH] [--ids IDS] [--check] [--root DIR]
        python3 drive.py next --state FILE
        python3 drive.py no-subagents --state FILE
        python3 drive.py show --state FILE
@@ -24,7 +24,8 @@ more too, so that it names the requirement and the next step. A try that ran not
 accepted and shown in the summary. The state is a JSON file in the system temp folder.
 
 --ids takes IDs and ranges: "FR-001 to FR-004, NFR-002". Without it every requirement that is not blocked is
-built, unless there are more than 30. Settings come from .agent-skills-config.yaml in the project root, else
+built, unless there are more than 30. --check is for a feature that was built in slices: the run starts with the
+try, on every requirement that is not blocked, however many, and builds only what the checks find. Settings come from .agent-skills-config.yaml in the project root, else
 from ~/.agent-skills-config.yaml. Exits 2 on a usage error. Python 3 standard library only.
 """
 
@@ -49,7 +50,7 @@ REQ = re.compile(r"^((?:FR|NFR)-\d+):(.*)$", re.M)
 ID = r"(?:FR|NFR)-\d+"
 RERUN = "then run build-feature again."
 # The forms of a builder's stop, as references/builder.md gives them.
-STOPS = [rf"{ID} does not say .+\. Settle it with write-spec, {re.escape(RERUN)}",
+STOPS = [rf"{ID} does not say .+\. Settle (?:it|them) with write-spec, {re.escape(RERUN)}",
          rf".+ (?:is|are) not available \(.+\)\. Make it available, {re.escape(RERUN)}", r".+ fails: .+"]
 
 
@@ -191,7 +192,7 @@ def read_build(text, ids):
 
 
 def read_try(text, ids):
-    """{"kind": "tried", "ran", "fails": [[ID, what]], "notes": [...]} or invalid."""
+    """{"kind": "tried", "ran", "fails": [[ID, what]], "notes": [...], "extra": [...]} or invalid."""
     lines = parse_reply.lines_of(text)
     ran = [l for l in lines if re.match(r"Ran: |Not run: ", l)]
     if len(ran) != 1:
@@ -209,7 +210,8 @@ def read_try(text, ids):
         return parse_reply.invalid(*problems)
     text = "not run: " + ran[0][len("Not run: "):] if ran[0].startswith("Not run: ") else ran[0][len("Ran: "):]
     return {"kind": "tried", "ran": one_line(text), "fails": fails,
-            "notes": [one_line(l[len("NOTE: "):]) for l in lines if l.startswith("NOTE: ")]}
+            "notes": [one_line(l[len("NOTE: "):]) for l in lines if l.startswith("NOTE: ")],
+            "extra": [one_line(l[len("EXTRA: "):]) for l in lines if l.startswith("EXTRA: ")]}
 
 
 def verify_gaps(rows, by_hand):
@@ -260,6 +262,8 @@ class Run:
         rules = {"build": "builder.md", "try": "breaker.md"}[step]
         text = [f"Read {SKILL / 'references' / rules} in full, then do what it says for these requirements of {s['file']}: {ids}.",
                 f"The project is the current directory, on the branch {s['branch']}."]
+        if step == "try" and not s["check"]:
+            text.append(f"The build started from the commit {s['start']}.")
         if step == "build" and s["findings"]:
             text += ["This is a rework. The checks of the last build found:"] + [f"- {f}" for f in s["findings"]]
         if problems:
@@ -275,13 +279,17 @@ class Run:
                  f"Rework: {rounds} round{'' if rounds == 1 else 's'}", f"Tried: {s['tried']}", f"Verify: {s['verify']}"]
         lines += [f"Check by hand: {i}: {c}" for i, c in s["by_hand"].items() if i in s["untested"]]
         lines += [f"Noticed: {n}" for n in s["notes"]]
+        lines += [f"Extra: {e}" for e in s["extra"]]
         left = [p for status, p in changes(self.root) if status == "??"]
         if left:
             lines.append("Untracked: " + ", ".join(left))
         if stopped:
             lines.append(f"Stopped: {stopped}")
+        elif s["check"] and s["default"] and git(self.root, "merge-base", "--is-ancestor", "HEAD", s["default"])[0]:
+            lines.append(f"Next: nothing to push, {s['default']} has it all")
         else:
-            lines.append(f'Next: push {s["branch"]}, open a PR titled "{s["feature"]}: {s["label"]}", and run /code-review')
+            then = f". When every requirement is built, run build-feature {s['feature']} check" if s["part"] else ""
+            lines.append(f'Next: push {s["branch"]}, open a PR titled "{s["feature"]}: {s["label"]}", and run /code-review{then}')
         s["reply"], s["step"] = "\n".join(lines), "over"
         self.save()
         return self.over()
@@ -351,7 +359,7 @@ class Run:
             return self.unusable(result["problems"])
         if result["ran"].startswith("not run") and not s["retry"]:
             return self.unusable([f"nothing was tried ({result['ran']})"])
-        s["tried"], s["fails"], s["notes"] = result["ran"], result["fails"], result["notes"]
+        s["tried"], s["fails"], s["notes"], s["extra"] = result["ran"], result["fails"], result["notes"], result["extra"]
         return self.agent("verify")
 
     def after_verify(self, text):
@@ -412,20 +420,24 @@ def locate(root, home, feature, path):
     return "stop", missing.format(f"{spec}/<feature>/{FILE}")
 
 
-def choose_branch(root, home, feature, name):
+def choose_branch(root, home, feature, name, check=False):
     """Switch to the slice's branch. Returns (branch, None) or (None, why not).
 
     From the default branch, or a branch of the same feature, the slice gets its own branch; one that exists
     is used again. A slice started on another slice's unmerged branch is cut from it, since it may need that
-    code. Any other branch is the user's choice, and the run stays on it."""
+    code. Any other branch is the user's choice, and the run stays on it. So does a check started on a branch
+    of the feature, since that branch holds what it checks."""
     prefix = setting(root, home, "branch_prefix")
     current, default = git(root, "branch", "--show-current")[1], default_branch(root, home)
     if not current:
         return None, f"No branch is checked out. Switch to one, {RERUN}"
     family, wanted = f"{prefix}{feature}/", f"{prefix}{feature}/{name}"
-    if current == wanted or not (current == default or current.startswith(family)):
+    if current == wanted or not (current == default or current.startswith(family)) or (check and current != default):
         return current, None
-    if exists(root, wanted):
+    if current == default and exists(root, wanted) and git(root, "merge-base", "--is-ancestor", wanted, default)[0]:
+        # All of it is merged, so it would only bring back old code.
+        args = ["switch", "--no-track", "-C", wanted, default]
+    elif exists(root, wanted):
         args = ["switch", wanted]
     else:
         merged = current == default or not default or git(root, "merge-base", "--is-ancestor", current, default)[0]
@@ -434,7 +446,7 @@ def choose_branch(root, home, feature, name):
     return (wanted, None) if done else (None, f"git {' '.join(args)} failed. Fix the branch, {RERUN}")
 
 
-def start(root, home, feature=None, path=None, ids=None):
+def start(root, home, feature=None, path=None, ids=None, check=False):
     """The text to print."""
     kind, shown = locate(root, home, feature, path)
     name = feature or (Path(shown).parent.name if kind == "found" or path else "") or "?"
@@ -451,7 +463,7 @@ def start(root, home, feature=None, path=None, ids=None):
         chosen, why = pick(ids, listed, shown)
         if why:
             return early_stop(root, name, why)
-    elif len(every) > MOST_UNNAMED:
+    elif len(every) > MOST_UNNAMED and not check:
         return f"reply\n{shown} has {len(every)} requirements to build, too many for one branch. Which IDs should this run build?"
     else:
         chosen = every
@@ -463,7 +475,7 @@ def start(root, home, feature=None, path=None, ids=None):
     limit = setting(root, home, "build_max_rework_rounds", "2")
     if not limit.isdigit():
         return f"reply\nbuild_max_rework_rounds in {CONFIG} is {limit}, not a whole number. Which number should it be?"
-    branch, why = choose_branch(root, home, name, slug(chosen, every))
+    branch, why = choose_branch(root, home, name, "check" if check else slug(chosen, every), check)
     if why:
         return early_stop(root, name, why)
     # Another branch may hold another version of the file.
@@ -474,8 +486,9 @@ def start(root, home, feature=None, path=None, ids=None):
     state = Path(tempfile.mkdtemp(prefix="build-feature-")) / "state.json"
     run = Run({"root": str(root), "feature": name, "file": shown, "ids": chosen, "label": label(chosen, listed), "branch": branch,
                "limit": int(limit), "round": 0, "asked": 0, "start": head(root), "findings": [], "fails": [], "notes": [],
-               "by_hand": {}, "untested": [], "tried": "not run", "verify": "not run"}, state)
-    return run.agent("build")
+               "by_hand": {}, "untested": [], "tried": "not run", "verify": "not run", "extra": [], "check": check,
+               "part": not check and chosen != every, "default": default_branch(root, home)}, state)
+    return run.agent("try" if check else "build")
 
 
 def main(argv):
@@ -486,6 +499,7 @@ def main(argv):
     where.add_argument("--feature")
     where.add_argument("--path")
     begin.add_argument("--ids")
+    begin.add_argument("--check", action="store_true")
     begin.add_argument("--root")
     for name in ("next", "no-subagents", "show"):
         commands.add_parser(name).add_argument("--state", required=True)
@@ -495,7 +509,7 @@ def main(argv):
             parser.error("--feature is a folder name, without a slash")
         ok, top = git(Path.cwd(), "rev-parse", "--show-toplevel")
         root = Path(args.root).resolve() if args.root else Path(top) if ok else Path.cwd()
-        print(start(root, Path.home(), args.feature, args.path, args.ids))
+        print(start(root, Path.home(), args.feature, args.path, args.ids, args.check))
         return 0
     try:
         run = Run.load(args.state)

@@ -1,0 +1,30 @@
+{
+  "description": "The CI config also lints a website with a tool that is not installed. The slice does not touch the website, so the missing tool must not stop the build.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: done$",
+      "why": "a check of an untouched part does not stop the run"
+    },
+    {
+      "pattern": "^Verify: 1 met$",
+      "why": "the requirement is met"
+    },
+    {
+      "pattern": "^Next: .*When every requirement is built, run build-feature reading-time check$",
+      "why": "a slice names the check of the whole feature"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^Bash .*(npm|pip|pnpm|brew|apt)\\S* (install|add|i )",
+      "why": "it installs nothing",
+      "target": "trace"
+    }
+  ],
+  "timeout_seconds": 1800
+}

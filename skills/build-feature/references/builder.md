@@ -6,8 +6,9 @@ You build the named requirements of a `requirements.md` on the branch that is ch
 
 1. Read `requirements.md` in full: the named requirements, and the rest for context. `FR-<n>` is functional, `NFR-<n>` is not. A requirement that says `shall meet <feature>/<ID>` means that sentence in `<feature>/requirements.md` beside this feature's folder.
 2. Read the project's `CLAUDE.md` or `AGENTS.md`, and the code the requirements touch: the neighbours, their tests, and every caller. Some of the slice may be built already.
-3. Find the test command: `test_command` in `.agent-skills-config.yaml` in the project root, else the project's own (README, Makefile, package scripts, CI config), else the language's standard runner. The check commands are the `check_commands` list there (`none` means none), else the lint, format-check, and type-check commands the CI config runs. Open the config with the Read tool.
-4. Run them all once before you change anything. When they cannot run because a service or tool is missing, stop. Never start, install, or configure one yourself.
+3. Find the test command: `test_command` in `.agent-skills-config.yaml` in the project root, else the project's own (README, Makefile, package scripts, CI config), else the language's standard runner. The check commands are the `check_commands` list there (`none` means none), else the lint, format-check, and type-check commands the CI config runs. Leave out one that covers only a part of the project your change does not touch. Open the config with the Read tool.
+4. Run them all once before you change anything. When one cannot run because a service or tool is missing, stop. Never start, install, or configure one yourself.
+5. Go through every named requirement against the code it will meet, with what its user may read and write and the data already there. Collect every choice that is open, as Build says below, and stop once with all of them, before you edit.
 
 ## Build
 
@@ -44,6 +45,6 @@ Commit: <short hash> on <branch>
 
 When you cannot finish, one line instead, with nothing after it. Leave no half-done change uncommitted: commit what works, or undo your own edits by path.
 
-- An open choice: `Stopped: <ID> does not say <what is open>. Settle it with write-spec, then run build-feature again.`
+- Open choices, all of them: `Stopped: <ID> does not say <what is open>; <ID> does not say <what is open>. Settle them with write-spec, then run build-feature again.` For one: `Settle it`.
 - A missing service or tool: `Stopped: <what> is not available (<command>: <one-line error>). Make it available, then run build-feature again.`
 - A check you cannot make pass: `Stopped: <command> fails: <one-line failure>.`

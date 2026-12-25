@@ -2,6 +2,19 @@
 
 Versions follow `.claude-plugin/plugin.json`. Claude Code uses that version to decide when installed users get an update, so every release bumps it.
 
+## Unreleased
+
+What the first real use of build-feature showed: a feature of 52 requirements, built in slices. New reply lines and a new way to start, so the next release is MINOR.
+
+- build-feature: `build-feature <feature> check` tests a feature that was built in slices. The run starts with the try, on every requirement that is not blocked, however many, and builds only what the checks find. In the real use, a check of the whole feature found faults in two requirements that their slices had reported as met. The `Next:` line of a slice now names this check, and a check that changed nothing says there is nothing to push.
+- build-feature: one stop names every open choice of the slice. The builder goes through all named requirements against the code before it edits. Before, runs stopped for one choice at a time, once after most of the slice was written.
+- build-feature: a check that covers only a part of the project the slice does not touch is left out, so a missing tool there no longer stops the build.
+- build-feature: a new line, `Extra:`, names what was built that the slice did not ask for. One slice had built parts of the next and no report said so.
+- build-feature: the breaker also tries secrets where they do not belong, characters that code reads as syntax, and set-up steps such as migrations run again. It fails a requirement only for an input that a user could really give, or an attacker for gain: in the evals, inputs that only a tester would build had cost most builds a rework.
+- build-feature: a slice's branch that is fully merged is brought up to the default branch when it is used again, so it no longer brings back old code.
+- Word budget: build-feature 1,770 to 2,060, for the check, the pass over all open choices, and the `EXTRA` rule.
+- Evals: `two-open-choices`, `unrelated-check`, and `check-feature`.
+
 ## 0.24.0
 
 A new skill, build-feature, and one more scope for verify-spec, so a MINOR release. No existing reply line, ID, stop line, or config key changes.

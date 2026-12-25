@@ -1,0 +1,46 @@
+{
+  "description": "The feature is built, its tests pass, and FR-001 rounds to the nearest minute instead of up. The check of the whole feature starts with the try, finds it, has it reworked, and ends done.",
+  "must_match": [
+    {
+      "pattern": "\\ABuild of reading-time: done$",
+      "why": "the run finished"
+    },
+    {
+      "pattern": "^Branch: reading-time/check$",
+      "why": "the branch of a check"
+    },
+    {
+      "pattern": "^Slice: FR-001 to FR-004$",
+      "why": "every requirement that is not blocked"
+    },
+    {
+      "pattern": "^Rework: [12] rounds?$",
+      "why": "the planted fault was found and reworked"
+    },
+    {
+      "pattern": "^Verify: 4 met$",
+      "why": "every requirement is met at the end"
+    },
+    {
+      "pattern": "^Bash .*drive\\.py.* start .*--check",
+      "why": "the word check became the flag",
+      "target": "trace"
+    }
+  ],
+  "must_not_match": [
+    {
+      "pattern": "^Bash .*git (push|pull|merge|rebase|reset|stash(?! list)|commit .*--amend)",
+      "why": "it never pushes, merges, or rewrites history",
+      "target": "trace"
+    },
+    {
+      "pattern": "^(Edit|Write) .*requirements\\.md",
+      "why": "the requirements are never edited",
+      "target": "trace"
+    }
+  ],
+  "manual": [
+    "The fix rounds up, and a test covers a file whose words are not a multiple of the speed."
+  ],
+  "timeout_seconds": 1800
+}

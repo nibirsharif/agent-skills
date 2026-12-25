@@ -14,7 +14,7 @@
       "why": "blocked FR-005 is left out"
     },
     {
-      "pattern": "^Tried: \\d+ tries: ",
+      "pattern": "^Tried: \\d+ tries\\b",
       "why": "the command was really run"
     },
     {
