@@ -2,9 +2,9 @@
 
 Versions follow `.claude-plugin/plugin.json`. Claude Code uses that version to decide when installed users get an update, so every release bumps it.
 
-## Unreleased
+## 0.25.0
 
-What the first real use of build-feature showed: a feature of 52 requirements, built in slices. New reply lines and a new way to start, so the next release is MINOR.
+What the first real use of build-feature showed: a feature of 52 requirements, built in slices. New reply lines and a new way to start: `check`.
 
 - build-feature: `build-feature <feature> check` tests a feature that was built in slices. The run starts with the try, on every requirement that is not blocked, however many, and builds only what the checks find. In the real use, a check of the whole feature found faults in two requirements that their slices had reported as met. The `Next:` line of a slice now names this check, and a check that changed nothing says there is nothing to push.
 - build-feature: one stop names every open choice of the slice. The builder goes through all named requirements against the code before it edits. Before, runs stopped for one choice at a time, once after most of the slice was written.
